@@ -46,6 +46,7 @@
 /* Both blocks stay in the side gutters, clear of the centred Z */
 .belief>div{position:absolute;right:5vw;bottom:8svh;width:min(400px,27vw)}
 .belief>div>p{margin:0 0 48px;font-size:clamp(15px,1.15vw,19px);line-height:1.55}
+.belief>div>p:has(+p){margin-bottom:1em}
 .beliefLink{height:44px;line-height:42px;padding:0 20px;border:1px solid currentColor;color:inherit;text-decoration:none;font-size:13px;letter-spacing:.06em;text-transform:uppercase;transition:background-color .3s,color .3s}
 .beliefLink:hover{background:#fff;color:#000}
 .belief [data-belief-word]{display:inline-block;white-space:pre;opacity:0;filter:blur(16px)}

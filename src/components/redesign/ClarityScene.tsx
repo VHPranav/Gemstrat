@@ -219,7 +219,7 @@ export default function ClarityScene({ content = ABOUT_CONTENT, label = 'About G
       <div className={`${css.belief} ${approach ? css.mirror : ''}`} data-belief aria-hidden="true">
         <h2>{splitWords(content.belief.title)}</h2>
         <div>
-          <p>{splitWords(content.belief.body, content.belief.links)}</p>
+          {[content.belief.body].flat().map((para, k) => <p key={k}>{splitWords(para, content.belief.links)}</p>)}
           <Link className={css.beliefLink} href={content.belief.link.href} data-belief-word>{content.belief.link.label} →</Link>
         </div>
       </div>

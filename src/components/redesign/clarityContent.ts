@@ -15,8 +15,8 @@ export interface ClarityContent {
   steps?: { title: string; body: string; detail: string; links?: { text: string; href: string }[] }[];
   /** Two closing lines under the finished Z */
   closing: [string, string];
-  /** `links`: phrases in the body that link to another page */
-  belief: { title: string; body: string; link: { label: string; href: string }; links?: { text: string; href: string }[] };
+  /** `body`: one paragraph, or several; `links`: phrases in the body that link to another page */
+  belief: { title: string; body: string | string[]; link: { label: string; href: string }; links?: { text: string; href: string }[] };
   practice: { title: string; cards: { title: string; body: string; href: string; label?: string }[] };
 }
 

@@ -13,7 +13,10 @@ const PURPOSE_CONTENT: ClarityContent = {
   closing: ['Clarity. Responsibility. Collaboration.', 'Progress that lasts.'],
   belief: {
     title: 'Our purpose is progress on the things that matter.',
-    body: 'Our vision is for every business, from startup to enterprise, to run on an architecture that scales and adapts. Our mission is to combine enterprise architecture, AI and automation, and creative strategy into transformation that actually goes live.',
+    body: [
+      'Our vision is for every business, from startup to enterprise, to run on an architecture that scales and adapts.',
+      'Our mission is to combine enterprise architecture, AI and automation, and creative strategy into transformation that actually goes live.',
+    ],
     link: { label: 'See how we work', href: '/our-approach' },
     links: [
       { text: 'enterprise architecture', href: '/services/enterprise-architecture' },
