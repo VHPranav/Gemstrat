@@ -131,7 +131,7 @@ function Hero({ service }: { service: Service }) {
 // ---------------------------------------------------------------------------
 // What we cover: a dial
 // ---------------------------------------------------------------------------
-function Covers({ items, wipe, singleLine }: { items: ServiceDetails['covers']; wipe?: Wipe; singleLine?: boolean }) {
+export function Covers({ items, wipe, singleLine }: { items: ServiceDetails['covers']; wipe?: Wipe; singleLine?: boolean }) {
   const w = wipeProps(wipe);
   const root = useRef<HTMLElement>(null);
   useFrame(root, el => {
@@ -334,7 +334,7 @@ function Approach({ steps, keywords, wipe }: { steps: Service['steps']; keywords
 // ---------------------------------------------------------------------------
 // What you get: documents that fan out
 // ---------------------------------------------------------------------------
-function Deliverables({ items, wipe }: { items: ServiceDetails['deliverables']; image?: string; wipe?: Wipe }) {
+export function Deliverables({ items, wipe }: { items: ServiceDetails['deliverables']; image?: string; wipe?: Wipe }) {
   const w = wipeProps(wipe);
   const root = useRef<HTMLElement>(null);
   const n = items.length;
@@ -430,7 +430,7 @@ function Result({ slug, wipe }: { slug: string; wipe?: Wipe }) {
 // ---------------------------------------------------------------------------
 // FAQs and related services
 // ---------------------------------------------------------------------------
-function Questions({ faqs }: { faqs: ServiceDetails['faqs'] }) {
+export function Questions({ faqs }: { faqs: ServiceDetails['faqs'] }) {
   return <section className={css.faqs} id="faqs" data-nav-light>
     <div className={css.faqsHead}><small>Your questions</small><h2>Before we begin.</h2></div>
     <div className={css.faqList}>{faqs.map((faq, i) => <details key={faq.question} open={i === 0}>

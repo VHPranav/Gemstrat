@@ -468,60 +468,6 @@
     "specialty": true
   },
   {
-    "title": "HR & Leadership Training",
-    "slug": "hr-leadership-training",
-    "group": "People & Growth",
-    "headline": "Learning that carries into work.",
-    "image": "/images/about/clarity-lighthouse.webp",
-    "art": "contour-ribbon",
-    "intro": "Build practical skills around the situations your managers and HR teams face. Shape training around agreed needs, with workplace exercises and a way to review application.",
-    "steps": [
-      {
-        "title": "Learning needs",
-        "body": "Begin with the goals, context and priorities behind your hr & leadership training brief. Define what needs to change and what a useful result looks like."
-      },
-      {
-        "title": "Workplace exercises",
-        "body": "Work through the options together, make the requirements tangible and agree a scope that fits the task."
-      },
-      {
-        "title": "Application and feedback",
-        "body": "Bring the work into a practical plan, with clear ownership, review points and the support needed for the next stage."
-      }
-    ],
-    "outputs": "learning needs, workplace exercises, application and feedback",
-    "faq": null,
-    "cta": "Tell us what you have in mind",
-    "specialty": true
-  },
-  {
-    "title": "Technical Training",
-    "slug": "technical-training",
-    "group": "People & Growth",
-    "headline": "Build confidence through practice.",
-    "image": "/images/about/ai-automation.webp",
-    "art": "contour-ribbon",
-    "intro": "Help teams develop the technical skills their work requires. Assess the starting point, define role-based learning goals and combine explanation with relevant hands-on practice.",
-    "steps": [
-      {
-        "title": "Role-based skill assessment",
-        "body": "Begin with the goals, context and priorities behind your technical training brief. Define what needs to change and what a useful result looks like."
-      },
-      {
-        "title": "Learning goals",
-        "body": "Work through the options together, make the requirements tangible and agree a scope that fits the task."
-      },
-      {
-        "title": "Hands-on practice",
-        "body": "Bring the work into a practical plan, with clear ownership, review points and the support needed for the next stage."
-      }
-    ],
-    "outputs": "role-based skill assessment, learning goals, hands-on practice",
-    "faq": null,
-    "cta": "Tell us what you have in mind",
-    "specialty": true
-  },
-  {
     "title": "Film & Content Production",
     "slug": "film-content-production",
     "group": "Experience",
@@ -544,60 +490,6 @@
       }
     ],
     "outputs": "creative brief and script, production planning, editing and delivery",
-    "faq": null,
-    "cta": "Tell us what you have in mind",
-    "specialty": true
-  },
-  {
-    "title": "Startup Support",
-    "slug": "startup-support",
-    "group": "People & Growth",
-    "headline": "Give your next milestone a plan.",
-    "image": "/images/about/strategy-notebook.webp",
-    "art": "contour-ribbon",
-    "intro": "Turn an early idea into a clearer proposition and a practical launch plan. Gemstrat can help founders examine the audience, business model, brand and digital product requirements around their next milestone.",
-    "steps": [
-      {
-        "title": "Proposition and audience",
-        "body": "Begin with the goals, context and priorities behind your startup support brief. Define what needs to change and what a useful result looks like."
-      },
-      {
-        "title": "Validation and MVP brief",
-        "body": "Work through the options together, make the requirements tangible and agree a scope that fits the task."
-      },
-      {
-        "title": "Go-to-market planning",
-        "body": "Bring the work into a practical plan, with clear ownership, review points and the support needed for the next stage."
-      }
-    ],
-    "outputs": "proposition and audience, validation and mvp brief, go-to-market planning",
-    "faq": null,
-    "cta": "Tell us what you have in mind",
-    "specialty": true
-  },
-  {
-    "title": "Growth Partnership",
-    "slug": "growth-partnership",
-    "group": "People & Growth",
-    "headline": "A partner in the next chapter.",
-    "image": "/images/about/high-speed-train.webp",
-    "art": "contour-ribbon",
-    "intro": "Create a regular forum for the decisions that shape business growth. Agree priorities, translate them into an operating plan and review progress with the people accountable for delivery.",
-    "steps": [
-      {
-        "title": "Growth assessment",
-        "body": "Begin with the goals, context and priorities behind your growth partnership brief. Define what needs to change and what a useful result looks like."
-      },
-      {
-        "title": "Operating priorities",
-        "body": "Work through the options together, make the requirements tangible and agree a scope that fits the task."
-      },
-      {
-        "title": "Regular progress reviews",
-        "body": "Bring the work into a practical plan, with clear ownership, review points and the support needed for the next stage."
-      }
-    ],
-    "outputs": "growth assessment, operating priorities, regular progress reviews",
     "faq": null,
     "cta": "Tell us what you have in mind",
     "specialty": true

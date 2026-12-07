@@ -249,34 +249,6 @@ export const serviceDetails: Record<string, ServiceDetails> = {
     connected: 'people-strategy',
     stepWords: ['Foundations', 'Experience', 'Activate'],
   },
-  'advertising-marketing': {
-    covers: [
-      { title: 'Advertising', body: 'Campaign ideas and creative that earn attention and drive action.' },
-      { title: 'Marketing strategy', body: 'Connect audience, offer and channel to a clear business objective.' },
-      { title: 'Digital marketing', body: 'Search, social, email and content, planned to work together.' },
-      { title: 'Performance marketing', body: 'Paid activity measured against enquiries, sales and return.' },
-      { title: 'Campaign strategy', body: 'Decide the role, timing and shape of each campaign.' },
-      { title: 'Paid media', body: 'Plan and buy media across the channels your audience uses.' },
-      { title: 'Audience targeting', body: 'Reach the right people with the right message at the right moment.' },
-    ],
-    deliverables: [
-      { title: 'Campaign brief', body: 'Audience, offer, desired action and how success will be measured.' },
-      { title: 'Channel plan', body: 'The mix of paid, owned and offline channels, with budgets.' },
-      { title: 'Creative assets', body: 'Campaign creative adapted for each agreed channel.' },
-      { title: 'Measurement plan', body: 'What will be tracked, how, and what good looks like.' },
-      { title: 'Optimisation recommendations', body: 'What the results say, and what to change next.' },
-    ],
-    caseSlug: 'one-brand-every-touchpoint',
-    faqs: [
-      { question: 'Which channel should we start with?', answer: 'It depends on where your audience is, your objective, your budget and how well you can measure the response.' },
-      { question: 'How do you measure success?', answer: 'Against business outcomes such as qualified enquiries, conversion quality and revenue, alongside channel metrics.' },
-      { question: 'Do you need a large budget?', answer: 'No. We size the plan to the budget and focus spend where it is most likely to work, then scale what performs.' },
-      { question: 'Do you produce the creative?', answer: 'Yes, within the agreed scope, from campaign idea to assets adapted for each channel.' },
-      { question: 'How often do you report?', answer: 'We agree a reporting rhythm at the start, typically weekly during a campaign with a fuller review at the end.' },
-    ],
-    connected: 'ai-intelligent-automation',
-    stepWords: ['Direction', 'Creative', 'Learn'],
-  },
 
   // ---------- People & Growth ----------
   'people-strategy': {
@@ -309,7 +281,7 @@ export const serviceDetails: Record<string, ServiceDetails> = {
     covers: [
       { title: 'Leadership development', body: 'Programmes built around the real decisions leaders face.' },
       { title: 'Executive development', body: 'Support senior leaders in setting direction and leading change.' },
-      { title: 'Management development', body: 'Equip managers to lead teams, give feedback and deliver results.' },
+      { title: 'Management development', body: 'Equip managers to lead teams, give feedback, handle difficult conversations and deliver results.' },
       { title: 'Leadership capability', body: 'Define what good leadership looks like in your organisation.' },
       { title: 'Coaching and mentoring', body: 'One-to-one and peer support that turns learning into habit.' },
       { title: 'Future leadership', body: 'Identify and prepare the next generation of leaders.' },
@@ -331,129 +303,6 @@ export const serviceDetails: Record<string, ServiceDetails> = {
     connected: 'business-transformation',
     stepWords: ['Capability', 'Practise', 'Review'],
   },
-  'hr-leadership-training': {
-    covers: [
-      { title: 'Training needs analysis', body: 'Agree which skills matter most for your managers and HR teams.' },
-      { title: 'Manager essentials', body: 'Practical skills for leading people well day to day.' },
-      { title: 'Difficult conversations', body: 'Feedback, performance and change, handled with confidence and care.' },
-      { title: 'HR capability', body: 'Strengthen the HR team’s advisory and partnering skills.' },
-      { title: 'Workplace exercises', body: 'Practice built around the situations people actually face.' },
-      { title: 'Application and feedback', body: 'Follow up on how learning is used, and adjust.' },
-    ],
-    deliverables: [
-      { title: 'Learning needs summary', body: 'The skills to build, agreed with leaders and HR.' },
-      { title: 'Training programme', body: 'Sessions, exercises and materials, shaped to your context.' },
-      { title: 'Practice toolkit', body: 'Guides and scenarios people can use back at work.' },
-      { title: 'Feedback review', body: 'How the training is being applied, and what to change.' },
-    ],
-    caseSlug: 'leaders-ready-for-whats-next',
-    faqs: [
-      { question: 'How is this different from leadership development?', answer: 'It is focused, practical training on specific skills, while leadership development is a broader, longer programme.' },
-      { question: 'Can training use our own policies and situations?', answer: 'Yes. Exercises are built around your policies and the situations your people meet.' },
-      { question: 'How long is a programme?', answer: 'From a single focused session to a series over several months, depending on the needs agreed.' },
-      { question: 'How do you check the training worked?', answer: 'We follow up with participants and their managers to review how the skills are being applied.' },
-      { question: 'Can you train our trainers?', answer: 'Yes. We can prepare internal facilitators to run the programme themselves.' },
-    ],
-    connected: 'people-strategy',
-    steps: [
-      { title: 'Agree the learning needs', body: 'Talk to leaders, HR and participants about the situations they face. Agree the skills to build and what good looks like.' },
-      { title: 'Practise real situations', body: 'Run focused sessions built around workplace exercises, scenarios and the organisation’s own policies.' },
-      { title: 'Review application', body: 'Follow up on how the learning is used in the role, gather feedback and adjust the next sessions.' },
-    ],
-    stepWords: ['Needs', 'Practise', 'Review'],
-  },
-  'technical-training': {
-    covers: [
-      { title: 'Skills assessment', body: 'Understand each role’s starting point before planning any training.' },
-      { title: 'Role-based learning paths', body: 'Learning goals tied to what each role needs to do.' },
-      { title: 'Hands-on workshops', body: 'Explanation combined with practice on realistic tasks.' },
-      { title: 'Digital and AI skills', body: 'Build confidence with the tools and technology teams use.' },
-      { title: 'Systems adoption training', body: 'Help people use new systems well from day one.' },
-      { title: 'Progress tracking', body: 'See how skills develop and where support is still needed.' },
-    ],
-    deliverables: [
-      { title: 'Skills assessment', body: 'Current skill levels by role, and the gaps to close.' },
-      { title: 'Learning goals', body: 'Clear, role-based goals for each group.' },
-      { title: 'Training sessions', body: 'Hands-on workshops with realistic exercises.' },
-      { title: 'Progress review', body: 'What has improved, and the next steps for each team.' },
-    ],
-    faqs: [
-      { question: 'Which technical skills do you cover?', answer: 'Digital tools, data, AI and new systems, scoped to what your teams need for their roles.' },
-      { question: 'Do people need prior experience?', answer: 'No. The skills assessment sets the starting point, and learning is pitched for each group.' },
-      { question: 'Is the training hands-on?', answer: 'Yes. Every session combines short explanation with practice on realistic tasks.' },
-      { question: 'Can you train on our own systems?', answer: 'Yes, where access can be arranged. Practising on real systems makes the learning stick.' },
-      { question: 'How do you measure progress?', answer: 'With a skills check at the start and end, plus feedback on how confidently people use the skills at work.' },
-    ],
-    connected: 'ai-intelligent-automation',
-    steps: [
-      { title: 'Assess the starting point', body: 'Review each role’s current skills and the tools it uses. Agree where training will make the most difference.' },
-      { title: 'Set role-based goals', body: 'Define clear learning goals for each group, tied to the tasks they need to do.' },
-      { title: 'Practise hands-on', body: 'Combine short explanation with practice on realistic work, then review progress and next steps.' },
-    ],
-    stepWords: ['Assess', 'Goals', 'Practice'],
-  },
-  'startup-support': {
-    covers: [
-      { title: 'Proposition development', body: 'Sharpen what the business offers and to whom.' },
-      { title: 'Audience understanding', body: 'Learn what early customers need and how they decide.' },
-      { title: 'Business model', body: 'Test how the business will make money and grow.' },
-      { title: 'Validation and MVP brief', body: 'Define the smallest product that proves the idea.' },
-      { title: 'Brand foundations', body: 'A name, story and look that are ready for launch.' },
-      { title: 'Go-to-market planning', body: 'Plan the first customers, channels and milestones.' },
-    ],
-    deliverables: [
-      { title: 'Proposition statement', body: 'What you offer, for whom and why it is different.' },
-      { title: 'Validation plan', body: 'The assumptions to test, and how to test them cheaply.' },
-      { title: 'MVP brief', body: 'The first version of the product, scoped and prioritised.' },
-      { title: 'Go-to-market plan', body: 'First customers, channels, messages and milestones.' },
-    ],
-    faqs: [
-      { question: 'What stage of startup do you work with?', answer: 'From early idea to first customers and growth, focused on the next milestone.' },
-      { question: 'Can you help us prepare for investors?', answer: 'We can sharpen the proposition, business model and go-to-market plan that investors will ask about.' },
-      { question: 'Do you build the product?', answer: 'We define the MVP and can design and build it with our digital team, or brief your developers.' },
-      { question: 'How long does support last?', answer: 'From a short focused sprint to ongoing support, depending on what the next milestone needs.' },
-      { question: 'Is this only for technology startups?', answer: 'No. Any early-stage business working towards a launch or growth milestone.' },
-    ],
-    connected: 'brand-strategy',
-    steps: [
-      { title: 'Sharpen the proposition', body: 'Clarify the audience, the problem and what makes the offer different. Test the business model behind it.' },
-      { title: 'Validate and scope', body: 'Test the key assumptions with real people, then define the MVP that proves the idea.' },
-      { title: 'Plan the launch', body: 'Agree the first customers, channels, messages and milestones, with clear owners.' },
-    ],
-    stepWords: ['Proposition', 'Validate', 'Launch'],
-  },
-  'growth-partnership': {
-    covers: [
-      { title: 'Growth assessment', body: 'Understand where growth will come from and what limits it.' },
-      { title: 'Growth priorities', body: 'Agree the few priorities that matter most this year.' },
-      { title: 'Operating plan', body: 'Translate priorities into owners, budgets and milestones.' },
-      { title: 'Leadership forum', body: 'A regular space for the decisions that shape growth.' },
-      { title: 'Progress reviews', body: 'Track results, remove blockers and adjust the plan.' },
-      { title: 'Specialist support', body: 'Bring in Gemstrat expertise as new needs arise.' },
-    ],
-    deliverables: [
-      { title: 'Growth assessment', body: 'Opportunities, constraints and the starting baseline.' },
-      { title: 'Operating priorities', body: 'The priorities for the period, with owners and measures.' },
-      { title: 'Review rhythm', body: 'A regular schedule of reviews with the people accountable.' },
-      { title: 'Progress reports', body: 'What has moved, what is blocked and what to decide next.' },
-    ],
-    caseSlug: 'workforce-plan-for-growth',
-    faqs: [
-      { question: 'What is a growth partnership?', answer: 'An ongoing relationship where we help leadership set growth priorities, plan delivery and review progress regularly.' },
-      { question: 'How often do we meet?', answer: 'Typically monthly for reviews, with a fuller planning session each quarter, adjusted to your needs.' },
-      { question: 'How is this different from a consulting project?', answer: 'A project ends with a deliverable. A partnership continues, so plans adapt as the business learns.' },
-      { question: 'Which areas can it cover?', answer: 'Strategy, operations, brand, digital and people, drawing on Gemstrat specialists when needed.' },
-      { question: 'Is there a minimum term?', answer: 'We agree the term together, usually starting with an initial period and a review point.' },
-    ],
-    connected: 'business-transformation',
-    steps: [
-      { title: 'Assess growth', body: 'Review where growth can come from, what limits it and where the business stands today.' },
-      { title: 'Set operating priorities', body: 'Agree the priorities for the period and translate them into owners, budgets and milestones.' },
-      { title: 'Review regularly', body: 'Meet with the people accountable to review progress, remove blockers and adjust the plan.' },
-    ],
-    stepWords: ['Assess', 'Priorities', 'Review'],
-  },
-
   // ---------- Experience: specialist services ----------
   'brand-experience': {
     covers: [
@@ -485,66 +334,6 @@ export const serviceDetails: Record<string, ServiceDetails> = {
       { title: 'Improve the touchpoints', body: 'Prioritise and deliver the changes that matter most, with owners and measures.' },
     ],
     stepWords: ['Journeys', 'Principles', 'Touchpoints'],
-  },
-  'neo-marketing': {
-    covers: [
-      { title: 'Audience and channel planning', body: 'Find where your audience pays attention, and plan around it.' },
-      { title: 'Search', body: 'Be found when people look for what you offer.' },
-      { title: 'Social media', body: 'Content and communities that build attention and trust.' },
-      { title: 'Content marketing', body: 'Useful content that brings the right people to you.' },
-      { title: 'Paid media', body: 'Targeted spend that turns attention into action.' },
-      { title: 'Measurement and testing', body: 'Track what works and improve with every test.' },
-    ],
-    deliverables: [
-      { title: 'Audience and channel plan', body: 'Who to reach, where, and with what objective.' },
-      { title: 'Content plan', body: 'Themes, formats and a publishing rhythm across channels.' },
-      { title: 'Measurement framework', body: 'The numbers that show progress towards the objective.' },
-      { title: 'Testing roadmap', body: 'The experiments to run, and how to read the results.' },
-    ],
-    faqs: [
-      { question: 'What is neo marketing?', answer: 'A connected approach where search, social, content and paid media work together around one growth objective.' },
-      { question: 'Which channels do you cover?', answer: 'Search, social, content, email and paid media, chosen for where your audience is.' },
-      { question: 'How soon will we see results?', answer: 'Paid activity can show results within weeks. Search and content build over months. We plan for both.' },
-      { question: 'How do you measure success?', answer: 'Against the agreed objective, such as enquiries or sales, alongside channel metrics.' },
-      { question: 'Can you work with our in-house team?', answer: 'Yes. We can plan and run the work, or plan it with your team running the channels.' },
-    ],
-    connected: 'ai-intelligent-automation',
-    steps: [
-      { title: 'Plan around the audience', body: 'Understand audience behaviour and agree the growth objective, then choose the channels that fit.' },
-      { title: 'Connect the channels', body: 'Plan search, social, content and paid media to work together around one message.' },
-      { title: 'Measure and test', body: 'Track progress against the objective and use regular tests to improve the next decision.' },
-    ],
-    stepWords: ['Audience', 'Connect', 'Measure'],
-  },
-  'film-content-production': {
-    covers: [
-      { title: 'Creative brief', body: 'Agree the objective, the audience and where the content will be used.' },
-      { title: 'Scriptwriting', body: 'Stories and scripts written for the screen and the channel.' },
-      { title: 'Production planning', body: 'Locations, crew, schedules and budgets, organised.' },
-      { title: 'Filming', body: 'Brand films, interviews, product and event content.' },
-      { title: 'Editing and post-production', body: 'Edit, sound, graphics and colour, finished to a high standard.' },
-      { title: 'Content for every channel', body: 'Cut-downs and formats for web, social and presentations.' },
-    ],
-    deliverables: [
-      { title: 'Creative brief', body: 'Objective, audience, message and distribution plan.' },
-      { title: 'Script and storyboard', body: 'The story, shot by shot.' },
-      { title: 'Finished film', body: 'The main film, edited and graded.' },
-      { title: 'Channel cut-downs', body: 'Shorter versions and formats for each channel.' },
-    ],
-    faqs: [
-      { question: 'What kind of films do you make?', answer: 'Brand films, case study and interview films, product films, event content and social formats.' },
-      { question: 'How long does production take?', answer: 'Typically four to eight weeks from brief to final edit, depending on scale.' },
-      { question: 'Do you handle everything?', answer: 'Yes: brief, script, production, filming and editing, or any part of it.' },
-      { question: 'Can you film internationally?', answer: 'Yes. We plan production wherever the story needs to be filmed.' },
-      { question: 'Will we get versions for social media?', answer: 'Yes. Cut-downs and formats for each channel are planned from the start.' },
-    ],
-    connected: 'advertising-marketing',
-    steps: [
-      { title: 'Write the brief and script', body: 'Agree the objective, audience and channels, then develop the story and script.' },
-      { title: 'Plan and produce', body: 'Organise locations, crew and schedule, then film with the edit already in mind.' },
-      { title: 'Edit and deliver', body: 'Edit, finish and deliver the film with versions for every channel it will run on.' },
-    ],
-    stepWords: ['Script', 'Produce', 'Deliver'],
   },
   'gemstrat-luxe': {
     covers: [

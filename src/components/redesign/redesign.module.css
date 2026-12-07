@@ -34,6 +34,7 @@
 /* About: the CTA and footer share exactly one screen — a compact footer, and
    the CTA takes whatever height is left */
 .endcap{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.endcap:not(:has(>.cta)){min-height:0}
 .endcap>.cta{border-top:0;flex:1;min-height:0;padding-top:48px;padding-bottom:48px;align-items:center}
 .endcap>.cta h2{font-size:clamp(34px,4.2vw,64px)}
 .endcap>.footer{padding-top:40px;padding-bottom:20px}
@@ -53,5 +54,3 @@
 .footerLight .footerTop p,.footerLight h3,.footerLight .footerBottom{color:#666}
 .footerLight a:hover{color:#777}
 .footerLight .footerBottom{border-top-color:#1111111f}
-
-.endcap:not(:has(>.cta)){min-height:0}

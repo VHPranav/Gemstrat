@@ -9,7 +9,7 @@ import { ZIcon } from '@/components/navigation/ZIcon';
 import { usePathname, useRouter } from 'next/navigation';
 import { goTo, setRouterPush } from '@/lib/navigate';
 import type { ZMenuLink } from './ZMenu';
-import { groups, services } from '@/data/redesign/content';
+import { groups, serviceSets } from '@/data/redesign/content';
 
 // The Z menu (three.js) loads on its own, the first time the button is
 // hovered, focused or pressed
@@ -23,10 +23,11 @@ const ZMenu = dynamic(() => import('@/components/navigation/ZMenu'), { ssr: fals
 // dark-on-light while it sits over the white sections.
 // ---------------------------------------------------------------------------
 
-// Every service, grouped by practice, for the menu's services panel
-const SERVICE_GROUPS = groups.map(group => ({
-  title: group,
-  links: services.filter(service => service.group === group).map(service => ({ label: service.title, href: `/services/${service.slug}` })),
+// Every service for the menu's services panel, grouped by practice, with
+// Experience split into its named groups (as on What we do)
+const SERVICE_GROUPS = groups.flatMap(group => serviceSets(group)).map(set => ({
+  title: set.title,
+  links: set.services.map(service => ({ label: service.title, href: `/services/${service.slug}` })),
 }));
 
 const MENU_LINKS: ZMenuLink[] = [
