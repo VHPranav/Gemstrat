@@ -53,3 +53,5 @@
 .footerLight .footerTop p,.footerLight h3,.footerLight .footerBottom{color:#666}
 .footerLight a:hover{color:#777}
 .footerLight .footerBottom{border-top-color:#1111111f}
+
+.endcap:not(:has(>.cta)){min-height:0}
