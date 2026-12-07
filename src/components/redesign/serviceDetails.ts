@@ -170,33 +170,6 @@ export const serviceDetails: Record<string, ServiceDetails> = {
   },
 
   // ---------- Experience ----------
-  'digital-solutions': {
-    covers: [
-      { title: 'Digital platforms', body: 'Plan and build platforms that support customers, partners or teams at scale.' },
-      { title: 'Web solutions', body: 'Websites that inform, persuade and convert, built to be maintained.' },
-      { title: 'App solutions', body: 'Applications shaped around the tasks people need to complete.' },
-      { title: 'Digital products', body: 'Define, design and launch products that solve a real problem.' },
-      { title: 'Technology solutions', body: 'Choose and connect the right technology for the job, not the trendiest.' },
-      { title: 'Digital experience', body: 'Make every digital touchpoint clear, accessible and consistent.' },
-    ],
-    deliverables: [
-      { title: 'Discovery brief', body: 'Users, tasks, business priorities and success criteria.' },
-      { title: 'Product requirements', body: 'What the product must do, prioritised for the first release.' },
-      { title: 'UX/UI designs', body: 'Journeys, prototypes and interface designs, tested with users.' },
-      { title: 'Implementation scope', body: 'The technical approach, integrations and delivery plan.' },
-      { title: 'Launch plan', body: 'Testing, handover and how the product will improve after launch.' },
-    ],
-    caseSlug: 'digital-customer-journey',
-    faqs: [
-      { question: 'Website or application?', answer: 'A website mainly communicates and supports enquiries. An application also needs workflows, data and permissions so people can complete tasks.' },
-      { question: 'Do you build, or only design?', answer: 'Both. We can take a product from discovery through design and build, or work alongside your own development team.' },
-      { question: 'How do you keep projects on budget?', answer: 'By agreeing requirements and success criteria before the build, and prioritising a focused first release over a long feature list.' },
-      { question: 'Is accessibility included?', answer: 'Yes. Accessibility, performance and maintainability are part of the design and build, not extras at the end.' },
-      { question: 'What happens after launch?', answer: 'We plan the handover and the first improvements together. Ongoing support can be agreed separately.' },
-    ],
-    connected: 'ai-intelligent-automation',
-    stepWords: ['Discover', 'Build', 'Launch'],
-  },
   'brand-strategy': {
     covers: [
       { title: 'Brand positioning', body: 'Define the distinct place the brand should hold in people’s minds.' },
@@ -542,68 +515,6 @@ export const serviceDetails: Record<string, ServiceDetails> = {
       { title: 'Measure and test', body: 'Track progress against the objective and use regular tests to improve the next decision.' },
     ],
     stepWords: ['Audience', 'Connect', 'Measure'],
-  },
-  'web-development': {
-    covers: [
-      { title: 'Content strategy', body: 'Decide what the site needs to say, and to whom.' },
-      { title: 'User experience', body: 'Structure and journeys that help people find what they need.' },
-      { title: 'Web design', body: 'Interfaces that express the brand and are easy to use.' },
-      { title: 'Development', body: 'Fast, secure and accessible sites built to last.' },
-      { title: 'CMS and integrations', body: 'Editing tools and connections to the systems you already use.' },
-      { title: 'Launch and maintenance', body: 'Testing, launch and a plan for keeping the site healthy.' },
-    ],
-    deliverables: [
-      { title: 'Site structure', body: 'The pages, content and journeys the site needs.' },
-      { title: 'Designs', body: 'Page designs and interactions, ready for build.' },
-      { title: 'Built website', body: 'A fast, accessible site with an easy-to-use CMS.' },
-      { title: 'Launch and maintenance plan', body: 'Testing, go-live and how the site will be looked after.' },
-    ],
-    caseSlug: 'digital-customer-journey',
-    faqs: [
-      { question: 'How long does a website take?', answer: 'Typically eight to sixteen weeks, depending on the size of the site, the content and the integrations.' },
-      { question: 'Can we update the site ourselves?', answer: 'Yes. We set up a content management system your team can use without developers.' },
-      { question: 'Is accessibility included?', answer: 'Yes. Accessibility and performance are designed and tested as part of the build.' },
-      { question: 'Do you write the content?', answer: 'We can plan the content and write it, or work with your team’s copy.' },
-      { question: 'What happens after launch?', answer: 'We agree a maintenance plan covering updates, security and improvements.' },
-    ],
-    connected: 'brand-identity',
-    steps: [
-      { title: 'Plan content and experience', body: 'Agree what the site must say and do, then shape the structure and journeys around your audience.' },
-      { title: 'Design and develop', body: 'Design the pages and build a fast, accessible site with an easy-to-use content system.' },
-      { title: 'Launch and maintain', body: 'Test, go live and agree how the site will be updated, secured and improved.' },
-    ],
-    stepWords: ['Content', 'Develop', 'Launch'],
-  },
-  'app-development': {
-    covers: [
-      { title: 'Product discovery', body: 'Understand the users, the problem and the business case.' },
-      { title: 'Journeys and prototypes', body: 'Design the core tasks and test them before building.' },
-      { title: 'App design', body: 'Interfaces that make complex tasks feel simple.' },
-      { title: 'Development', body: 'Reliable apps for web and mobile, built to scale.' },
-      { title: 'Data and integrations', body: 'Connect the app to the systems and data it depends on.' },
-      { title: 'Release planning', body: 'Ship a focused first version, then grow it with evidence.' },
-    ],
-    deliverables: [
-      { title: 'Product brief', body: 'Users, problems, goals and how success will be measured.' },
-      { title: 'Prototypes', body: 'Clickable core journeys, tested with real users.' },
-      { title: 'Release plan', body: 'What goes in the first version, and what follows.' },
-      { title: 'Built application', body: 'The app, tested and ready for launch.' },
-    ],
-    caseSlug: 'digital-customer-journey',
-    faqs: [
-      { question: 'Web app or mobile app?', answer: 'It depends on how and where people will use it. Discovery answers that before any build starts.' },
-      { question: 'How do you control cost?', answer: 'By validating the core tasks with prototypes and launching a focused first version before expanding.' },
-      { question: 'Can you integrate with our systems?', answer: 'Yes. Integrations and data needs are planned during discovery, not discovered late in the build.' },
-      { question: 'Who owns the code?', answer: 'You do. Ownership and handover are agreed at the start.' },
-      { question: 'Do you support the app after launch?', answer: 'Yes. Ongoing support and new releases can be agreed separately.' },
-    ],
-    connected: 'ai-intelligent-automation',
-    steps: [
-      { title: 'Discover the product', body: 'Understand the users, the problem and the business case, and define what the app must do first.' },
-      { title: 'Prototype the journeys', body: 'Design the core tasks and test them as clickable prototypes before committing to a build.' },
-      { title: 'Plan and build releases', body: 'Build a focused first version, launch it and grow the product with evidence.' },
-    ],
-    stepWords: ['Discover', 'Prototype', 'Release'],
   },
   'film-content-production': {
     covers: [
