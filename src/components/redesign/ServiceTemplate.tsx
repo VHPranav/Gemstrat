@@ -440,7 +440,7 @@ function Questions({ faqs }: { faqs: ServiceDetails['faqs'] }) {
   </section>;
 }
 
-function Related({ service, connected }: { service: Service; connected?: string }) {
+export function Related({ service, connected }: { service: Service; connected?: string }) {
   // Up to three from the same practice, plus the connected one (once)
   const same = services.filter(s => s.slug !== service.slug && s.group === service.group && s.slug !== connected).slice(0, 3);
   const list = [...same, ...services.filter(s => s.slug === connected && s.slug !== service.slug)];

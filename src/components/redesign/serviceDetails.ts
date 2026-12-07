@@ -311,9 +311,9 @@ export const serviceDetails: Record<string, ServiceDetails> = {
       { title: 'People strategy', body: 'Connect the business plan to the people, skills and culture it depends on.' },
       { title: 'Workforce planning', body: 'Forecast the roles and skills the business will need, and when.' },
       { title: 'Organisation design', body: 'Shape structures, roles and responsibilities around how work flows.' },
-      { title: 'Employee development', body: 'Grow the capabilities the strategy needs from within.' },
+      { title: 'Employee development', body: 'Grow the capabilities the strategy needs from within, from role-based and technical skills to digital and AI skills, built through hands-on practice.' },
       { title: 'People transformation', body: 'Lead people through new ways of working, with care and clarity.' },
-      { title: 'HR strategy', body: 'Align HR priorities, policies and services with the business direction.' },
+      { title: 'HR strategy', body: 'Align HR priorities, policies and services with the business direction, and build the HR team’s own capability.' },
     ],
     deliverables: [
       { title: 'People priorities', body: 'The few people issues that matter most to the strategy.' },
