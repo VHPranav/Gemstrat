@@ -127,8 +127,8 @@ export const CASES: CaseStudy[] = [
     services: [{ title: 'Leadership Development', href: '/services/leadership-development' }, { title: 'People Strategy', href: '/services/people-strategy' }],
   },
   {
-    slug: 'digital-customer-journey',
-    title: 'Rebuilding the digital customer journey',
+    slug: 'connected-guest-experience',
+    title: 'A connected guest experience, end to end',
     practice: 'Experience',
     industry: 'Hospitality',
     location: 'Middle East',

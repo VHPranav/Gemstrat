@@ -65,7 +65,7 @@ export const digitalProducts = {
       'Switch over in stages and reconcile records after each release.',
       'Monitor failures and give your team a runbook for recovery.',
     ],
-    work: ['connected-operating-model', 'digital-customer-journey'],
+    work: ['connected-operating-model', 'connected-guest-experience'],
     stack: ['PostgreSQL', 'Node.js', 'Azure', 'Docker', 'Python', 'GraphQL'],
     faqs: [
       ['Can you work with our existing systems?', 'Yes. We start by checking what each system exposes through APIs, events or exports. That helps us decide where to integrate, where to adapt and where replacement would solve a genuine constraint.'],
@@ -103,7 +103,7 @@ export const digitalProducts = {
       'Test redirects, forms, analytics, accessibility and mobile speed.',
       'Train editors and review site health after launch.',
     ],
-    work: ['digital-customer-journey', 'one-brand-every-touchpoint'],
+    work: ['connected-guest-experience', 'one-brand-every-touchpoint'],
     stack: ['Next.js', 'React', 'TypeScript', 'Shopify', 'WordPress', 'Figma'],
     faqs: [
       ['Can our team update the site?', 'Yes. We configure editing roles, reusable page sections and previews around your publishing workflow. Handover includes training for editors and administrators.'],
@@ -141,7 +141,7 @@ export const digitalProducts = {
       'Test on devices, run a beta and roll out in stages.',
       'Track crashes and usage, then prioritise the next release.',
     ],
-    work: ['digital-customer-journey', 'connected-operating-model'],
+    work: ['connected-guest-experience', 'connected-operating-model'],
     stack: ['Swift', 'Kotlin', 'Flutter', 'React', 'TypeScript', 'Firebase'],
     faqs: [
       ['Should we build native, cross-platform or for the web?', 'We look at how people access the product, whether it needs device features or offline access, and who will maintain it. That evidence guides the choice before we commit to a stack.'],

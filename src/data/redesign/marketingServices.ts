@@ -26,9 +26,14 @@ export type MarketingService = {
   signature: string;
   signatureNote: string;
   title: string;
+  /** The page's <title>, where it differs from "Title — GEMSTRAT" */
+  metaTitle?: string;
   headline: string;
   subtext: string;
+  /** The page's meta description */
   description: string;
+  /** The closing line above "Start a project" (default: "Your story is next.") */
+  closing?: string;
   format: 'billboard' | 'feed' | 'camera';
   builds: Five<Visual & { title: string; body: string }>;
   campaigns: readonly [Campaign, Campaign] | readonly [Campaign, Campaign, Campaign];
@@ -128,32 +133,34 @@ export const marketingServices = {
     wash: '#161616',
     poster: productionStill('01-cold-open').image,
     mobilePoster: productionStill('01-cold-open').mobileImage,
-    opportunity: ['You can explain what you do.', 'Or show the moment it matters.', 'Some stories only work when you see them.'],
+    opportunity: ['You can tell people what you do.', 'Or you can make them feel it.', 'Great video grabs attention in seconds, stays in the mind for days and turns viewers into believers, buyers and fans.'],
     signature: 'Find the moment.',
-    signatureNote: 'Bring the detail that tells the story into focus.',
+    signatureNote: 'Great film videography chases the moment that matters. Those real, unscripted details become marketing videos for business that people watch, share and remember.',
     title: 'Film & Content Production',
+    metaTitle: 'Video Production Firm for Brand & Corporate Films | Gemstrat',
     headline: 'Stories, shot to be remembered.',
-    subtext: 'Produce films, cutdowns and stills with a clear story and a deliberate point of view.',
-    description: 'GEMSTRAT develops and produces brand films, commercials, corporate video, social content, photography and post-production.',
+    subtext: 'Lights, camera, results. Gemstrat brings a consultant’s strategic thinking to every frame. As a strategy-led video production firm, it turns business goals into brand films, commercials and video content that spark emotion and move audiences to act.',
+    description: 'Gemstrat brings consulting-grade strategy to the screen, producing brand films, corporate videos and marketing videos for businesses built around clear commercial goals.',
+    closing: 'Let’s make something worth watching.',
     format: 'camera',
     builds: [
-      { title: 'Brand films', body: 'Find the scene that carries the story. Build the film around what it makes people feel.', ...productionStill('02-brand-films') },
-      { title: 'Commercials', body: 'Make the product and promise clear in seconds. Plan the cutdowns before the shoot.', ...productionStill('03-commercials') },
-      { title: 'Corporate video', body: 'Put real people and processes on screen. Give each interview or explanation a clear job.', ...productionStill('04-corporate-video') },
-      { title: 'Social content', body: 'Shoot for the vertical frame. Capture alternate openings and clean space for captions.', ...productionStill('05-social-content') },
-      { title: 'Photography & post-production', body: 'Shoot for the layout. Finish motion and stills with a consistent grade, mix and asset list.', ...productionStill('06-post-production') },
+      { title: 'Brand films', body: 'Cinematic brand films built around the one scene that captures who you are and makes audiences fall for your story.', ...productionStill('02-brand-films') },
+      { title: 'Commercials', body: 'Punchy commercials that land the product and the promise in seconds, built to win attention on TV, digital and social.', ...productionStill('03-commercials') },
+      { title: 'Corporate video', body: 'Corporate video production that brings real people, real processes and real achievements to life, earning trust from clients, investors and talent.', ...productionStill('04-corporate-video') },
+      { title: 'Social content', body: 'Scroll-stopping video content shot for the vertical frame, packed with bold hooks and fast cutdowns for every platform.', ...productionStill('05-social-content') },
+      { title: 'Photography & post-production', body: 'Sharp photography and expert video editing services, from color grading to sound design, that give every frame a polished, premium finish.', ...productionStill('06-post-production') },
     ],
     campaigns: [
-      { name: 'The people behind the precision', sector: 'Brand film', ...productionStill('07-campaign-precision'), value: 74, suffix: '%', result: 'illustrative completion rate', idea: 'Interviews and observed work turn a company’s technical promise into a short film about the people who keep it.' },
-      { name: 'One shoot, a season of stories', sector: 'Social production', ...productionStill('08-campaign-season'), value: 420, suffix: 'K', result: 'illustrative video views', idea: 'A shot plan covers a hero edit, product demonstrations and vertical cutdowns in one production window.' },
+      { name: 'The people behind the precision', sector: 'Brand film', client: 'Illustrative engagement', ...productionStill('07-campaign-precision'), value: 74, suffix: '%', result: 'illustrative completion rate', idea: 'Candid interviews and behind-the-scenes footage turn deep technical expertise into a corporate film that clients and new hires actually want to watch.' },
+      { name: 'One shoot, a season of stories', sector: 'Social production', client: 'Illustrative engagement', ...productionStill('08-campaign-season'), value: 420, suffix: 'K', result: 'illustrative video views', idea: 'One power-packed shoot fuels an entire season of content, from a hero film to product demos and weeks of social posts.' },
     ],
     platforms: ['YouTube', 'Vimeo', 'Instagram', 'TikTok', 'Adobe'],
     faqs: [
-      ['Can you take a film from idea to final delivery?', 'Yes. We can develop the treatment, produce the shoot and manage the edit, grade, sound and delivery. We agree review points before production.'],
-      ['How do you budget a shoot?', 'We scope cast, locations, crew, shooting days, post-production and the versions you need. The estimate shows where choices in production or rights affect the total.'],
-      ['Do you make vertical and short-form versions?', 'Yes. We plan framing and coverage for each format during pre-production, so shorter and vertical edits have their own composition and opening.'],
-      ['Can you edit material we have already shot?', 'Yes. We review the footage, audio, permissions and delivery requirements first, then agree which versions and finishing work are feasible.'],
-      ['Do you provide captions and usage rights?', 'We agree caption languages, music and talent rights, source files and master formats in the scope, including territory and duration where applicable.'],
+      ['Can you take a film from idea to final delivery?', 'Absolutely, from the first spark of an idea to the final cut, every stage of film production is handled end to end, including the treatment, script, shoot, edit and delivery.'],
+      ['How do you budget a shoot?', 'Based on the scope of the project. Cast, locations, crew, shooting days and post-production are all costed upfront, so the budget is clear before the cameras roll.'],
+      ['Do you make vertical and short-form versions?', 'Yes, every shoot is planned for every screen, so each story looks just as powerful in vertical as it does in widescreen.'],
+      ['Can you edit material we have already shot?', 'Yes, our video editing services breathe new life into existing footage, checking the visuals, audio and permissions before cutting it into a polished, high-impact film.'],
+      ['Do you provide captions and usage rights?', 'Yes, caption languages, music licensing and talent usage rights are all agreed upfront, so every video is ready to share across every channel, worry-free.'],
     ],
   },
 } satisfies Record<string, MarketingService>;

@@ -255,7 +255,7 @@ export function Credits({ service, next }: { service: MarketingService; next: Ma
             </ul>
           </div>
           <div className={`${css.wrap} ${css.creditCTA}`}>
-            <p>Your story is next.</p>
+            <p>{service.closing ?? 'Your story is next.'}</p>
             <Link href="/contact" prefetch={false} className={css.project}>Start a project <span aria-hidden="true">↗</span></Link>
           </div>
         </div>

@@ -66,27 +66,27 @@
     "headline": "Find where AI can make a difference.",
     "image": "/images/about/ai-consulting-pilot.webp",
     "art": "contour-sculpture",
-    "intro": "Choosing where to use AI is a business decision. Gemstrat helps teams examine opportunities, understand readiness and decide which applications deserve further investment.",
+    "intro": "Every business is talking about AI. Far fewer know where it truly adds value. Gemstrat’s AI consulting pinpoints the opportunities that matter most to your business, tests them through focused pilots and guides your teams to adopt AI with confidence.",
     "steps": [
       {
         "title": "Find useful opportunities",
-        "body": "Review tasks and decisions with the people doing them. Assess use cases against business value, data availability, feasibility and risk."
+        "body": "Workshops with the people closest to the work uncover the tasks and decisions where AI can deliver real, measurable value."
       },
       {
         "title": "Test the assumptions",
-        "body": "Define a focused pilot, a meaningful baseline and a way to evaluate output quality. Identify integration requirements and where human review is needed."
+        "body": "Each shortlisted use case is tested through a focused pilot with a clear baseline and agreed success criteria, so decisions rest on evidence, not hype."
       },
       {
         "title": "Prepare for adoption",
-        "body": "Translate the findings into an implementation recommendation, with owners and the organisational changes needed to use the solution."
+        "body": "Findings become a practical implementation plan covering budget, timeline, ownership and the change management your teams need."
       }
     ],
     "outputs": "opportunity assessment, use-case shortlist, readiness review and pilot recommendation",
     "faq": {
       "question": "Do we need to choose a model first?",
-      "answer": "Begin with the task and evaluation criteria; tool selection follows those needs."
+      "answer": "No, start with the business problem and how your team works today. The right model or tool becomes clear once the use case is defined."
     },
-    "cta": "Find the right starting point for AI.",
+    "cta": "Start with the opportunity, not the hype.",
     "specialty": false
   },
   {
@@ -96,27 +96,27 @@
     "headline": "Give your AI ambition a direction.",
     "image": "/images/about/ai-strategy-roadmap.webp",
     "art": "angular-convergence",
-    "intro": "An AI strategy gives individual experiments a common direction. Gemstrat helps teams connect AI adoption to business priorities, investment decisions, responsibilities and practical safeguards.",
+    "intro": "Scattered AI experiments rarely add up to real business value. Gemstrat’s AI strategy consulting aligns every initiative with clear business goals, then sets the roadmap, governance and operating model needed to scale AI with confidence.",
     "steps": [
       {
         "title": "Decide where to focus",
-        "body": "Identify the business outcomes AI should support and prioritise a portfolio of opportunities. Assess data, architecture and workforce readiness alongside potential value."
+        "body": "Leadership agrees on the business outcomes AI should drive, from cost efficiency to new revenue, and ranks opportunities by value and feasibility."
       },
       {
         "title": "Define how decisions will be made",
-        "body": "Establish proposed ownership, review criteria and escalation routes. Address data access, evaluation, human oversight and ongoing monitoring in the operating model."
+        "body": "Ownership, review criteria and escalation routes are established, giving every AI initiative clear accountability from day one."
       },
       {
         "title": "Build an adoption roadmap",
-        "body": "Sequence pilots, integration work and staff development. Agree how progress will be assessed and when to revisit investment decisions."
+        "body": "Pilots, integration work and talent development are sequenced into a realistic plan with owners, milestones and review points."
       }
     ],
-    "outputs": "AI ambition, prioritised portfolio, adoption roadmap, proposed governance and capability plan",
+    "outputs": "AI ambition, prioritized portfolio, adoption roadmap, proposed governance and capability plan",
     "faq": {
-      "question": "What makes a roadmap usable?",
-      "answer": "Clear dependencies, accountable owners, review points and agreed measures."
+      "question": "What makes an AI roadmap usable?",
+      "answer": "A usable AI roadmap has clear dependencies, accountable owners, regular review points and agreed measures of success. It guides real decisions every quarter instead of sitting in a slide deck."
     },
-    "cta": "Define your AI direction.",
+    "cta": "Make AI a strategic advantage.",
     "specialty": false
   },
   {
@@ -126,27 +126,27 @@
     "headline": "Better workflows. More possibility.",
     "image": "/images/about/automation-robotic-arm.webp",
     "art": "interlocking-loops",
-    "intro": "Useful automation fits the way work actually happens. Gemstrat helps teams examine repetitive processes, choose suitable automation and design how people and systems will work together.",
+    "intro": "Your teams should spend their time on decisions, not data entry. Gemstrat’s AI and automation consulting finds the repetitive work holding your business back and replaces it with intelligent workflows that run faster, cost less and scale with you.",
     "steps": [
       {
         "title": "Map the workflow",
-        "body": "Document inputs, hand-offs, decisions and exceptions. Identify where rules-based automation is sufficient and where AI may add value."
+        "body": "Every input, hand-off, decision and exception in your workflow is documented, revealing where automation will deliver the greatest return."
       },
       {
         "title": "Design for real conditions",
-        "body": "Plan integrations, access controls, human approvals and exception handling. Define how output quality and failures will be observed."
+        "body": "Integrations, access controls, human approvals and exception handling are planned upfront, so the solution works in real business conditions, not just in a demo."
       },
       {
         "title": "Pilot and improve",
-        "body": "Test against a baseline before expanding the workflow. Review completion time, error rates, rework and adoption rather than promising a fixed saving."
+        "body": "A focused pilot is tested against a clear baseline, and the workflow scales only once the results are proven."
       }
     ],
     "outputs": "workflow assessment, automation design, pilot scope, operating procedures and evaluation plan",
     "faq": {
       "question": "Can every step be automated?",
-      "answer": "Suitability depends on data, consequences and the need for judgement; define human review where appropriate."
+      "answer": "No, the right level of automation depends on your data, the risk involved and how much human judgment each step needs. Automation goes where it adds value, and people stay in control where it matters."
     },
-    "cta": "Explore a workflow worth improving.",
+    "cta": "Free your team for the work that matters.",
     "specialty": false
   },
   {
@@ -366,7 +366,7 @@
     "headline": "Make every encounter matter.",
     "image": "/images/experience/brand-experience.webp",
     "art": "contour-ribbon",
-    "intro": "Make the brand promise tangible in the moments customers experience. Map priority journeys, identify gaps and define how digital, physical and human touchpoints should work together.",
+    "intro": "From your website to your storefront to every service conversation, each interaction tells customers who you are. Gemstrat’s brand experience design makes every one of them consistent, memorable and true to your brand.",
     "steps": [
       {
         "title": "Customer journeys",
@@ -383,7 +383,7 @@
     ],
     "outputs": "customer journeys, experience principles, touchpoint improvements",
     "faq": null,
-    "cta": "Tell us what you have in mind",
+    "cta": "Turn first impressions into lasting loyalty.",
     "specialty": true
   },
   {
