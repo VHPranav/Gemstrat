@@ -8,7 +8,9 @@
 
 export type Practice = 'Transform' | 'Intelligence' | 'Experience' | 'People';
 
-export interface CaseFigure { value: number; decimals?: number; prefix?: string; suffix?: string; label: string }
+/** `count: false` shows the figure as it is, without counting up from 0
+ *  (for "Day 1" or a range like "3–6", where a count reads as a wrong number) */
+export interface CaseFigure { value: number; decimals?: number; prefix?: string; suffix?: string; label: string; count?: false }
 
 export interface CaseStudy {
   slug: string;
@@ -54,8 +56,8 @@ export const CASES: CaseStudy[] = [
     approach: 'We mapped the current-state architecture, simplified complex processes into clear visual structures and sequenced the rebuild into fast, focused sprints.',
     tags: ['Business transformation', 'Enterprise architecture'],
     figures: [
-      { value: 1, prefix: 'Day ', label: 'strategic clarity on priorities' },
-      { value: 6, prefix: '3–', suffix: ' months', label: 'from current-state map to rebuilt model' },
+      { value: 1, prefix: 'Day ', label: 'strategic clarity on priorities', count: false },
+      { value: 6, prefix: '3–', suffix: ' months', label: 'from current-state map to rebuilt model', count: false },
     ],
     result: 'Clarity from day one, and a business rebuilt to scale.',
     scope: 'Twelve-week engagement across operations, finance and technology.',
@@ -159,4 +161,4 @@ export const CASES: CaseStudy[] = [
 ];
 
 export const formatFigure = (f: CaseFigure, t = 1) =>
-  `${f.prefix ?? ''}${(f.value * t).toFixed(f.decimals ?? 0)}${f.suffix ?? ''}`;
+  `${f.prefix ?? ''}${(f.value * (f.count === false ? 1 : t)).toFixed(f.decimals ?? 0)}${f.suffix ?? ''}`;

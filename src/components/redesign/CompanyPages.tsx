@@ -3,6 +3,7 @@ import { ABOUT_CONTENT, type ClarityContent } from './clarityContent';
 import Image from 'next/image';
 import Link from 'next/link';
 import { groups, process, services, values, regions } from '@/data/redesign/content';
+import { SITE } from './site';
 import { Arrow, ContactCTA, Eyebrow, JumpNav, PageFooter, PageFrame, SectionHead, ServiceCards, styles } from './PageParts';
 
 // Our purpose: the same scroll scene as About, 1:1, with its own copy
@@ -30,7 +31,6 @@ const PURPOSE_CONTENT: ClarityContent = {
 };
 
 // Structured data for Our purpose: the page, and the organization it's about
-const SITE = 'https://gemstrat.com';
 const PURPOSE_SCHEMA = {
   '@context': 'https://schema.org',
   '@graph': [

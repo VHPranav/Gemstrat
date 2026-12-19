@@ -6,27 +6,27 @@
     "headline": "Change with a clear direction.",
     "image": "/images/about/high-speed-train.webp",
     "art": "angular-convergence",
-    "intro": "Business transformation starts with a clear view of where the organisation needs to go and what is holding it back. Gemstrat helps connect business ambition with operating models, processes, technology and the people who will deliver the change.",
+    "intro": "A boutique business transformation consultancy with a global footprint. We help startups, scaleups and enterprises rethink business models, redesign operations and turn strategy into measurable results, whether you’re exploring new revenue streams, facing stagnation or planning a market shift.",
     "steps": [
       {
         "title": "Set the direction",
-        "body": "Examine the current business model, customer needs and performance challenges. Agree priorities and define what successful change would look like."
+        "body": "It starts with an assessment of your business model, customers, operations and data, followed by leadership alignment on priorities."
       },
       {
         "title": "Design the future business",
-        "body": "Work through changes to the operating model, processes, responsibilities and supporting technology. Make dependencies and trade-offs visible before implementation."
+        "body": "Next comes the design of your future operating model, processes, roles and technology, with risks mapped before implementation."
       },
       {
         "title": "Turn direction into delivery",
-        "body": "Build a sequenced transformation roadmap with owners, milestones and measures. Support implementation planning, organisational change and progress reviews."
+        "body": "Delivery follows in phases, backed by a clear roadmap, change management and regular reviews with your leadership."
       }
     ],
-    "outputs": "current-state assessment, future operating model, prioritised initiatives, transformation roadmap and measurement plan",
+    "outputs": "current-state assessment, future operating model, prioritized initiatives, transformation roadmap and measurement plan",
     "faq": {
-      "question": "Where should transformation begin?",
-      "answer": "Start with the business problem, its baseline and the decisions that need to change."
+      "question": "Where should business transformation begin?",
+      "answer": "With the business problem and a clear baseline. From there, digital transformation strategies are focused where they create the most value."
     },
-    "cta": "Plan your next phase of change.",
+    "cta": "Ready to transform your business?",
     "specialty": false
   },
   {
@@ -36,27 +36,27 @@
     "headline": "See the whole. Plan the next.",
     "image": "/images/about/scalable-scaffolding.webp",
     "art": "wire-figure",
-    "intro": "A clear architecture helps a business see how its capabilities, processes, information and systems fit together. Gemstrat helps map that picture and plan the changes needed to support business priorities.",
+    "intro": "The backbone of every scalable business. Gemstrat’s enterprise architecture services map and align your people, processes and technology, so you can streamline operations and grow with confidence.",
     "steps": [
       {
         "title": "Understand the current landscape",
-        "body": "Map business capabilities, critical workflows, applications, data flows and integrations. Identify duplicated effort, dependencies and constraints."
+        "body": "Business capabilities, workflows, applications and data flows are mapped first, building one visual picture of your enterprise."
       },
       {
         "title": "Define the target state",
-        "body": "Connect the business strategy to a practical future architecture. Agree principles, responsibilities and the decisions that will guide investment."
+        "body": "Next, your business strategy is translated into a practical target state, guided by proven enterprise architecture frameworks and your own constraints."
       },
       {
         "title": "Plan the transition",
-        "body": "Prioritise changes by business value, feasibility and dependency. Create an architecture roadmap that teams can use when planning delivery."
+        "body": "Finally, changes are prioritized by business value, feasibility and risk, then turned into a transition roadmap your teams can deliver."
       }
     ],
     "outputs": "capability map, process maps, application landscape, current and future-state views, architecture principles and transition roadmap",
     "faq": {
-      "question": "How is this different from an IT review?",
-      "answer": "It connects technology decisions to business capabilities and operating needs."
+      "question": "How is enterprise architecture different from an IT review?",
+      "answer": "An IT review looks at technology in isolation. Enterprise architecture connects people, process and technology to business strategy, showing what to change and why."
     },
-    "cta": "Map your business for what comes next.",
+    "cta": "Growth needs a blueprint. Let’s draw yours.",
     "specialty": false
   },
   {
@@ -186,27 +186,27 @@
     "headline": "A clear place in the world.",
     "image": "/images/experience/brand-strategy.webp",
     "art": "angular-convergence",
-    "intro": "Brand strategy gives a business a clear place in the market and a reason for people to choose it. Gemstrat helps clarify who the brand serves, what it stands for and how that should guide communication and experience.",
+    "intro": "Gemstrat’s brand strategy services define how your business is positioned, perceived and chosen. From brand audits and positioning to messaging and brand architecture, every element is built on research and aligned to your growth goals.",
     "steps": [
       {
         "title": "Understand the market",
-        "body": "Explore audiences, competitors and the business's ambitions. Identify the needs and perceptions the brand must address."
+        "body": "A brand audit, customer research and competitor analysis establish where your brand stands and where it can grow."
       },
       {
         "title": "Define a position",
-        "body": "Develop the value proposition, positioning and core narrative. Clarify portfolio relationships where several brands or offerings need to work together."
+        "body": "Insights are translated into your value proposition, positioning statement and core brand narrative, approved with your leadership team."
       },
       {
         "title": "Make it usable",
-        "body": "Translate strategy into messaging priorities and practical guidance for teams. Connect the direction to identity, campaigns and customer touchpoints."
+        "body": "The strategy is delivered as a messaging framework, tone of voice and brand guidelines your teams can apply consistently."
       }
     ],
     "outputs": "audience insights, positioning, value proposition, brand architecture where needed and messaging framework",
     "faq": {
       "question": "Is a rebrand always necessary?",
-      "answer": "First establish the gap; the answer may be clearer positioning or more consistent delivery."
+      "answer": "No, a brand audit identifies the gaps first. In many cases, sharper positioning and messaging deliver more value than a full rebrand."
     },
-    "cta": "Clarify what your brand stands for.",
+    "cta": "Make your brand the obvious choice.",
     "specialty": false
   },
   {
@@ -216,27 +216,27 @@
     "headline": "A character all your own.",
     "image": "/images/experience/brand-identity.webp",
     "art": "contour-sculpture",
-    "intro": "Identity makes a brand recognisable in everyday use. Gemstrat develops visual and verbal systems that help a business express its strategy across the places people encounter it.",
+    "intro": "Your brand identity is how the market recognizes you before anyone reads a word. Gemstrat’s brand identity design covers logo, visual identity and brand voice, built as one system.",
     "steps": [
       {
         "title": "Build the system",
-        "body": "Explore the identity direction, then develop logo usage, typography, colour, imagery and layout principles. Define voice and messaging guidance alongside the visual work where agreed."
+        "body": "Every strong identity starts with a clear creative direction. From there, logo, typography, color and brand voice are shaped together, so your business identity feels unmistakably yours."
       },
       {
         "title": "Apply it to real touchpoints",
-        "body": "Test the system on relevant digital and physical applications. Ensure it can adapt across formats without losing coherence."
+        "body": "The system is tested on real digital, print, packaging and in-store applications to confirm it performs everywhere."
       },
       {
         "title": "Support rollout",
-        "body": "Prepare brand guidelines, assets and agreed templates so teams can use the identity consistently."
+        "body": "Brand guidelines, assets and templates are delivered so teams can launch with confidence."
       }
     ],
     "outputs": "identity system, asset library, usage guidelines and rollout templates",
     "faq": {
-      "question": "Is identity just a logo?",
-      "answer": "The system includes the visual and verbal choices that support recognition across touchpoints."
+      "question": "Is brand identity just a logo?",
+      "answer": "No, the identity of a brand is the full system of visual and verbal elements, including logo, color, typography, imagery and brand voice."
     },
-    "cta": "Build an identity your team can use.",
+    "cta": "Make your first impression unforgettable.",
     "specialty": false
   },
   {
@@ -250,23 +250,23 @@
     "steps": [
       {
         "title": "Connect the foundations",
-        "body": "Align the brand's purpose, audience and position with its identity and message."
+        "body": "It starts with aligning your brand's purpose, audience and positioning with its look and voice."
       },
       {
         "title": "Plan the experience",
-        "body": "Map the touchpoints that matter to customers and staff. Prioritise the gaps between the brand promise and the experience people receive."
+        "body": "Next, the touchpoints that matter most to your customers and team are mapped, and the first improvements chosen."
       },
       {
         "title": "Activate consistently",
-        "body": "Coordinate launch materials, campaign communication and practical brand tools. Establish how teams will review consistency as the business grows."
+        "body": "Finally, launch materials, campaigns and brand guidelines roll out together, and the brand is managed so it stays consistent."
       }
     ],
     "outputs": "integrated brand plan, priority touchpoint map, campaign direction and rollout toolkit",
     "faq": {
-      "question": "How does this differ from brand identity?",
-      "answer": "Identity defines expression; 360° branding connects that expression to strategy, activation and experience."
+      "question": "How does 360° branding differ from brand identity?",
+      "answer": "Brand identity is how your brand looks and sounds. 360° branding makes sure it shows up the same way everywhere customers meet you."
     },
-    "cta": "Connect your brand across every touchpoint.",
+    "cta": "Make your brand consistent everywhere it appears.",
     "specialty": false
   },
   {

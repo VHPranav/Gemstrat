@@ -143,7 +143,8 @@ export function ExperienceHero({ service }: { service: Service }) {
     <div className={css.exStage} data-stage data-nav-light>
       <div className={css.exGrid} data-grid aria-hidden="true">{Array.from({ length: 13 }, (_, i) => <i key={i} />)}</div>
       <div className={css.exBoard}>
-        <div className={`${css.exPiece} ${css.exTitle}`} data-piece data-title>
+        {/* A long headline steps down a size so it stays inside its cell (under the header) */}
+        <div className={`${css.exPiece} ${css.exTitle}`} data-piece data-title data-long={service.headline.length > 44 || undefined}>
           <small>{words(`${service.group} · ${service.title}`)}</small>
           <h1>{words(service.headline)}</h1>
         </div>

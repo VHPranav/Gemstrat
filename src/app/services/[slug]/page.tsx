@@ -11,6 +11,7 @@ import { serviceDetails } from '@/components/redesign/serviceDetails';
 import { LuxeBody, LuxeHero } from '@/components/redesign/LuxeShowcase';
 import { PeopleBody, PeopleHero } from '@/components/redesign/people/PeopleStrategy';
 import { PEOPLE_PAGES } from '@/components/redesign/people/peoplePages';
+import { AREA_SERVED, SITE } from '@/components/redesign/site';
 export const dynamicParams = false;
 export function generateStaticParams() {
  const slugs = new Set([...services.map(s => s.slug), ...Object.keys(digitalProducts), ...Object.keys(marketingServices)]);
@@ -36,7 +37,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
  }
  const service = services.find(s => s.slug === slug);
- return { title: `${service?.title ?? 'Service'} — Gemstrat`, description: service?.intro };
+ const details = serviceDetails[slug];
+ return { title: details?.metaTitle ?? `${service?.title ?? 'Service'} — Gemstrat`, description: details?.metaDescription ?? service?.intro };
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
  const { slug } = await params;
@@ -47,14 +49,28 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
  const service = services.find(s => s.slug === slug); if (!service) notFound();
  // Services with their extra content written use the new template; the rest keep the older page for now
  const details = serviceDetails[slug];
- if (details && slug === 'gemstrat-luxe') return <PageFrame key={slug} about hero={<LuxeHero service={service} />} category={service.group} title={service.headline} intro={service.intro} cta={false}>
+ if (!details) return <ServicePage key={slug} service={service} />;
+ // Structured data: the service, and its questions
+ const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+   { '@type': 'Service', '@id': `${SITE}/services/${slug}#service`, name: service.title, url: `${SITE}/services/${slug}`, description: details.metaDescription ?? service.intro, provider: { '@id': `${SITE}/#organization`, '@type': 'Organization', name: 'Gemstrat', url: SITE }, areaServed: AREA_SERVED.map(name => ({ '@type': 'Place', name })) },
+   { '@type': 'FAQPage', '@id': `${SITE}/services/${slug}#faq`, mainEntity: details.faqs.map(faq => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })) },
+  ],
+ };
+ const jsonLd = <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replaceAll('<', '\\u003c') }} />;
+ if (slug === 'gemstrat-luxe') return <PageFrame key={slug} about hero={<LuxeHero service={service} />} category={service.group} title={service.headline} intro={service.intro} cta={false}>
+  {jsonLd}
   <LuxeBody service={service} details={details} />
  </PageFrame>;
- if (details && PEOPLE_PAGES.includes(slug)) return <PageFrame key={slug} about hero={<PeopleHero service={service} />} category={service.group} title={service.headline} intro={service.intro} ctaTitle={service.cta}>
+ if (PEOPLE_PAGES.includes(slug)) return <PageFrame key={slug} about hero={<PeopleHero service={service} />} category={service.group} title={service.headline} intro={service.intro} ctaTitle={service.cta} ctaText={details.ctaText}>
+  {jsonLd}
   <PeopleBody service={service} details={details} />
  </PageFrame>;
- if (details) return <PageFrame key={slug} about hero={<LegacyServiceHero service={service} />} category={service.group} title={service.headline} intro={service.intro} ctaTitle={service.cta} ctaTitleWidth={slug === 'ai-consulting' ? '9em' : undefined}>
+ // The H1 can differ from the headline the service cards show
+ const hero = details.heroHeadline ? { ...service, headline: details.heroHeadline } : service;
+ return <PageFrame key={slug} about hero={<LegacyServiceHero service={hero} />} category={service.group} title={hero.headline} intro={service.intro} ctaTitle={service.cta} ctaText={details.ctaText} ctaTitleWidth={slug === 'ai-consulting' ? '9em' : undefined}>
+  {jsonLd}
   <LegacyServiceTemplate service={service} details={details} />
  </PageFrame>;
- return <ServicePage key={slug} service={service} />;
 }

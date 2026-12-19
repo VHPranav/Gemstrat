@@ -2,13 +2,13 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { invalidateScrollFrame, onScrollFrame } from '@/lib/scrollFrame';
 import { drawHorizonWipe } from './horizonWipe';
 import { setWordStyle } from '@/lib/wordStyle';
 import { services, type Service } from '@/data/redesign/content';
 import { CASES, formatFigure } from './theoryContent';
-import type { ServiceDetails } from './serviceDetails';
+import { serviceDetails, type ServiceDetails } from './serviceDetails';
 import { clamp, ease, isLite, isStill, mix, pinned, reveal, span, useFrame, wipesOn, words } from './serviceMotion';
 import { IntelligenceHero } from './IntelligenceScenes';
 import { DotMatrixApproach } from './DotScenes';
@@ -105,14 +105,7 @@ function Hero({ service }: { service: Service }) {
       {/* The headline, centred, with the photo set inside it as a small window */}
       <div className={css.heroCentre} data-title>
         {!['business-transformation', 'enterprise-architecture'].includes(service.slug) && <small>{words(`${service.group} · ${service.title}`)}</small>}
-        {service.slug === 'enterprise-architecture'
-          // "See ▢ the whole." / "Plan the next." with the second line starting under the window
-          ? <h1 aria-label={service.headline} className={css.headlineSplit}>
-            <span aria-hidden="true"><span data-w>See{' '}</span></span>
-            <span aria-hidden="true"><span className={`${css.heroWindow} ${css.heroWindowBase}`} data-window />{' '}<span data-w>the{' '}</span><span data-w>whole.</span></span>
-            <span aria-hidden="true" className={css.headlineSecond}><span data-w>Plan{' '}</span><span data-w>the{' '}</span><span data-w>next.</span></span>
-          </h1>
-          : <h1 aria-label={service.headline}>{(() => {
+        <h1 aria-label={service.headline}>{(() => {
           const all = service.headline.split(' ');
           const at = Math.max(1, Math.round(all.length * .4));
           return <>
@@ -120,12 +113,26 @@ function Hero({ service }: { service: Service }) {
             <span className={css.heroWindow} data-window aria-hidden="true" />{' '}
             {all.slice(at).map((word, i) => <span key={at + i} data-w aria-hidden="true">{word}{' '}</span>)}
           </>;
-        })()}</h1>}
+        })()}</h1>
       </div>
       <p className={css.heroIntro} data-intro>{words(service.intro)}</p>
       <span className={css.hint} data-hint aria-hidden="true">Scroll</span>
     </div>
   </section>;
+}
+
+/** The text, with each of `links` (in the order they appear) made a link */
+function linked(text: string, links: { text: string; href: string }[] = []) {
+  const out: ReactNode[] = [];
+  let rest = text;
+  for (const link of links) {
+    const at = rest.indexOf(link.text);
+    if (at < 0) continue;
+    out.push(rest.slice(0, at), <Link key={link.href} href={link.href}>{link.text}</Link>);
+    rest = rest.slice(at + link.text.length);
+  }
+  out.push(rest);
+  return out;
 }
 
 // ---------------------------------------------------------------------------
@@ -153,6 +160,8 @@ export function Covers({ items, wipe, singleLine }: { items: ServiceDetails['cov
     el.querySelectorAll<HTMLElement>('[data-cover-body]').forEach((body, i) => {
       const near = 1 - Math.min(1, Math.abs(i - active) * 2.2);
       body.style.opacity = String(near);
+      // The lines sit on top of each other: only the one showing takes clicks (on its links)
+      body.style.pointerEvents = near > .5 ? '' : 'none';
       body.style.transform = `translate3d(0, ${((1 - near) * 10).toFixed(1)}px, 0)`;
     });
     const counter = el.querySelector<HTMLElement>('[data-count]');
@@ -161,12 +170,12 @@ export function Covers({ items, wipe, singleLine }: { items: ServiceDetails['cov
   return <section className={`${css.covers} ${w.className}`} ref={root} id="covers" data-nav-light data-lead={w['data-lead']} data-trail={w['data-trail']} style={{ ...w.style, height: `calc(${Math.round(Math.max(3, items.length * .5 + 1) * 100)}svh + var(--wipe-extra, 0px))` }}>
     <div className={css.coversStage}>
       <div className={css.coversHead}>
-        <small>What we cover</small>
+        <h2>What we cover</h2>
         <p className={css.count}><span data-count>01</span> / {String(items.length).padStart(2, '0')}</p>
-        <div className={css.coverBodies}>{items.map(item => <p key={item.title} data-cover-body>{item.body}</p>)}</div>
+        <div className={css.coverBodies}>{items.map(item => <p key={item.title} data-cover-body>{linked(item.body, item.links)}</p>)}</div>
       </div>
       <ol className={singleLine ? `${css.dial} ${css.singleLineDial}` : css.dial}>{items.map((item, i) => <li key={item.title} data-cover>
-        <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><span>{item.title}</span>
+        <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><h3>{item.title}</h3>
       </li>)}</ol>
     </div>
   </section>;
@@ -402,7 +411,9 @@ function Result({ slug, wipe }: { slug: string; wipe?: Wipe }) {
     photo.style.filter = isLite() || focus >= 1 ? '' : `blur(${((1 - focus) * 22).toFixed(1)}px)`;
     photo.style.setProperty('--scale', String(mix(1.12, 1, focus)));
     reveal([...el.querySelectorAll<HTMLElement>('[data-result-copy] [data-w]')], still ? 1 : span(t, .2, .45), still);
-    const count = still ? 1 : 1 - (1 - span(t, .38, .66)) ** 3;
+    // The figures count up while they fade in, and land soon after (.34–.44),
+    // so a half-counted number isn't left on screen while the reader scrolls
+    const count = still ? 1 : 1 - (1 - span(t, .36, .52)) ** 3;
     el.querySelectorAll<HTMLElement>('[data-figure]').forEach((figure, i) => {
       figure.textContent = formatFigure(study.figures[i], count);
     });
@@ -451,7 +462,8 @@ export function Related({ service, connected }: { service: Service; connected?: 
       <Link href={`/services/${s.slug}`}>
         <span className={css.relatedGroup}>{s.group}</span>
         <span className={css.relatedTitle}>{s.title}</span>
-        <span className={css.relatedLine}>{s.headline}</span>
+        {/* The same line as that page's own headline */}
+        <span className={css.relatedLine}>{serviceDetails[s.slug]?.heroHeadline ?? s.headline}</span>
         <span aria-hidden="true">→</span>
       </Link>
     </li>)}</ul>
