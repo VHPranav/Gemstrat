@@ -4,6 +4,26 @@ export const services = serviceData;
 export type Service = (typeof services)[number];
 export const groups = ['Transform', 'Intelligence', 'Experience', 'People & Growth'];
 
+/** Experience has many services, so it is shown in smaller named groups
+    (on What we do and in the menu); the other practices are shown whole */
+export const experienceSets = [
+  { title: 'Brand', slugs: ['brand-strategy', 'brand-identity', '360-branding', 'brand-experience'] },
+  { title: 'Marketing & content', slugs: ['advertising-marketing', 'neo-marketing', 'film-content-production'] },
+  { title: 'Digital', slugs: ['digital-solutions', 'web-development', 'app-development'] },
+  { title: 'Private clients', slugs: ['gemstrat-luxe'] },
+];
+
+/** A practice's services in their named groups; anything no group names goes under "More" */
+export function serviceSets(group: string) {
+  const list = services.filter(service => service.group === group);
+  if (group !== 'Experience') return [{ title: group, services: list }];
+  const named = new Set(experienceSets.flatMap(set => set.slugs));
+  const sets = experienceSets.map(set => ({ title: set.title, services: set.slugs.map(slug => list.find(service => service.slug === slug)).filter(service => !!service) }));
+  const rest = list.filter(service => !named.has(service.slug));
+  if (rest.length) sets.push({ title: 'More', services: rest });
+  return sets.filter(set => set.services.length);
+}
+
 export const regions = [
   { slug: 'united-states', name: 'United States', city: 'New York', image: '/images/monuments/one-world-trade-center.webp', intro: 'Bring your next business challenge into focus. Connect strategic priorities with the systems, experiences and team capabilities needed to deliver them.', focus: ['Business transformation', 'AI adoption', 'Digital experiences'], services: ['business-transformation', 'ai-strategy', 'digital-solutions'] },
   { slug: 'canada', name: 'Canada', city: 'Toronto', image: '/images/monuments/cn-tower.webp', intro: 'Connect your business direction with practical plans for change. Bring strategic, technical and creative perspectives together around your priorities.', focus: ['Process clarity', 'Digital products', 'Brand consistency'], services: ['enterprise-architecture', 'digital-solutions', 'brand-strategy'] },

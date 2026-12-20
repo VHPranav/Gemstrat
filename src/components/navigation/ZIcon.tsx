@@ -1,9 +1,8 @@
-import { S_PIECE_SHADES, S_PIECES } from '@/lib/heroObject';
+import { S_PIECE_SHADES, S_PIECES } from '@/lib/brandMark';
 
 // ---------------------------------------------------------------------------
 // ZIcon / ZPieceGlyph
-// The logo's mark as flat SVG: the wordmark's S (lib/heroObject's
-// S_PIECES), the way round it is in the logo (the hero's 3D logo is the
+// The logo's mark as flat SVG: the wordmark's S (S_PIECES), the way round it is in the logo (the hero's 3D logo is the
 // mirrored Z; the menu shows the S). White pieces take currentColor (so the
 // icon flips with the navbar over light sections); the diagonal keeps its
 // grey.

@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { playIntroWhenHeroVisible } from '@/lib/intro';
 
 // ---------------------------------------------------------------------------
@@ -35,7 +34,9 @@ export default function Loader({ enabled = LOADER_ENABLED }: { enabled?: boolean
 
     if (!enabled) {
       root.classList.remove('is-loading');
-      ScrollTrigger.refresh();
+      if (!document.getElementById('marketing-service')) {
+        void import('gsap/ScrollTrigger').then(({ ScrollTrigger }) => ScrollTrigger.refresh());
+      }
       playIntroWhenHeroVisible();
       return;
     }
@@ -82,7 +83,7 @@ export default function Loader({ enabled = LOADER_ENABLED }: { enabled?: boolean
             root.classList.remove('is-loading');
             // Browsers without scrollbar-gutter gain a scrollbar here, so
             // pinned sections must re-measure the (now narrower) page
-            ScrollTrigger.refresh();
+            void import('gsap/ScrollTrigger').then(({ ScrollTrigger }) => ScrollTrigger.refresh());
             unblock();
             setDone(true);
             playIntroWhenHeroVisible();

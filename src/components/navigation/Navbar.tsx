@@ -9,7 +9,7 @@ import { ZIcon } from '@/components/navigation/ZIcon';
 import { usePathname, useRouter } from 'next/navigation';
 import { goTo, setRouterPush } from '@/lib/navigate';
 import type { ZMenuLink } from './ZMenu';
-import { groups, services } from '@/data/redesign/content';
+import { groups, serviceSets } from '@/data/redesign/content';
 
 // The Z menu (three.js) loads on its own, the first time the button is
 // hovered, focused or pressed
@@ -23,10 +23,11 @@ const ZMenu = dynamic(() => import('@/components/navigation/ZMenu'), { ssr: fals
 // dark-on-light while it sits over the white sections.
 // ---------------------------------------------------------------------------
 
-// Every service, grouped by practice, for the menu's services panel
-const SERVICE_GROUPS = groups.map(group => ({
-  title: group,
-  links: services.filter(service => service.group === group).map(service => ({ label: service.title, href: `/services/${service.slug}` })),
+// Every service for the menu's services panel, grouped by practice, with
+// Experience split into its named groups (as on What we do)
+const SERVICE_GROUPS = groups.flatMap(group => serviceSets(group)).map(set => ({
+  title: set.title,
+  links: set.services.map(service => ({ label: service.title, href: `/services/${service.slug}` })),
 }));
 
 const MENU_LINKS: ZMenuLink[] = [
@@ -55,6 +56,7 @@ export default function Navbar() {
   const router = useRouter();
   const pathname = usePathname();
   const contactHref = pathname === '/' ? '/#contact' : '/contact';
+  const prefetchShellLinks = pathname.startsWith('/services/') ? false : undefined;
   useEffect(() => {
     setRouterPush((href) => router.push(href));
     return () => setRouterPush(null);
@@ -130,7 +132,7 @@ export default function Navbar() {
   const light = isLight && menu === 'closed';
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-[900] pointer-events-none">
+    <header data-site-header data-tone={light ? 'light' : 'dark'} className="fixed top-0 left-0 right-0 z-[900] pointer-events-none">
       {/* The menu sits below the bar, so the bar's buttons stay on top */}
       {armed && (
         <ZMenu
@@ -152,6 +154,7 @@ export default function Navbar() {
         {/* Left: logo */}
         <Link
           href="/#hero"
+          prefetch={prefetchShellLinks}
           onClick={go('#hero')}
           style={{ animationDelay: '0.8s' }}
           className="nav-item-in pointer-events-auto flex items-center h-10 transition-opacity duration-300 hover:opacity-75"
@@ -210,6 +213,7 @@ export default function Navbar() {
           {/* Let's talk */}
           <Link
             href={contactHref}
+            prefetch={prefetchShellLinks}
             onClick={go(pathname === '/' ? '#contact' : '/contact')}
             style={{ animationDelay: '0.92s' }}
             className={`nav-item-in pointer-events-auto group flex items-center justify-between ${LETS_TALK_WIDTH} h-7 sm:h-8 pl-3 pr-2.5 sm:pl-3.5 sm:pr-3 font-sans text-[10px] sm:text-[11px] uppercase tracking-[0.04em] transition-colors duration-300 ${

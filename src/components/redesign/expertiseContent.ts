@@ -1,4 +1,4 @@
-import { services } from '@/data/redesign/content';
+import { services, serviceSets } from '@/data/redesign/content';
 
 export const capabilities = [
   {
@@ -28,11 +28,13 @@ export const capabilities = [
 ].map(capability => ({
   ...capability,
   services: services.filter(service => service.group === capability.name),
+  // Only practices split into named groups get them
+  sets: capability.name === 'Experience' ? serviceSets(capability.name) : undefined,
 }));
 
 export const challenges = [
-  { id: 'scale', question: 'How do we scale?', body: 'Connect your operating model, systems and people plan with the next phase of the business.', services: ['business-transformation', 'enterprise-architecture', 'people-strategy', 'growth-partnership'] },
-  { id: 'ai', question: 'Where can AI help?', body: 'Start with a specific task and a measurable pilot, supported by a clear direction for adoption.', services: ['ai-consulting', 'ai-strategy', 'ai-intelligent-automation', 'technical-training'] },
+  { id: 'scale', question: 'How do we scale?', body: 'Connect your operating model, systems and people plan with the next phase of the business.', services: ['business-transformation', 'enterprise-architecture', 'people-strategy', 'leadership-development'] },
+  { id: 'ai', question: 'Where can AI help?', body: 'Start with a specific task and a measurable pilot, supported by a clear direction for adoption.', services: ['ai-consulting', 'ai-strategy', 'ai-intelligent-automation'] },
   { id: 'customer', question: 'How do we connect our customer experience?', body: 'Align the promise of your brand with what customers encounter across digital and physical touchpoints.', services: ['brand-strategy', 'brand-identity', 'digital-solutions', 'brand-experience'] },
-  { id: 'change', question: 'How do we prepare our people for change?', body: 'Bring business priorities, leadership capability and relevant learning into one delivery plan.', services: ['business-transformation', 'people-strategy', 'leadership-development', 'hr-leadership-training'] },
+  { id: 'change', question: 'How do we prepare our people for change?', body: 'Bring business priorities, leadership capability and relevant learning into one delivery plan.', services: ['business-transformation', 'people-strategy', 'leadership-development'] },
 ];

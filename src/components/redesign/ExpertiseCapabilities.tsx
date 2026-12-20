@@ -56,9 +56,14 @@ export default function ExpertiseCapabilities() {
           <h2>{words(capability.title)}</h2>
           <p className={css.description}>{words(capability.body)}</p>
           <p className={css.outputs}>{capability.outputs}</p>
-          <ul className={css.serviceLinks}>{capability.services.map(service => <li key={service.slug}>
+          {capability.sets ? <div className={css.serviceSets}>{capability.sets.map(set => <div key={set.title}>
+            <h3 className={css.setTitle}>{set.title}</h3>
+            <ul className={css.setLinks}>{set.services.map(service => <li key={service.slug}>
+              <Link href={`/services/${service.slug}`}>{service.title}<span aria-hidden="true">↗</span></Link>
+            </li>)}</ul>
+          </div>)}</div> : <ul className={css.serviceLinks}>{capability.services.map(service => <li key={service.slug}>
             <Link href={`/services/${service.slug}`}>{service.title}<span aria-hidden="true">↗</span></Link>
-          </li>)}</ul>
+          </li>)}</ul>}
         </div>
         <CapabilityVisual src={capability.image} alt={capability.alt} />
       </div>
