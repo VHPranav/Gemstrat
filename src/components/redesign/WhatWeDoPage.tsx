@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { PageFrame } from './PageParts';
-import ExpertiseScene from './ExpertiseScene';
+import ExpertiseHero from './ExpertiseHero';
 import ExpertiseCapabilities from './ExpertiseCapabilities';
 import ExpertiseExplorer from './ExpertiseExplorer';
 import { CASES } from './theoryContent';
@@ -10,7 +10,7 @@ import css from './expertise.module.css';
 export default function WhatWeDoPage() {
   return <PageFrame about theme="dark" category="What we do" title="Different disciplines. One connected practice."
     intro="Business, technology, brand and people, connected around your priorities."
-    hero={<ExpertiseScene />} ctaTitle="What would you like to move forward?">
+    hero={<ExpertiseHero />} ctaTitle="What would you like to move forward?">
     <ExpertiseCapabilities />
     <ExpertiseExplorer />
     <section className={css.work}>
