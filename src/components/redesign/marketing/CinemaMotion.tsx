@@ -27,10 +27,10 @@ export function CinemaMotion() {
     const mobile = window.matchMedia('(max-width: 700px)');
     const cameraClock = root.querySelector<HTMLElement>('[data-camera-clock]');
     const opportunity = root.querySelector<HTMLElement>('[data-opportunity]');
-    const strip = root.querySelector<HTMLElement>('[data-film-strip]')!;
-    const shots = [...strip.querySelectorAll<HTMLElement>('[data-film-shot]')];
-    const nav = [...strip.querySelectorAll<HTMLElement>('[data-scene-link]')];
-    const signature = root.querySelector<HTMLElement>('[data-signature]')!;
+    const strip = root.querySelector<HTMLElement>('[data-film-strip]');
+    const shots = [...root.querySelectorAll<HTMLElement>('[data-film-shot]')];
+    const nav = [...root.querySelectorAll<HTMLElement>('[data-scene-link]')];
+    const signature = root.querySelector<HTMLElement>('[data-signature]');
     const credits = root.querySelector<HTMLElement>('[data-credits]')!;
     // Act I statement words, and a fixed scattered order for them to dissolve in
     // (the same idea as the home page statement)
@@ -39,7 +39,7 @@ export function CinemaMotion() {
       .sort((a, b) => a.k - b.k)
       .reduce<number[]>((rank, { i }, order) => { rank[i] = order; return rank; }, []);
     const screens = [...root.querySelectorAll<HTMLElement>('[data-screen-value]')];
-    const feed = [...signature.querySelectorAll<HTMLElement>('[data-feed-value]')];
+    const feed = [...root.querySelectorAll<HTMLElement>('[data-feed-value]')];
     const feedNumber = new Intl.NumberFormat('en');
     let currentShot = -1;
     let introTimer = 0;
@@ -55,8 +55,8 @@ export function CinemaMotion() {
       const motion = motionOn();
       const box = root.getBoundingClientRect();
       const actOneBox = opportunity?.getBoundingClientRect();
-      const stripBox = strip.getBoundingClientRect();
-      const signatureBox = signature.getBoundingClientRect();
+      const stripBox = strip?.getBoundingClientRect();
+      const signatureBox = signature?.getBoundingClientRect();
       const creditsBox = credits.getBoundingClientRect();
       const screensBoxes = screens.map((element) => element.closest('[data-screening]')!.getBoundingClientRect());
       const stageProgress = (b: DOMRect) => clamp(-b.top / Math.max(1, b.height - height));
@@ -75,25 +75,29 @@ export function CinemaMotion() {
         setWordStyle(word, 1 - dissolve, dissolve * 10, -dissolve * 16);
       });
 
-      const shotProgress = stageProgress(stripBox) * (shots.length - 1);
-      const fraction = shotProgress % 1;
-      const move = clamp((fraction - .63) / .32);
-      const transition = move * move * (3 - 2 * move);
-      const position = Math.floor(shotProgress) + transition;
-      strip.style.setProperty('--film-travel', `${-position * 100}%`);
-      const nextShot = motion && !mobile.matches ? Math.round(position) : -1;
-      if (nextShot !== currentShot) {
-        nav[currentShot]?.removeAttribute('aria-current');
-        nav[nextShot]?.setAttribute('aria-current', 'step');
-        currentShot = nextShot;
+      if (strip && stripBox) {
+        const shotProgress = stageProgress(stripBox) * (shots.length - 1);
+        const fraction = shotProgress % 1;
+        const move = clamp((fraction - .63) / .32);
+        const transition = move * move * (3 - 2 * move);
+        const position = Math.floor(shotProgress) + transition;
+        strip.style.setProperty('--film-travel', `${-position * 100}%`);
+        const nextShot = motion && !mobile.matches ? Math.round(position) : -1;
+        if (nextShot !== currentShot) {
+          nav[currentShot]?.removeAttribute('aria-current');
+          nav[nextShot]?.setAttribute('aria-current', 'step');
+          currentShot = nextShot;
+        }
       }
 
-      const signatureProgress = motion ? stageProgress(signatureBox) : 1;
-      signature.style.setProperty('--feed-travel', `${-Math.min(2, signatureProgress * 2) * 100}%`);
-      signature.style.setProperty('--focus', `${(1 - clamp(signatureProgress * 1.65)) * 9}px`);
-      for (const counter of feed) {
-        const number = feedNumber.format(Math.round(Number(counter.dataset.feedValue) * (.2 + signatureProgress * .8)));
-        if (counter.textContent !== number) counter.textContent = number;
+      if (signature && signatureBox) {
+        const signatureProgress = motion ? stageProgress(signatureBox) : 1;
+        signature.style.setProperty('--feed-travel', `${-Math.min(2, signatureProgress * 2) * 100}%`);
+        signature.style.setProperty('--focus', `${(1 - clamp(signatureProgress * 1.65)) * 9}px`);
+        for (const counter of feed) {
+          const number = feedNumber.format(Math.round(Number(counter.dataset.feedValue) * (.2 + signatureProgress * .8)));
+          if (counter.textContent !== number) counter.textContent = number;
+        }
       }
 
       screens.forEach((counter, i) => {
@@ -110,7 +114,7 @@ export function CinemaMotion() {
 
     const launch = requestAnimationFrame(() => {
       if (isHandoffPending()) window.dispatchEvent(new Event(HANDOFF_PAGE));
-      if (preference.matches || presented) return;
+      if (root.dataset.grade !== 'camera' || preference.matches || presented) return;
       try {
         if (sessionStorage.getItem(introKey)) return;
         sessionStorage.setItem(introKey, '1');
@@ -123,7 +127,7 @@ export function CinemaMotion() {
 
     const navigate = (event: MouseEvent) => {
       const link = (event.target as HTMLElement).closest<HTMLElement>('[data-scene-link]');
-      if (!link || !motionOn() || mobile.matches) return;
+      if (!strip || !link || !motionOn() || mobile.matches) return;
       event.preventDefault();
       const top = strip.getBoundingClientRect().top + window.scrollY;
       const distance = strip.offsetHeight - window.innerHeight;
@@ -159,7 +163,7 @@ export function CinemaMotion() {
 
     root.setAttribute('data-cinema-ready', '');
     const unsubscribe = onScrollFrame(update);
-    strip.addEventListener('click', navigate);
+    strip?.addEventListener('click', navigate);
     introDialog.addEventListener('close', clearIntro);
     preference.addEventListener('change', changed);
     mobile.addEventListener('change', update);
@@ -170,7 +174,7 @@ export function CinemaMotion() {
       unsubscribe();
       textObserver.disconnect();
       prerollObserver.disconnect();
-      strip.removeEventListener('click', navigate);
+      strip?.removeEventListener('click', navigate);
       introDialog.removeEventListener('close', clearIntro);
       preference.removeEventListener('change', changed);
       mobile.removeEventListener('change', update);

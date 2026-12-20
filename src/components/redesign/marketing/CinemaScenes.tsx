@@ -32,14 +32,14 @@ function Bars() {
   return <div className={css.bars} aria-hidden="true"><i /><i /></div>;
 }
 
-export function ColdOpen({ headline, poster, mobilePoster, loop, mobileLoop, format }: MarketingService) {
+export function ColdOpen({ headline, heroArt, poster, mobilePoster, loop, mobileLoop, format }: MarketingService) {
   return (
     <header className={`${css.scene} ${css.cold}`} id="cold-open" data-cinema-scene>
       <div className={css.coldMedia}>
         <picture>
-          {mobilePoster && <source media="(max-width: 700px)" srcSet={mobilePoster} />}
+          {!heroArt && mobilePoster && <source media="(max-width: 700px)" srcSet={mobilePoster} />}
           {/* The static export serves the pre-sized WebP sources directly. */}
-          <img src={poster} alt="" fetchPriority="high" width="1400" height="930" className={css.still} />
+          <img src={heroArt ?? poster} alt="" fetchPriority="high" width={heroArt ? 1200 : 1400} height={heroArt ? 1200 : 930} className={css.still} />
         </picture>
         {loop && <ColdOpenVideo source={loop} mobileSource={mobileLoop} />}
       </div>
@@ -48,7 +48,7 @@ export function ColdOpen({ headline, poster, mobilePoster, loop, mobileLoop, for
       <Bars />
       <div className={`${css.wrap} ${css.coldCopy} ${css.textIn}`} {...textIn}>
         <h1><Words text={headline} /></h1>
-        <a href="#title-card" className={css.scrollCue}><span aria-hidden="true">↓</span> Scroll to roll</a>
+        <a href="#title-card" className={css.scrollCue}><span aria-hidden="true">↓</span> {format === 'camera' ? 'Scroll to roll' : 'Explore'}</a>
       </div>
       {format === 'camera' && <span className={css.mediaNote}>{loop ? 'Motion study · Placeholder' : 'Illustrative film still'}</span>}
     </header>
@@ -76,8 +76,9 @@ export function TitleCard({ service }: { service: MarketingService; number?: str
  * hold, then drift up and dissolve in a scattered order. CinemaMotion drives each word.
  */
 export function Opportunity({ service }: { service: MarketingService }) {
+  const light = service.format !== 'feed';
   return (
-    <section id={service.titleCard === false ? 'title-card' : undefined} className={`${css.opportunity} ${css.light}`} data-cinema-scene data-opportunity data-nav-light aria-labelledby="opportunity-title">
+    <section id={service.titleCard === false ? 'title-card' : undefined} className={light ? `${css.opportunity} ${css.light}` : css.opportunity} data-cinema-scene data-opportunity data-nav-light={light || undefined} aria-labelledby="opportunity-title">
       <div className={`${css.scene} ${css.opportunityStage}`} data-opportunity-stage>
         <Bars />
         <div className={`${css.wrap} ${css.opportunityCopy}`}>
@@ -106,7 +107,10 @@ export function ServiceStrip({ service }: { service: MarketingService }) {
                   <p>{shot.body}</p>
                 </div>
                 <figure className={css.shotFrame} aria-hidden="true">
-                  <div className={css.shotPicture}><Still image={shot.image} position={shot.position} /><div className={css.grade} /></div>
+                  <div className={css.shotPicture} data-line-art={shot.lineArt ? '' : undefined}>
+                    <Still image={shot.lineArt ?? shot.image} position={shot.position} />
+                    {!shot.lineArt && <div className={css.grade} />}
+                  </div>
                   {service.format === 'camera' && <figcaption><span>SC. {String(index + 1).padStart(2, '0')} / {String(service.builds.length).padStart(2, '0')}</span><span>16:9 · 24 FPS</span></figcaption>}
                 </figure>
               </div>
@@ -127,26 +131,9 @@ export function ServiceStrip({ service }: { service: MarketingService }) {
   );
 }
 
-function Billboard({ service }: { service: MarketingService }) {
-  return (
-    <>
-      <Still {...service.builds[2]} />
-      <div className={css.grade} aria-hidden="true" />
-      <div className={css.deepScrim} aria-hidden="true" />
-      <div className={`${css.wrap} ${css.signatureCopy} ${css.textIn}`} {...textIn}>
-        <h2 id="signature-title"><Words text={service.signature} /></h2>
-        <p>{service.signatureNote}</p>
-      </div>
-    </>
-  );
-}
-
 function VerticalFeed({ service }: { service: MarketingService }) {
   return (
     <>
-      <Still {...service.builds[1]} />
-      <div className={css.grade} aria-hidden="true" />
-      <div className={css.deepScrim} aria-hidden="true" />
       <div className={css.phone} aria-hidden="true">
         <div className={css.feedTrack}>
           {[service.builds[0], service.builds[1], service.builds[3]].map((shot) => <div key={shot.title}><Still {...shot} /></div>)}
@@ -184,7 +171,8 @@ function Viewfinder({ service }: { service: MarketingService }) {
 }
 
 export function Signature({ service }: { service: MarketingService }) {
-  const Device = { billboard: Billboard, feed: VerticalFeed, camera: Viewfinder }[service.format];
+  if (service.format === 'billboard') return null;
+  const Device = service.format === 'feed' ? VerticalFeed : Viewfinder;
   return (
     <section className={css.signature} data-cinema-scene data-signature data-device={service.format} aria-labelledby="signature-title">
       <div className={`${css.scene} ${css.signatureStage}`} data-signature-stage>

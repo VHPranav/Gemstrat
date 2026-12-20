@@ -48,7 +48,7 @@ export function BuildMotion() {
     const stats = root.querySelector<HTMLElement>('[data-stats]')!;
     const counters = [...stats.querySelectorAll<HTMLElement>('[data-count]')];
     const buildDiagram = root.querySelector<HTMLElement>('[data-build-diagram]')!;
-    const hasAppImages = !!buildDiagram.querySelector('img[data-panel]');
+    const hasBuildImages = !!buildDiagram.querySelector('img[data-panel]');
     const buildItems = [...root.querySelectorAll<HTMLElement>('[data-build-item]')];
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     const compact = window.matchMedia('(max-width: 620px)');
@@ -155,9 +155,9 @@ export function BuildMotion() {
         if (counter.textContent !== value) counter.textContent = value;
       }
 
-      // On compact screens the App Development panel occupies the upper
+      // On compact screens the image panel occupies the upper
       // part of the viewport, leaving the reading area below it.
-      const readingPoint = scroll + viewport * (hasAppImages && compact.matches ? .72 : .53);
+      const readingPoint = scroll + viewport * (hasBuildImages && compact.matches ? .72 : .53);
       const next = boundaries.filter((boundary) => readingPoint >= boundary).length;
       if (active !== next) {
         buildDiagram.dataset.active = String(next);

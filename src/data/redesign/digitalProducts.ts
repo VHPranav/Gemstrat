@@ -42,7 +42,7 @@ export const digitalProducts = {
     subtext: 'Connect your tools, data and workflows so teams spend less time chasing information.',
     description: 'GEMSTRAT connects CRM, ERP, cloud systems and data with integrations and automation designed around how your teams work.',
     shareImage: '/images/experience/digital-solutions.webp',
-    statement: 'When sales, finance and operations see different versions of an order, work stalls. We connect the systems behind those handoffs so teams can find the right information and act on it.',
+    statement: 'When teams see different versions of the same data, work stalls. We connect the systems behind it.',
     illustration: {
       name: 'System network',
       origin: [66, 222],
@@ -81,7 +81,7 @@ export const digitalProducts = {
     subtext: 'Fast, accessible websites with a publishing setup your team can run.',
     description: 'GEMSTRAT designs and builds corporate sites, e-commerce stores, portals, content platforms and campaign landing pages.',
     shareImage: '/images/experience/web-development.webp',
-    statement: 'A website has two jobs: help visitors find what they came for, and give your team a reliable way to publish. We design those journeys together and test speed, access and search visibility before launch.',
+    statement: 'A website should help visitors find what they need, and give your team an easy way to publish.',
     illustration: {
       name: 'Browser frame',
       origin: [83, 313],

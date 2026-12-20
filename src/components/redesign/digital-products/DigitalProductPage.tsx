@@ -6,13 +6,15 @@ import { PageFooter } from '@/components/redesign/PageParts';
 import { ServiceFaq } from '@/components/redesign/ServiceFaq';
 import { CASES, formatFigure } from '@/components/redesign/theoryContent';
 import { digitalProcess, digitalReasons, getDigitalProduct } from '@/data/redesign/digitalProducts';
-import { BuildIllustration } from './BuildIllustration';
 import { BuildMotion } from './BuildMotion';
 import { TechnologyMark, technologyColor } from './TechnologyMark';
 import css from './digital-products.module.css';
 
-const appImageDirectory = '/images/app-development';
-const appBuildImages = ['ios-apps', 'android-apps', 'cross-platform-apps', 'web-apps', 'maintenance'];
+const buildImages = {
+  'web-development': ['corporate-websites', 'e-commerce', 'portals', 'content-management', 'landing-pages'],
+  'app-development': ['ios-apps', 'android-apps', 'cross-platform-apps', 'web-apps', 'maintenance'],
+  'digital-solutions': ['crm-erp', 'automation', 'cloud', 'data-ai', 'integrations'],
+};
 
 type Props = NonNullable<ReturnType<typeof getDigitalProduct>>;
 
@@ -21,7 +23,8 @@ function Arrow({ direction = '↗' }: { direction?: string }) {
 }
 
 export function DigitalProductPage({ slug, product, next }: Props) {
-  const isAppDevelopment = slug === 'app-development';
+  const images = buildImages[slug];
+  const imageDirectory = `/images/${slug}`;
   const figures = [
     { value: product.builds.length, label: 'Build disciplines' },
     { value: digitalProcess.length, label: 'Delivery stages' },
@@ -40,12 +43,10 @@ export function DigitalProductPage({ slug, product, next }: Props) {
               <p className={css.heroSub}>{product.subtext}</p>
               <Link href="/contact" prefetch={false} className={css.button}>Start a project <Arrow /></Link>
             </div>
-            {isAppDevelopment ? (
-              <figure className={css.appHero} data-hero-diagram>
-                <Image src={`${appImageDirectory}/hero.webp`} alt="" fill preload
-                  sizes="(max-width: 410px) 90vw, (max-width: 620px) 360px, (max-width: 1440px) 44vw, 630px" />
-              </figure>
-            ) : <BuildIllustration product={product} hero />}
+            <figure className={css.appHero} data-hero-diagram>
+              <Image src={`${imageDirectory}/hero.webp`} alt="" fill preload
+                sizes="(max-width: 410px) 90vw, (max-width: 620px) 360px, (max-width: 1440px) 44vw, 630px" />
+            </figure>
             <a href="#overview" className={css.explore}><Arrow direction="↓" /> Explore {product.title}</a>
           </div>
         </header>
@@ -74,16 +75,14 @@ export function DigitalProductPage({ slug, product, next }: Props) {
           <section className={`${css.wrap} ${css.section} ${css.build}`} aria-labelledby="build-heading">
             <h2 id="build-heading">What we build</h2>
             <div className={css.buildGrid}>
-              <div className={isAppDevelopment ? `${css.pinned} ${css.appPinned}` : css.pinned}>
-                {isAppDevelopment ? (
-                  <figure className={css.appBuildImages} data-build-diagram data-active="0">
-                    {appBuildImages.map((image, index) => (
-                      <Image key={image} src={`${appImageDirectory}/${image}.webp`} alt="" fill
-                        sizes="(max-width: 620px) min(90vw, 38svh, 340px), (max-width: 1440px) 43vw, 640px"
-                        data-panel={index} />
-                    ))}
-                  </figure>
-                ) : <BuildIllustration product={product} />}
+              <div className={`${css.pinned} ${css.appPinned}`}>
+                <figure className={css.appBuildImages} data-build-diagram data-active="0">
+                  {images.map((image, index) => (
+                    <Image key={image} src={`${imageDirectory}/${image}.webp`} alt="" fill
+                      sizes="(max-width: 620px) min(90vw, 38svh, 340px), (max-width: 1440px) 43vw, 640px"
+                      data-panel={index} />
+                  ))}
+                </figure>
               </div>
               <ol className={css.buildList} role="list">
                 {product.builds.map(({ title, body }, index) => (

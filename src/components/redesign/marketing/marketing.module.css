@@ -8,7 +8,8 @@
   color: var(--paper);
   color-scheme: dark;
 }
-:global(body):has(.page) :global([data-site-header]) { background: var(--coal); }
+:global(body):has(.page) :global([data-site-header]) { background: #0a0a0a; }
+:global(body):has(.page) :global([data-site-header][data-tone="light"]) { background: #fff; }
 :global(html):has(.intro[open]) { overflow: hidden; }
 .wrap { width: calc(100% - var(--edge) * 2); margin-inline: auto; }
 .page :is(h1,h2,h3,p,ol,ul,blockquote) { margin: 0; }
@@ -302,4 +303,61 @@
   .intro, .coldVideo { display: none !important; }
   .feedTrack { transform: none; }
   [data-device="camera"] .focusPull { filter: grayscale(1) contrast(1.13); }
+}
+
+.page:is([data-grade="billboard"], [data-grade="feed"]) .cold h1 {
+  font-size: clamp(42px, min(8vw, 13svh), 132px);
+  line-height: 1.04;
+  letter-spacing: -.035em;
+  max-width: 15ch;
+}
+
+.page:is([data-grade="billboard"], [data-grade="feed"]) .cold {
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 90px var(--edge) 44px;
+}
+.page:is([data-grade="billboard"], [data-grade="feed"]) .coldMedia {
+  position: relative;
+  grid-area: 1 / 2;
+  aspect-ratio: 1;
+  width: min(100%, 78svh);
+  justify-self: center;
+  mask-image: radial-gradient(ellipse, black 58%, transparent 74%);
+}
+.page:is([data-grade="billboard"], [data-grade="feed"]) .coldCopy { grid-area: 1 / 1; width: 100%; }
+.page:is([data-grade="billboard"], [data-grade="feed"]) .cold h1 { font-size: clamp(44px, 6.6vw, 108px); }
+.page:is([data-grade="billboard"], [data-grade="feed"]) .cold :is(.grade, .heroScrim, .bars) { display: none; }
+@media (max-width: 700px) {
+  .page:is([data-grade="billboard"], [data-grade="feed"]) .cold { grid-template-columns: 1fr; align-content: center; gap: 12px; }
+  .page:is([data-grade="billboard"], [data-grade="feed"]) .coldMedia { grid-area: 1 / 1; width: min(100%, 45svh); }
+  .page:is([data-grade="billboard"], [data-grade="feed"]) .coldCopy { grid-area: 2 / 1; }
+}
+@media (max-width: 600px) {
+  .page:is([data-grade="billboard"], [data-grade="feed"]) .cold h1 {
+    font-size: clamp(36px, 11.5vw, 60px);
+  }
+}
+
+.page:is([data-grade="billboard"], [data-grade="feed"]) .shotPicture {
+  aspect-ratio: 1;
+  width: min(100%, 56svh);
+  max-height: none;
+  justify-self: center;
+  outline: none;
+}
+.page:is([data-grade="billboard"], [data-grade="feed"]) .shotPicture .still { object-fit: contain; filter: none; }
+.page:is([data-grade="billboard"], [data-grade="feed"]) .shotPicture .grade { display: none; }
+
+.page[data-grade="feed"] :is(.opportunityStage, .signatureStage, .reelStage, .reelShot, .shotPicture, .bars i) {
+  background: var(--coal);
+}
+
+@media (max-width: 700px) {
+  .page[data-grade="feed"] .signatureCopy { background: var(--coal); }
+}
+
+.page .shotPicture[data-line-art] .still {
+  object-fit: contain;
+  filter: none;
 }

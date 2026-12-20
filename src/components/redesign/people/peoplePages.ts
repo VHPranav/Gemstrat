@@ -2,7 +2,7 @@
 // (plain data, so the server route and the client page can both import it).
 
 export type Page = {
-  /** The giant cropped word under the hero, and its size so it fills the grid */
+  /** The oversized word under the hero and its responsive size */
   wordmark: string; wordmarkSize: string;
   tile: string;
   statement: string;
@@ -14,11 +14,19 @@ export type Page = {
   reading: { title: string; body: string; slugs: string[] };
 };
 
+// Both pages feature the same case studies and articles.
+export const illustrations: Record<string, string> = {
+  'leaders-ready-for-whats-next': '/images/leadership-development/readiness.webp',
+  'workforce-plan-for-growth': '/images/leadership-development/workforce.webp',
+  'planning-for-adoption-before-launch': '/images/leadership-development/adoption.webp',
+  'what-a-capability-map-helps-you-decide': '/images/leadership-development/map.webp',
+};
+
 /** What differs between the two People & Growth pages */
 const PAGES: Record<string, Page> = {
   'people-strategy': {
-    wordmark: 'people', wordmarkSize: '31.5vw',
-    tile: '/images/advantage/client-centric.webp',
+    wordmark: 'people', wordmarkSize: '26vw',
+    tile: '/images/people-strategy/hero.webp',
     statement: 'Your strategy is moving. Your structure isn’t.',
     problems: [
       { title: 'Roles that no longer fit', body: 'Responsibilities grew around people rather than around the work the plan now needs.' },
@@ -30,15 +38,16 @@ const PAGES: Record<string, Page> = {
     areas: {
       title: 'Six areas, one people plan.',
       body: 'From workforce planning to HR strategy, each part of the work connects back to where the business is going.',
-      images: ['/images/about/strategy-notebook.webp', '/images/about/tower-crane.webp', '/images/about/architect-drawing.webp', '/images/scaling/spiral-staircase.webp', '/images/about/momentum-runner.webp', '/images/about/boardroom.webp'],
+      images: ['strategy', 'planning', 'organisation', 'development', 'transformation', 'hr']
+        .map(name => `/images/people-strategy/${name}.webp`),
     },
     cases: { title: 'See what changes when people plans follow the strategy.', order: ['workforce-plan-for-growth', 'leaders-ready-for-whats-next'] },
     outputs: 'Every engagement leaves clear, written outputs that leaders, HR and managers can act on.',
     reading: { title: 'Ideas for your people plans.', body: 'Practical perspectives on capability, structure and change.', slugs: ['planning-for-adoption-before-launch', 'what-a-capability-map-helps-you-decide'] },
   },
   'leadership-development': {
-    wordmark: 'leaders', wordmarkSize: '30.2vw',
-    tile: '/images/advantage/bespoke-strategy.webp',
+    wordmark: 'leaders', wordmarkSize: '25vw',
+    tile: '/images/leadership-development/hero.webp',
     statement: 'The business is moving on. Leadership habits haven’t.',
     problems: [
       { title: 'Promoted, not prepared', body: 'People step into management for their expertise, then lead without the support to do it well.' },
@@ -50,7 +59,8 @@ const PAGES: Record<string, Page> = {
     areas: {
       title: 'Six areas, one leadership plan.',
       body: 'From first-time managers to executives, each part of the programme connects to what the business needs from its leaders.',
-      images: ['/images/about/momentum-runner.webp', '/images/about/boardroom.webp', '/images/about/strategy-notebook.webp', '/images/scaling/spiral-staircase.webp', '/images/advantage/client-centric.webp', '/images/about/high-speed-train.webp'],
+      images: ['decisions', 'direction', 'management', 'capability', 'coaching', 'succession']
+        .map(name => `/images/leadership-development/${name}.webp`),
     },
     cases: { title: 'See what changes when leaders are ready.', order: ['leaders-ready-for-whats-next', 'workforce-plan-for-growth'] },
     outputs: 'Every programme leaves clear, written outputs that leaders, HR and managers can act on.',
