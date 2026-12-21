@@ -53,6 +53,7 @@ function useLiveFrames(ref: RefObject<HTMLElement | null>, tick: (el: HTMLElemen
 /** Headlines set by hand where the automatic split doesn't read well */
 const HEADLINE_LINES: Record<string, string[]> = {
   'Give your AI ambition a direction.': ['Give your AI', 'ambition a direction.'],
+  'Streamlined workflows. Built for tomorrow.': ['Streamlined workflows.', 'Built for tomorrow.'],
 };
 
 function stepLines(text: string) {
@@ -75,7 +76,7 @@ const GENERATE = 3.2;
 const REVEAL = 1.1;
 
 export function IntelligenceHero({ service }: { service: Service }) {
-  const heroImage = `/images/${service.slug}/hero.webp`;
+  const heroImage = `/images/${service.slug}/hero-background.webp`;
   const root = useRef<HTMLElement>(null);
   const field = useRef<{ dots: Dot[]; cell: number; ratio: number; cols: number; rows: number } | null>(null);
   const formedAt = useRef(0);
