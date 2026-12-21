@@ -291,7 +291,6 @@
   padding-bottom: 44px;
 }
 .page:is([data-grade="billboard"], [data-grade="feed"]) .coldMedia .still {
-  filter: none;
   object-position: center 43%;
 }
 .page:is([data-grade="billboard"], [data-grade="feed"]) .cold h1 {

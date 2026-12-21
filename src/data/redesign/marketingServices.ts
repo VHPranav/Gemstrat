@@ -74,10 +74,10 @@ export const marketingServices = {
     description: 'GEMSTRAT builds advertising campaigns from brand strategy and creative through media buying, outdoor, digital ads and measurement.',
     format: 'billboard',
     builds: [
-      { title: 'Digital ads', body: 'Pair one hook with one action. Test the ad and where it sends people.', image: '/images/marketing-film/advertising/digital.webp', lineArt: '/images/marketing-film/advertising/line-art/digital.webp' },
+      { title: 'Digital ads', body: 'Pair one hook with one action. Test the ad and where it sends people.', image: '/images/marketing-film/advertising/digital.webp', lineArt: '/images/marketing-film/advertising/line-art/digital-logo-drafting.webp' },
       { title: 'Campaign analytics', body: 'Track the actions that matter. Know which creative to cut and which to back.', image: '/images/marketing-film/advertising/analytics.webp', lineArt: '/images/marketing-film/advertising/line-art/analytics.webp' },
-      { title: 'Outdoor / OOH', body: 'Design for the glance, the distance and the site. Make every word earn its space.', image: '/images/marketing-film/advertising/outdoor.webp', lineArt: '/images/marketing-film/advertising/line-art/outdoor.webp' },
-      { title: 'Media buying', body: 'Buy the moments worth showing up for. Adjust spend when the response tells you to.', image: '/images/marketing-film/advertising/media.webp', lineArt: '/images/marketing-film/advertising/line-art/media.webp' },
+      { title: 'Outdoor / OOH', body: 'Design for the glance, the distance and the site. Make every word earn its space.', image: '/images/marketing-film/advertising/outdoor.webp', lineArt: '/images/marketing-film/advertising/line-art/outdoor-drafting.webp' },
+      { title: 'Media buying', body: 'Buy the moments worth showing up for. Adjust spend when the response tells you to.', image: '/images/marketing-film/advertising/media.webp', lineArt: '/images/marketing-film/advertising/line-art/media-allocation-drafting.webp' },
       { title: 'Brand strategy', body: 'Find the one thing people should remember. Turn it into a message the campaign can prove.', image: '/images/marketing-film/advertising/brand.webp', lineArt: '/images/marketing-film/advertising/line-art/brand.webp' },
     ],
     campaigns: [
