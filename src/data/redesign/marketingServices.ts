@@ -20,22 +20,26 @@ export type MarketingService = {
   wash: string;
   poster: string;
   mobilePoster?: string;
+  heroArt?: string;
   loop?: string;
   mobileLoop?: string;
-  opportunity: readonly [string, string, string];
+  opportunity: readonly [string, ...string[]];
+  /** Set false to leave out the "Directed by" credit roll */
+  credits?: boolean;
+  /** Show the opportunity line inside the title card instead of its own section */
+  joinIntro?: boolean;
+  /** Set false to leave out the title card (the opportunity scene follows the opening) */
+  titleCard?: boolean;
   signature: string;
   signatureNote: string;
-  title: string;
-  /** The page's <title>, where it differs from "Title — GEMSTRAT" */
   metaTitle?: string;
+  closing?: string;
+  title: string;
   headline: string;
   subtext: string;
-  /** The page's meta description */
   description: string;
-  /** The closing line above "Start a project" (default: "Your story is next.") */
-  closing?: string;
   format: 'billboard' | 'feed' | 'camera';
-  builds: Five<Visual & { title: string; body: string }>;
+  builds: Five<Visual & { title: string; body: string; lineArt?: string }>;
   campaigns: readonly [Campaign, Campaign] | readonly [Campaign, Campaign, Campaign];
   platforms: readonly Platform[];
   testimonial?: { quote: string; name: string; company: string };
@@ -57,11 +61,11 @@ export const marketingServices = {
     film: 'The Campaign',
     grade: '#eeeeee',
     wash: '#4a4a4a',
-    poster: '/images/marketing-film/advertising-marketing.webp',
-    mobilePoster: '/images/marketing-film/advertising-marketing-small.webp',
-    loop: '/videos/advertising-marketing-loop.webm',
-    mobileLoop: '/videos/advertising-marketing-loop-small.webm',
-    opportunity: ['The city is already full of messages.', 'The feed moves before the first line lands.', 'Give people one thing to remember.'],
+    heroArt: '/images/marketing-film/advertising/hero-background.webp',
+    poster: '/images/marketing-film/advertising/hero.webp',
+    opportunity: ['Give people one thing to remember.'],
+    credits: false,
+    titleCard: false,
     signature: 'Own the glance.',
     signatureNote: 'One idea built to travel from street to screen.',
     title: 'Advertising & Marketing',
@@ -70,11 +74,11 @@ export const marketingServices = {
     description: 'GEMSTRAT builds advertising campaigns from brand strategy and creative through media buying, outdoor, digital ads and measurement.',
     format: 'billboard',
     builds: [
-      { title: 'Brand strategy', body: 'Find the one thing people should remember. Turn it into a message the campaign can prove.', image: about + 'branding.webp', mobileImage: '/images/marketing-film/branding-small.webp' },
-      { title: 'Media buying', body: 'Buy the moments worth showing up for. Adjust spend when the response tells you to.', image: '/images/motion/night-city.webp', mobileImage: '/images/marketing-film/night-city-small.webp' },
-      { title: 'Outdoor / OOH', body: 'Design for the glance, the distance and the site. Make every word earn its space.', image: experience + 'advertising-marketing.webp', mobileImage: '/images/marketing-film/advertising-marketing-small.webp', position: '50% 49%' },
-      { title: 'Digital ads', body: 'Pair one hook with one action. Test the ad and where it sends people.', image: experience + 'neo-marketing.webp', mobileImage: '/images/marketing-film/neo-marketing-small.webp' },
-      { title: 'Campaign analytics', body: 'Track the actions that matter. Know which creative to cut and which to back.', image: about + 'strategy-notebook.webp' },
+      { title: 'Digital ads', body: 'Pair one hook with one action. Test the ad and where it sends people.', image: '/images/marketing-film/advertising/digital.webp', lineArt: '/images/marketing-film/advertising/line-art/digital.webp' },
+      { title: 'Campaign analytics', body: 'Track the actions that matter. Know which creative to cut and which to back.', image: '/images/marketing-film/advertising/analytics.webp', lineArt: '/images/marketing-film/advertising/line-art/analytics.webp' },
+      { title: 'Outdoor / OOH', body: 'Design for the glance, the distance and the site. Make every word earn its space.', image: '/images/marketing-film/advertising/outdoor.webp', lineArt: '/images/marketing-film/advertising/line-art/outdoor.webp' },
+      { title: 'Media buying', body: 'Buy the moments worth showing up for. Adjust spend when the response tells you to.', image: '/images/marketing-film/advertising/media.webp', lineArt: '/images/marketing-film/advertising/line-art/media.webp' },
+      { title: 'Brand strategy', body: 'Find the one thing people should remember. Turn it into a message the campaign can prove.', image: '/images/marketing-film/advertising/brand.webp', lineArt: '/images/marketing-film/advertising/line-art/brand.webp' },
     ],
     campaigns: [
       { name: 'A launch made for the street', sector: 'Retail launch', image: experience + 'advertising-marketing.webp', mobileImage: '/images/marketing-film/advertising-marketing-small.webp', value: 1.2, suffix: 'M', digits: 1, result: 'illustrative impressions', idea: 'A storefront launch combines high-visibility outdoor placements with a paid search route for people looking for the opening.' },
@@ -94,11 +98,12 @@ export const marketingServices = {
     film: 'The Feed',
     grade: '#e2e2e2',
     wash: '#262626',
+    heroArt: '/images/marketing-film/neo/hero-background.webp',
     poster: '/images/marketing-film/neo-marketing.webp',
     mobilePoster: '/images/marketing-film/neo-marketing-small.webp',
-    loop: '/videos/neo-marketing-loop.webm',
-    mobileLoop: '/videos/neo-marketing-loop-small.webm',
-    opportunity: ['The feed changes by the hour.', 'People know an ad when they see one.', 'Make something they decide to watch.'],
+    opportunity: ['Make something they decide to watch.'],
+    credits: false,
+    titleCard: false,
     signature: 'Earn the next second.',
     signatureNote: 'Give each post a reason to stay in the feed.',
     title: 'Neo Marketing',
@@ -107,11 +112,11 @@ export const marketingServices = {
     description: 'GEMSTRAT plans social, creator, community and performance marketing programmes with transparent measurement and responsible personalisation.',
     format: 'feed',
     builds: [
-      { title: 'Social media', body: 'Give people a reason to return. Make a publishing rhythm your team can sustain.', image: experience + 'neo-marketing.webp', mobileImage: '/images/marketing-film/neo-marketing-small.webp' },
-      { title: 'Influencer & creator', body: 'Cast for audience fit and point of view. Give creators room to sound like themselves.', image: experience + '360-branding.webp', mobileImage: '/images/marketing-film/360-branding-small.webp' },
-      { title: 'Performance marketing', body: 'Test the offer, hook and landing page together. Move spend when the results justify it.', image: experience + 'advertising-marketing.webp', mobileImage: '/images/marketing-film/advertising-marketing-small.webp' },
-      { title: 'Community', body: 'Make conversation worth having. Turn recurring audience questions into useful content.', image: experience + 'brand-experience.webp' },
-      { title: 'AI-driven marketing', body: 'Test relevant messages with consented data. Keep editorial judgment with people.', image: experience + 'digital-solutions.webp' },
+      { title: 'AI-driven marketing', body: 'Test relevant messages with consented data. Keep editorial judgment with people.', image: '/images/marketing-film/neo/ai.webp', lineArt: '/images/marketing-film/neo/line-art/ai.webp' },
+      { title: 'Influencer & creator', body: 'Cast for audience fit and point of view. Give creators room to sound like themselves.', image: '/images/marketing-film/neo/creator.webp', lineArt: '/images/marketing-film/neo/line-art/creator.webp' },
+      { title: 'Performance marketing', body: 'Test the offer, hook and landing page together. Move spend when the results justify it.', image: '/images/marketing-film/neo/performance.webp', lineArt: '/images/marketing-film/neo/line-art/performance.webp' },
+      { title: 'Social media', body: 'Give people a reason to return. Make a publishing rhythm your team can sustain.', image: '/images/marketing-film/neo/social.webp', lineArt: '/images/marketing-film/neo/line-art/social.webp' },
+      { title: 'Community', body: 'Make conversation worth having. Turn recurring audience questions into useful content.', image: '/images/marketing-film/neo/community.webp', lineArt: '/images/marketing-film/neo/line-art/community.webp' },
     ],
     campaigns: [
       { name: 'A product launch in creators’ hands', sector: 'Consumer products', image: experience + '360-branding.webp', mobileImage: '/images/marketing-film/360-branding-small.webp', value: 2.4, suffix: '×', digits: 1, result: 'illustrative lift in engagement', idea: 'Creators get one product truth and the freedom to demonstrate it in a format their followers already watch.' },
@@ -131,8 +136,8 @@ export const marketingServices = {
     film: 'The Production',
     grade: '#f7f7f7',
     wash: '#161616',
-    poster: productionStill('01-cold-open').image,
-    mobilePoster: productionStill('01-cold-open').mobileImage,
+    poster: '/images/marketing-film/production/hero-background.webp',
+    mobilePoster: '/images/marketing-film/production/hero-background-mobile.webp',
     opportunity: ['You can tell people what you do.', 'Or you can make them feel it.', 'Great video grabs attention in seconds, stays in the mind for days and turns viewers into believers, buyers and fans.'],
     signature: 'Find the moment.',
     signatureNote: 'Great film videography chases the moment that matters. Those real, unscripted details become marketing videos for business that people watch, share and remember.',
@@ -144,11 +149,11 @@ export const marketingServices = {
     closing: 'Let’s make something worth watching.',
     format: 'camera',
     builds: [
-      { title: 'Brand films', body: 'Cinematic brand films built around the one scene that captures who you are and makes audiences fall for your story.', ...productionStill('02-brand-films') },
-      { title: 'Commercials', body: 'Punchy commercials that land the product and the promise in seconds, built to win attention on TV, digital and social.', ...productionStill('03-commercials') },
-      { title: 'Corporate video', body: 'Corporate video production that brings real people, real processes and real achievements to life, earning trust from clients, investors and talent.', ...productionStill('04-corporate-video') },
-      { title: 'Social content', body: 'Scroll-stopping video content shot for the vertical frame, packed with bold hooks and fast cutdowns for every platform.', ...productionStill('05-social-content') },
-      { title: 'Photography & post-production', body: 'Sharp photography and expert video editing services, from color grading to sound design, that give every frame a polished, premium finish.', ...productionStill('06-post-production') },
+      { title: 'Brand films', body: 'Cinematic brand films built around the one scene that captures who you are and makes audiences fall for your story.', ...productionStill('02-brand-films'), lineArt: '/images/marketing-film/production/line-art/brand-films-drafting.webp' },
+      { title: 'Commercials', body: 'Punchy commercials that land the product and the promise in seconds, built to win attention on TV, digital and social.', ...productionStill('03-commercials'), lineArt: '/images/marketing-film/production/line-art/commercials-drafting.webp' },
+      { title: 'Corporate video', body: 'Corporate video production that brings real people, real processes and real achievements to life, earning trust from clients, investors and talent.', ...productionStill('04-corporate-video'), lineArt: '/images/marketing-film/production/line-art/corporate-video-drafting.webp' },
+      { title: 'Social content', body: 'Scroll-stopping video content shot for the vertical frame, packed with bold hooks and fast cutdowns for every platform.', ...productionStill('05-social-content'), lineArt: '/images/marketing-film/production/line-art/social-content-drafting.webp' },
+      { title: 'Photography & post-production', body: 'Sharp photography and expert video editing services, from color grading to sound design, that give every frame a polished, premium finish.', ...productionStill('06-post-production'), lineArt: '/images/marketing-film/production/line-art/post-production-drafting.webp' },
     ],
     campaigns: [
       { name: 'The people behind the precision', sector: 'Brand film', client: 'Illustrative engagement', ...productionStill('07-campaign-precision'), value: 74, suffix: '%', result: 'illustrative completion rate', idea: 'Candid interviews and behind-the-scenes footage turn deep technical expertise into a corporate film that clients and new hires actually want to watch.' },

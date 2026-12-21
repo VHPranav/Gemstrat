@@ -75,6 +75,7 @@ const GENERATE = 3.2;
 const REVEAL = 1.1;
 
 export function IntelligenceHero({ service }: { service: Service }) {
+  const heroImage = `/images/${service.slug}/hero.webp`;
   const root = useRef<HTMLElement>(null);
   const field = useRef<{ dots: Dot[]; cell: number; ratio: number; cols: number; rows: number } | null>(null);
   const formedAt = useRef(0);
@@ -146,11 +147,11 @@ export function IntelligenceHero({ service }: { service: Service }) {
       field.current = { dots, cell, ratio, cols, rows };
     };
     image.onload = build;
-    image.src = service.image;
+    image.src = heroImage;
     const resize = new ResizeObserver(build);
     resize.observe(canvas);
     return () => { resize.disconnect(); image.onload = null; };
-  }, [service.image]);
+  }, [heroImage]);
 
   useLiveFrames(root, (el, time) => {
     const still = isStill();
@@ -270,7 +271,7 @@ export function IntelligenceHero({ service }: { service: Service }) {
 
   return <section className={`${css.hero} ${css.ixHero}`} ref={root} id="overview">
     <div className={`${css.heroStage} ${css.ixStage}`} data-hold>
-      <div className={css.ixPhoto} data-photo aria-hidden="true"><Image src={service.image} alt="" fill sizes="100vw" priority /></div>
+      <div className={css.ixPhoto} data-photo aria-hidden="true"><Image src={heroImage} alt="" fill sizes="100vw" priority /></div>
       <canvas className={css.ixField} data-field aria-hidden="true" />
       <div className={css.ixShade} aria-hidden="true" />
       {/* The headline, centred as one block like the Our approach heading */}

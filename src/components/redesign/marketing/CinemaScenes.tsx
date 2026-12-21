@@ -32,14 +32,14 @@ function Bars() {
   return <div className={css.bars} aria-hidden="true"><i /><i /></div>;
 }
 
-export function ColdOpen({ headline, poster, mobilePoster, loop, mobileLoop }: MarketingService) {
+export function ColdOpen({ headline, heroArt, poster, mobilePoster, loop, mobileLoop, format }: MarketingService) {
   return (
     <header className={`${css.scene} ${css.cold}`} id="cold-open" data-cinema-scene>
       <div className={css.coldMedia}>
         <picture>
-          {mobilePoster && <source media="(max-width: 700px)" srcSet={mobilePoster} />}
+          {!heroArt && mobilePoster && <source media="(max-width: 700px)" srcSet={mobilePoster} />}
           {/* The static export serves the pre-sized WebP sources directly. */}
-          <img src={poster} alt="" fetchPriority="high" width="1400" height="930" className={css.still} />
+          <img src={heroArt ?? poster} alt="" fetchPriority="high" width={heroArt ? 1200 : 1400} height={heroArt ? 1200 : 930} className={css.still} />
         </picture>
         {loop && <ColdOpenVideo source={loop} mobileSource={mobileLoop} />}
       </div>
@@ -48,9 +48,9 @@ export function ColdOpen({ headline, poster, mobilePoster, loop, mobileLoop }: M
       <Bars />
       <div className={`${css.wrap} ${css.coldCopy} ${css.textIn}`} {...textIn}>
         <h1><Words text={headline} /></h1>
-        <a href="#title-card" className={css.scrollCue}><span aria-hidden="true">↓</span> Scroll to roll</a>
+        <a href="#title-card" className={css.scrollCue}><span aria-hidden="true">↓</span> {format === 'camera' ? 'Scroll to roll' : 'Explore'}</a>
       </div>
-      <span className={css.mediaNote}>{loop ? 'Motion study · Placeholder' : 'Illustrative film still'}</span>
+      {format === 'camera' && <span className={css.mediaNote}>{loop ? 'Motion study · Placeholder' : 'Illustrative film still'}</span>}
     </header>
   );
 }
@@ -58,10 +58,14 @@ export function ColdOpen({ headline, poster, mobilePoster, loop, mobileLoop }: M
 export function TitleCard({ service }: { service: MarketingService; number?: string }) {
   return (
     <section className={`${css.scene} ${css.titleCard} ${css.light}`} id="title-card" data-cinema-scene data-nav-light aria-labelledby="film-title">
-      <div className={`${css.wrap} ${css.titleCopy} ${css.textIn}`} data-title-copy {...textIn}>
+      {service.joinIntro ? <div className={`${css.wrap} ${css.titleCopy} ${css.titleJoined} ${css.textIn}`} data-title-copy {...textIn}>
+        <h2 id="film-title" className={css.titleEyebrow}>{service.title}</h2>
+        <p className={css.titleLead}><Words text={service.opportunity.join(' ')} /></p>
+        <p className={css.titleSub}>{service.subtext}</p>
+      </div> : <div className={`${css.wrap} ${css.titleCopy} ${css.textIn}`} data-title-copy {...textIn}>
         <h2 id="film-title"><Words text={service.title} /></h2>
         <p>{service.subtext}</p>
-      </div>
+      </div>}
     </section>
   );
 }
@@ -72,8 +76,9 @@ export function TitleCard({ service }: { service: MarketingService; number?: str
  * hold, then drift up and dissolve in a scattered order. CinemaMotion drives each word.
  */
 export function Opportunity({ service }: { service: MarketingService }) {
+  const light = service.format !== 'feed';
   return (
-    <section className={`${css.opportunity} ${css.light}`} data-cinema-scene data-opportunity data-nav-light aria-labelledby="opportunity-title">
+    <section id={service.titleCard === false ? 'title-card' : undefined} className={light ? `${css.opportunity} ${css.light}` : css.opportunity} data-cinema-scene data-opportunity data-nav-light={light || undefined} aria-labelledby="opportunity-title">
       <div className={`${css.scene} ${css.opportunityStage}`} data-opportunity-stage>
         <Bars />
         <div className={`${css.wrap} ${css.opportunityCopy}`}>
@@ -102,8 +107,11 @@ export function ServiceStrip({ service }: { service: MarketingService }) {
                   <p>{shot.body}</p>
                 </div>
                 <figure className={css.shotFrame} aria-hidden="true">
-                  <div className={css.shotPicture}><Still image={shot.image} position={shot.position} /><div className={css.grade} /></div>
-                  <figcaption><span>SC. {String(index + 1).padStart(2, '0')} / {String(service.builds.length).padStart(2, '0')}</span><span>16:9 · 24 FPS</span></figcaption>
+                  <div className={css.shotPicture} data-line-art={shot.lineArt ? '' : undefined}>
+                    <Still image={shot.lineArt ?? shot.image} position={shot.position} />
+                    {!shot.lineArt && <div className={css.grade} />}
+                  </div>
+                  {service.format === 'camera' && <figcaption><span>SC. {String(index + 1).padStart(2, '0')} / {String(service.builds.length).padStart(2, '0')}</span><span>16:9 · 24 FPS</span></figcaption>}
                 </figure>
               </div>
             </article>
@@ -117,50 +125,9 @@ export function ServiceStrip({ service }: { service: MarketingService }) {
             ))}
           </nav>
         </div>
-        <div className={css.slateCut} data-slate-cut aria-hidden="true" />
         <Bars />
       </div>
     </section>
-  );
-}
-
-function Billboard({ service }: { service: MarketingService }) {
-  return (
-    <>
-      <Still {...service.builds[2]} />
-      <div className={css.grade} aria-hidden="true" />
-      <div className={css.deepScrim} aria-hidden="true" />
-      <div className={css.billboardWipe} aria-hidden="true" />
-      <div className={`${css.wrap} ${css.signatureCopy} ${css.textIn}`} {...textIn}>
-        <h2 id="signature-title"><Words text={service.signature} /></h2>
-        <p>{service.signatureNote}</p>
-      </div>
-    </>
-  );
-}
-
-function VerticalFeed({ service }: { service: MarketingService }) {
-  return (
-    <>
-      <Still {...service.builds[1]} />
-      <div className={css.grade} aria-hidden="true" />
-      <div className={css.deepScrim} aria-hidden="true" />
-      <div className={css.phone} aria-hidden="true">
-        <div className={css.feedTrack}>
-          {[service.builds[0], service.builds[1], service.builds[3]].map((shot) => <div key={shot.title}><Still {...shot} /></div>)}
-        </div>
-        <div className={css.phoneTop}><span>GEMSTRAT</span><span>9:16</span></div>
-        <div className={css.phoneBottom}>
-          <span><b data-feed-value="42800">42,800</b> Views</span>
-          <span><b data-feed-value="8400">8,400</b> Likes</span>
-          <span>Simulated activity</span>
-        </div>
-      </div>
-      <div className={`${css.wrap} ${css.signatureCopy} ${css.textIn}`} {...textIn}>
-        <h2 id="signature-title"><Words text={service.signature} /></h2>
-        <p>{service.signatureNote}</p>
-      </div>
-    </>
   );
 }
 
@@ -183,11 +150,11 @@ function Viewfinder({ service }: { service: MarketingService }) {
 }
 
 export function Signature({ service }: { service: MarketingService }) {
-  const Device = { billboard: Billboard, feed: VerticalFeed, camera: Viewfinder }[service.format];
+  if (service.format !== 'camera') return null;
   return (
     <section className={css.signature} data-cinema-scene data-signature data-device={service.format} aria-labelledby="signature-title">
       <div className={`${css.scene} ${css.signatureStage}`} data-signature-stage>
-        <Device service={service} />
+        <Viewfinder service={service} />
         <Bars />
       </div>
     </section>
@@ -244,16 +211,16 @@ export function Press({ testimonial }: Pick<MarketingService, 'testimonial'>) {
 
 export function Credits({ service, next }: { service: MarketingService; next: MarketingService }) {
   return (
-    <section className={css.credits} data-cinema-scene aria-labelledby="credits-title">
-      <div className={css.creditsTimeline} data-credits>
+    <section className={css.credits} data-cinema-scene aria-labelledby={service.credits !== false ? 'credits-title' : undefined} aria-label={service.credits !== false ? undefined : 'Start a project'}>
+      <div className={`${css.creditsTimeline} ${service.credits === false ? css.noCredits : ''}`} data-credits>
         <div className={`${css.scene} ${css.creditsStage}`}>
-          <div className={`${css.wrap} ${css.creditRoll}`}>
+          {service.credits !== false && <div className={`${css.wrap} ${css.creditRoll}`}>
             <h2 id="credits-title">Directed by GEMSTRAT</h2>
             <ul role="list">{service.builds.map(({ title }) => <li key={title}>{title}</li>)}</ul>
             <ul className={css.platforms} aria-label="Production and distribution platforms">
               {service.platforms.map((name) => <li key={name}><PlatformMark name={name} /></li>)}
             </ul>
-          </div>
+          </div>}
           <div className={`${css.wrap} ${css.creditCTA}`}>
             <p>{service.closing ?? 'Your story is next.'}</p>
             <Link href="/contact" prefetch={false} className={css.project}>Start a project <span aria-hidden="true">↗</span></Link>

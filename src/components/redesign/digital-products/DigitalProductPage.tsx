@@ -6,10 +6,17 @@ import { PageFooter } from '@/components/redesign/PageParts';
 import { ServiceFaq } from '@/components/redesign/ServiceFaq';
 import { CASES, formatFigure } from '@/components/redesign/theoryContent';
 import { digitalProcess, digitalReasons, getDigitalProduct } from '@/data/redesign/digitalProducts';
-import { BuildIllustration } from './BuildIllustration';
 import { BuildMotion } from './BuildMotion';
 import { TechnologyMark, technologyColor } from './TechnologyMark';
 import css from './digital-products.module.css';
+
+const solutionArtwork = ['crm', 'automation', 'cloud', 'data', 'integrations'];
+
+const buildImages = {
+  'web-development': ['corporate-websites', 'e-commerce', 'portals', 'content-management', 'landing-pages'],
+  'app-development': ['ios-apps', 'android-apps', 'cross-platform-apps', 'web-apps', 'maintenance'],
+  'digital-solutions': ['crm-erp', 'automation', 'cloud', 'data-ai', 'integrations'],
+};
 
 type Props = NonNullable<ReturnType<typeof getDigitalProduct>>;
 
@@ -17,7 +24,9 @@ function Arrow({ direction = '↗' }: { direction?: string }) {
   return <span aria-hidden="true">{direction}</span>;
 }
 
-export function DigitalProductPage({ product, number, next }: Props) {
+export function DigitalProductPage({ slug, product, next }: Props) {
+  const images = buildImages[slug];
+  const imageDirectory = `/images/${slug}`;
   const figures = [
     { value: product.builds.length, label: 'Build disciplines' },
     { value: digitalProcess.length, label: 'Delivery stages' },
@@ -30,14 +39,16 @@ export function DigitalProductPage({ product, number, next }: Props) {
         <BuildMotion />
 
         <header className={css.hero}>
+          <div className={css.heroBackground} aria-hidden="true">
+            <Image src={`${imageDirectory}/hero-background.webp`} alt="" fill preload sizes="100vw" />
+          </div>
           <div className={`${css.wrap} ${css.heroGrid}`}>
             <div className={css.heroCopy} data-hero-copy>
-              <p className={css.eyebrow}>Digital Products / {number}</p>
               <h1>{product.headline}</h1>
               <p className={css.heroSub}>{product.subtext}</p>
               <Link href="/contact" prefetch={false} className={css.button}>Start a project <Arrow /></Link>
             </div>
-            <BuildIllustration product={product} hero />
+            <div className={css.heroArtAnchor} aria-hidden="true" data-hero-diagram />
             <a href="#overview" className={css.explore}><Arrow direction="↓" /> Explore {product.title}</a>
           </div>
         </header>
@@ -63,21 +74,28 @@ export function DigitalProductPage({ product, number, next }: Props) {
             </dl>
           </section>
 
-          <section className={`${css.wrap} ${css.section} ${css.build}`} aria-labelledby="build-heading">
+          <section className={`${css.wrap} ${css.section} ${css.build}`} aria-labelledby="build-heading" data-solution-build={slug}>
             <h2 id="build-heading">What we build</h2>
-            <div className={css.buildGrid}>
-              <div className={css.pinned}>
-                <BuildIllustration product={product} />
-              </div>
-              <ol className={css.buildList} role="list">
-                {product.builds.map(({ title, body }, index) => (
-                  <li key={title} data-build-item>
-                    <span className={css.buildNumber} aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                    <div><h3>{title}</h3><p>{body}</p></div>
-                  </li>
-                ))}
-              </ol>
-            </div>
+            <ul className={css.solutionCards} role="list">
+              {product.builds.map(({ title, body }, index) => (
+                <li key={title}>
+                  <div className={css.solutionVisual} tabIndex={0} aria-labelledby={`solution-build-${index}`}>
+                    <Image
+                      src={slug === 'digital-solutions'
+                        ? `/images/digital-solutions/line-${solutionArtwork[index]}.webp`
+                        : `${imageDirectory}/line-${images[index]}.webp`}
+                      alt=""
+                      width={480}
+                      height={360}
+                    />
+                    <div className={css.solutionCopy}>
+                      <h3 id={`solution-build-${index}`}>{title}</h3>
+                      <p>{body}</p>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </section>
 
           <section className={`${css.wrap} ${css.section} ${css.process}`} data-process aria-labelledby="process-heading">

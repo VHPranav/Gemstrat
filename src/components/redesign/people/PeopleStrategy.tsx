@@ -9,18 +9,8 @@ import type { ServiceDetails } from '../serviceDetails';
 import { CASES } from '../theoryContent';
 import { isStill, span, useFrame } from '../serviceMotion';
 import { Related } from '../ServiceTemplate';
-import { pageFor, type Page } from './peoplePages';
+import { illustrations, pageFor, type Page } from './peoplePages';
 import css from './people.module.css';
-
-// ---------------------------------------------------------------------------
-// People & Growth pages (People Strategy, Leadership Development): a page
-// laid out on a visible column grid. Hairline columns
-// run the length of the page and every block sits in their cells: a hero
-// with a giant cropped wordmark, a pinned dark scene where the usual people
-// problems drift past a statement, a framed band, a grid of the six areas,
-// a dark set of cases beside a held heading, the outputs, questions and
-// reading. Headings rise in word by word, once, the first time they are seen.
-// ---------------------------------------------------------------------------
 
 const delay = (s: number) => ({ '--d': `${s.toFixed(3)}s` }) as CSSProperties;
 
@@ -54,18 +44,11 @@ const Arrow = () => <span aria-hidden="true">→</span>;
 
 export function PeopleHero({ service }: { service: Service }) {
   const page = pageFor(service.slug);
-  const root = useRef<HTMLDivElement>(null);
-  // The wordmark slides up a little as the hero scrolls away
-  useFrame(root, el => {
-    if (isStill()) return;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty('--lift', `${(span(-r.top, 0, r.height) * -90).toFixed(1)}px`);
-  });
-  return <Part as="section" className={css.hero} id="overview" data-nav-light>
-    <div ref={root} className={css.frame}>
+  return <Part as="section" className={`${css.hero} ${css.people}`} id="overview" data-drafting={page.draftingArt ? '' : undefined} data-nav-light>
+    <div className={css.frame}>
       <div className={css.heroGrid}>
         <div className={`${css.heroTile} ${css.lift}`} style={delay(.1)}>
-          <Image src={page.tile} alt="" fill sizes="(max-width: 900px) 50vw, 25vw" priority />
+          <Image src={page.tile} alt="" fill sizes="(max-width: 900px) 50vw, 25vw" preload />
         </div>
         <h1>{rise(service.headline, .25, .06)}</h1>
         <div className={css.heroAside}>
@@ -76,7 +59,7 @@ export function PeopleHero({ service }: { service: Service }) {
           </div>
         </div>
       </div>
-      <p className={css.wordmark} aria-hidden="true" style={{ '--wordmark': page.wordmarkSize } as CSSProperties}>
+      <p className={css.wordmark} data-wordmark={page.wordmark} aria-hidden="true" style={{ '--wordmark': page.wordmarkSize } as CSSProperties}>
         {page.wordmark.split('').map((l, i) => <span key={i} className={css.letter} style={delay(.15 + i * .07)}><span>{l}</span></span>)}
       </p>
     </div>
@@ -117,7 +100,7 @@ function Problems({ page }: { page: Page }) {
 
 // ---------------------------------------------------------------------------
 
-/** A framed band: the principle on the left, the three stages on the right */
+/** The approach: the principle on the left, the three stages on the right */
 function Principle({ page, steps, words }: { page: Page; steps: Service['steps']; words: string[] }) {
   return <section className={css.band} id="approach" data-nav-light>
     <div className={css.frame}>
@@ -140,7 +123,7 @@ function Principle({ page, steps, words }: { page: Page; steps: Service['steps']
 // ---------------------------------------------------------------------------
 
 
-/** The six areas: two wide cells, then four, each sitting in the grid */
+/** Six illustrated areas */
 function Areas({ page, items }: { page: Page; items: ServiceDetails['covers'] }) {
   return <section className={css.areas} id="covers" data-nav-light>
     <div className={css.frame}>
@@ -149,9 +132,9 @@ function Areas({ page, items }: { page: Page; items: ServiceDetails['covers'] })
         <p className={css.lift} style={delay(.3)}>{page.areas.body}</p>
       </Part>
       <ul className={css.areaGrid}>
-        {items.map((item, i) => <Part as="li" key={item.title} className={`${css.area} ${i < 2 ? css.areaWide : ''}`} style={delay((i < 2 ? i : i - 2) * .08)}>
+        {items.map((item, i) => <Part as="li" key={item.title} className={css.area} style={delay((i % 3) * .08)}>
           <h3>{item.title}</h3>
-          <div className={css.areaImage}><Image src={page.areas.images[i % page.areas.images.length]} alt="" fill sizes={i < 2 ? '(max-width: 760px) 90vw, 24vw' : '120px'} /></div>
+          <div className={css.areaImage}><Image src={page.areas.images[i % page.areas.images.length]} alt="" fill sizes="(max-width: 600px) 90vw, (max-width: 900px) 45vw, 30vw" /></div>
           <p>{item.body}</p>
         </Part>)}
       </ul>
@@ -174,7 +157,7 @@ function Cases({ page }: { page: Page }) {
         </Part>
         {list.map((c, i) => <Part as="article" key={c.slug} className={css.caseCard} data-pos={i % 2}>
           <span className={css.tag}>{c.industry} · {c.location}</span>
-          <div className={css.caseImage}><Image src={c.image} alt="" fill sizes="(max-width: 760px) 90vw, 25vw" /></div>
+          <div className={css.caseImage}><Image src={page.draftingArt?.[c.slug] ?? illustrations[c.slug] ?? c.image} alt="" fill sizes="(max-width: 760px) 90vw, 25vw" /></div>
           <h3>{c.title}</h3>
           <p>{c.result}</p>
           <Link href="/perspectives/case-studies" prefetch={false} className={css.textLink}>Read more <Arrow /></Link>
@@ -244,7 +227,7 @@ function Reading({ page }: { page: Page }) {
         </Part>
         {list.map((a, i) => <Part as="article" key={a.slug} className={css.post} style={delay(i * .1)}>
           <Link href={`/perspectives/insights/${a.slug}`} prefetch={false}>
-            <div className={css.postImage}><Image src={a.image} alt="" fill sizes="(max-width: 760px) 90vw, 25vw" /></div>
+            <div className={css.postImage}><Image src={page.draftingArt?.[a.slug] ?? illustrations[a.slug] ?? a.image} alt="" fill sizes="(max-width: 760px) 90vw, 25vw" /></div>
             <span className={css.postCategory}>{a.category}</span>
             <h3>{a.title}</h3>
             <p>{a.summary}</p>
@@ -262,7 +245,7 @@ export function PeopleBody({ service, details }: { service: Service; details: Se
   const steps = details.steps ?? service.steps;
   const words = details.stepWords ?? [];
   const page = pageFor(service.slug);
-  return <>
+  return <div className={css.people} data-drafting={page.draftingArt ? '' : undefined}>
     <Problems page={page} />
     <Principle page={page} steps={steps} words={words} />
     <Areas page={page} items={details.covers} />
@@ -271,5 +254,5 @@ export function PeopleBody({ service, details }: { service: Service; details: Se
     <Questions faqs={details.faqs} />
     <Reading page={page} />
     <div className={css.related}><Related service={service} connected={details.connected} /></div>
-  </>;
+  </div>;
 }

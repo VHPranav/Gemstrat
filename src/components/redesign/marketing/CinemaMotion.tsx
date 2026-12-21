@@ -26,22 +26,19 @@ export function CinemaMotion() {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     const mobile = window.matchMedia('(max-width: 700px)');
     const cameraClock = root.querySelector<HTMLElement>('[data-camera-clock]');
-    const opportunity = root.querySelector<HTMLElement>('[data-opportunity]')!;
-    const strip = root.querySelector<HTMLElement>('[data-film-strip]')!;
-    const shots = [...strip.querySelectorAll<HTMLElement>('[data-film-shot]')];
-    const nav = [...strip.querySelectorAll<HTMLElement>('[data-scene-link]')];
-    const cut = strip.querySelector<HTMLElement>('[data-slate-cut]')!;
-    const signature = root.querySelector<HTMLElement>('[data-signature]')!;
+    const opportunity = root.querySelector<HTMLElement>('[data-opportunity]');
+    const strip = root.querySelector<HTMLElement>('[data-film-strip]');
+    const shots = [...root.querySelectorAll<HTMLElement>('[data-film-shot]')];
+    const nav = [...root.querySelectorAll<HTMLElement>('[data-scene-link]')];
+    const signature = root.querySelector<HTMLElement>('[data-signature]');
     const credits = root.querySelector<HTMLElement>('[data-credits]')!;
     // Act I statement words, and a fixed scattered order for them to dissolve in
     // (the same idea as the home page statement)
-    const statement = [...opportunity.querySelectorAll<HTMLElement>('[data-statement-word]')];
+    const statement = opportunity ? [...opportunity.querySelectorAll<HTMLElement>('[data-statement-word]')] : [];
     const scatter = statement.map((_, i) => ({ i, k: Math.abs(Math.sin(i * 12.9898 + 4.1) * 43758.5453) % 1 }))
       .sort((a, b) => a.k - b.k)
       .reduce<number[]>((rank, { i }, order) => { rank[i] = order; return rank; }, []);
     const screens = [...root.querySelectorAll<HTMLElement>('[data-screen-value]')];
-    const feed = [...signature.querySelectorAll<HTMLElement>('[data-feed-value]')];
-    const feedNumber = new Intl.NumberFormat('en');
     let currentShot = -1;
     let introTimer = 0;
 
@@ -55,9 +52,9 @@ export function CinemaMotion() {
       const height = window.innerHeight;
       const motion = motionOn();
       const box = root.getBoundingClientRect();
-      const actOneBox = opportunity.getBoundingClientRect();
-      const stripBox = strip.getBoundingClientRect();
-      const signatureBox = signature.getBoundingClientRect();
+      const actOneBox = opportunity?.getBoundingClientRect();
+      const stripBox = strip?.getBoundingClientRect();
+      const signatureBox = signature?.getBoundingClientRect();
       const creditsBox = credits.getBoundingClientRect();
       const screensBoxes = screens.map((element) => element.closest('[data-screening]')!.getBoundingClientRect());
       const stageProgress = (b: DOMRect) => clamp(-b.top / Math.max(1, b.height - height));
@@ -65,7 +62,7 @@ export function CinemaMotion() {
       const time = formatClock(motion ? Math.round(clamp(-box.top / Math.max(1, box.height - height)) * 24 * 36) : 0);
       if (motion && cameraClock && cameraClock.textContent !== time) cameraClock.textContent = time;
 
-      const act = stageProgress(actOneBox);
+      const act = actOneBox ? stageProgress(actOneBox) : 0;
       const last = Math.max(1, statement.length - 1);
       statement.forEach((word, i) => {
         if (!motion) { setWordStyle(word, 1, 0, 0); return; }
@@ -76,27 +73,24 @@ export function CinemaMotion() {
         setWordStyle(word, 1 - dissolve, dissolve * 10, -dissolve * 16);
       });
 
-      const shotProgress = stageProgress(stripBox) * (shots.length - 1);
-      const fraction = shotProgress % 1;
-      const move = clamp((fraction - .63) / .32);
-      const transition = move * move * (3 - 2 * move);
-      const position = Math.floor(shotProgress) + transition;
-      strip.style.setProperty('--film-travel', `${-position * 100}%`);
-      cut.style.opacity = String(Math.sin(transition * Math.PI) * .44);
-      const nextShot = motion && !mobile.matches ? Math.round(position) : -1;
-      if (nextShot !== currentShot) {
-        nav[currentShot]?.removeAttribute('aria-current');
-        nav[nextShot]?.setAttribute('aria-current', 'step');
-        currentShot = nextShot;
+      if (strip && stripBox) {
+        const shotProgress = stageProgress(stripBox) * (shots.length - 1);
+        const fraction = shotProgress % 1;
+        const move = clamp((fraction - .63) / .32);
+        const transition = move * move * (3 - 2 * move);
+        const position = Math.floor(shotProgress) + transition;
+        strip.style.setProperty('--film-travel', `${-position * 100}%`);
+        const nextShot = motion && !mobile.matches ? Math.round(position) : -1;
+        if (nextShot !== currentShot) {
+          nav[currentShot]?.removeAttribute('aria-current');
+          nav[nextShot]?.setAttribute('aria-current', 'step');
+          currentShot = nextShot;
+        }
       }
 
-      const signatureProgress = motion ? stageProgress(signatureBox) : 1;
-      signature.style.setProperty('--reveal', String(clamp(signatureProgress * 1.65)));
-      signature.style.setProperty('--feed-travel', `${-Math.min(2, signatureProgress * 2) * 100}%`);
-      signature.style.setProperty('--focus', `${(1 - clamp(signatureProgress * 1.65)) * 9}px`);
-      for (const counter of feed) {
-        const number = feedNumber.format(Math.round(Number(counter.dataset.feedValue) * (.2 + signatureProgress * .8)));
-        if (counter.textContent !== number) counter.textContent = number;
+      if (signature && signatureBox) {
+        const signatureProgress = motion ? stageProgress(signatureBox) : 1;
+        signature.style.setProperty('--focus', `${(1 - clamp(signatureProgress * 1.65)) * 9}px`);
       }
 
       screens.forEach((counter, i) => {
@@ -113,7 +107,7 @@ export function CinemaMotion() {
 
     const launch = requestAnimationFrame(() => {
       if (isHandoffPending()) window.dispatchEvent(new Event(HANDOFF_PAGE));
-      if (preference.matches || presented) return;
+      if (root.dataset.grade !== 'camera' || preference.matches || presented) return;
       try {
         if (sessionStorage.getItem(introKey)) return;
         sessionStorage.setItem(introKey, '1');
@@ -126,7 +120,7 @@ export function CinemaMotion() {
 
     const navigate = (event: MouseEvent) => {
       const link = (event.target as HTMLElement).closest<HTMLElement>('[data-scene-link]');
-      if (!link || !motionOn() || mobile.matches) return;
+      if (!strip || !link || !motionOn() || mobile.matches) return;
       event.preventDefault();
       const top = strip.getBoundingClientRect().top + window.scrollY;
       const distance = strip.offsetHeight - window.innerHeight;
@@ -162,7 +156,7 @@ export function CinemaMotion() {
 
     root.setAttribute('data-cinema-ready', '');
     const unsubscribe = onScrollFrame(update);
-    strip.addEventListener('click', navigate);
+    strip?.addEventListener('click', navigate);
     introDialog.addEventListener('close', clearIntro);
     preference.addEventListener('change', changed);
     mobile.addEventListener('change', update);
@@ -173,7 +167,7 @@ export function CinemaMotion() {
       unsubscribe();
       textObserver.disconnect();
       prerollObserver.disconnect();
-      strip.removeEventListener('click', navigate);
+      strip?.removeEventListener('click', navigate);
       introDialog.removeEventListener('close', clearIntro);
       preference.removeEventListener('change', changed);
       mobile.removeEventListener('change', update);

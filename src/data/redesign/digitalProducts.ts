@@ -160,6 +160,7 @@ export function getDigitalProduct(slug: string) {
 
   const nextSlug = slugs[(index + 1) % slugs.length];
   return {
+    slug: slugs[index],
     product: digitalProducts[slugs[index]] as DigitalProduct,
     number: String(index + 1).padStart(2, '0'),
     next: { slug: nextSlug, title: digitalProducts[nextSlug].title },

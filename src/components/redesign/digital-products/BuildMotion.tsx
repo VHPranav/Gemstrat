@@ -38,7 +38,7 @@ export function BuildMotion() {
     const root = svg.closest('main')!;
     const hero = root.querySelector<HTMLElement>('header')!;
     const heroCopy = hero.querySelector<HTMLElement>('[data-hero-copy]')!;
-    const heroDiagram = hero.querySelector<SVGSVGElement>('[data-hero-diagram] svg')!;
+    const heroDiagram = hero.querySelector<Element>('[data-hero-diagram] svg') ?? hero.querySelector<Element>('[data-hero-diagram]')!;
     const rail = root.querySelector<HTMLElement>('[data-line-rail]')!;
     const process = root.querySelector<HTMLElement>('[data-process]')!;
     const nodes = [...process.querySelectorAll<HTMLElement>('[data-line-node]')];
@@ -47,7 +47,8 @@ export function BuildMotion() {
     const words = [...wordBlock.children];
     const stats = root.querySelector<HTMLElement>('[data-stats]')!;
     const counters = [...stats.querySelectorAll<HTMLElement>('[data-count]')];
-    const buildDiagram = root.querySelector<HTMLElement>('[data-build-diagram]')!;
+    const buildDiagram = root.querySelector<HTMLElement>('[data-build-diagram]');
+    const hasBuildImages = !!buildDiagram?.querySelector('img[data-panel]');
     const buildItems = [...root.querySelectorAll<HTMLElement>('[data-build-item]')];
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     const compact = window.matchMedia('(max-width: 620px)');
@@ -154,9 +155,11 @@ export function BuildMotion() {
         if (counter.textContent !== value) counter.textContent = value;
       }
 
-      const readingPoint = scroll + viewport * .53;
+      // On compact screens the image panel occupies the upper
+      // part of the viewport, leaving the reading area below it.
+      const readingPoint = scroll + viewport * (hasBuildImages && compact.matches ? .72 : .53);
       const next = boundaries.filter((boundary) => readingPoint >= boundary).length;
-      if (active !== next) {
+      if (buildDiagram && active !== next) {
         buildDiagram.dataset.active = String(next);
         buildItems[active].removeAttribute('data-current');
         buildItems[next].setAttribute('data-current', '');
@@ -171,7 +174,7 @@ export function BuildMotion() {
     const handoff = requestAnimationFrame(() => {
       if (isHandoffPending()) window.dispatchEvent(new Event(HANDOFF_PAGE));
     });
-    buildItems[0].setAttribute('data-current', '');
+    buildItems[0]?.setAttribute('data-current', '');
     const observer = new ResizeObserver(reflow);
     [root, heroDiagram, heroCopy, wordBlock, process, ...buildItems].forEach((element) => observer.observe(element));
     reduce.addEventListener('change', update);

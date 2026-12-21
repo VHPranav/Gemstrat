@@ -35,7 +35,8 @@ import css from './service.module.css';
 
 /** Where each hero photo's subject is (share of its width, height), shown in the small window */
 const HERO_FOCUS: Record<string, [number, number]> = {
-  'business-transformation': [.72, .63],
+  'business-transformation': [.62, .46],
+  'enterprise-architecture': [.58, .43],
 };
 
 // ---------------------------------------------------------------------------
@@ -43,6 +44,8 @@ const HERO_FOCUS: Record<string, [number, number]> = {
 // ---------------------------------------------------------------------------
 function Hero({ service }: { service: Service }) {
   const root = useRef<HTMLElement>(null);
+  const hasCustomHero = ['business-transformation', 'enterprise-architecture'].includes(service.slug);
+  const heroImage = hasCustomHero ? `/images/${service.slug}/hero.webp` : service.image;
   useFrame(root, el => {
     const still = isStill();
     const t = still ? 1 : pinned(el);
@@ -60,7 +63,7 @@ function Hero({ service }: { service: Service }) {
     const open = ease(span(t, .12, .55));
     photo.style.clipPath = `inset(${mix(from.top, 0, open).toFixed(2)}% ${mix(from.right, 0, open).toFixed(2)}% ${mix(from.bottom, 0, open).toFixed(2)}% ${mix(from.left, 0, open).toFixed(2)}%)`;
     photo.style.setProperty('--dim', String(mix(.92, .42, span(t, .3, .6))));
-    // The photo fills the small window, centred on its subject (the train),
+    // The photo fills the small window, centred on its subject,
     // and grows with the window until it covers the screen
     const img = photo.querySelector('img');
     if (img?.naturalWidth) {
@@ -101,7 +104,7 @@ function Hero({ service }: { service: Service }) {
   // (only Transform pages use this hero, and they hand over with a pixel wipe)
   return <section className={`${css.hero} ${css.wipeTrail}`} ref={root} id="overview" data-trail="" style={{ zIndex: 5 }}>
     <div className={css.heroStage}>
-      <div className={css.heroPhoto} data-photo><Image src={service.image} alt="" fill sizes="100vw" priority onLoad={() => invalidateScrollFrame()} /></div>
+      <div className={css.heroPhoto} data-photo><Image src={heroImage} alt="" fill sizes="100vw" priority onLoad={() => invalidateScrollFrame()} /></div>
       {/* The headline, centred, with the photo set inside it as a small window */}
       <div className={css.heroCentre} data-title>
         {!['business-transformation', 'enterprise-architecture'].includes(service.slug) && <small>{words(`${service.group} · ${service.title}`)}</small>}

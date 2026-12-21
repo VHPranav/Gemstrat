@@ -9,12 +9,12 @@ type Props = NonNullable<ReturnType<typeof getMarketingService>>;
 
 export function MarketingPage({ service, number, next }: Props) {
   return (
-    <>
+    <div className={css.shell}>
       <main id="marketing-service" className={css.page} data-grade={service.format} style={{ '--grade': service.grade, '--wash': service.wash } as CSSProperties}>
         <CinemaMotion />
         <ColdOpen {...service} />
-        <TitleCard service={service} number={number} />
-        <Opportunity service={service} />
+        {service.titleCard !== false && <TitleCard service={service} number={number} />}
+        {!service.joinIntro && <Opportunity service={service} />}
         <ServiceStrip service={service} />
         <Signature service={service} />
         <Results service={service} />
@@ -23,6 +23,6 @@ export function MarketingPage({ service, number, next }: Props) {
         <BehindTheScenes service={service} />
       </main>
       <PageFooter />
-    </>
+    </div>
   );
 }

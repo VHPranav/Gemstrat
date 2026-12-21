@@ -383,12 +383,12 @@ export const serviceDetails: Record<string, ServiceDetails> = {
   },
   'gemstrat-luxe': {
     covers: [
-      { title: 'Understanding your brief', body: 'A private conversation to understand what matters to you.' },
-      { title: 'Lifestyle requirements', body: 'Define the experiences and arrangements you are looking for.' },
-      { title: 'Asset considerations', body: 'Clarify the requirements around significant personal assets.' },
-      { title: 'Specialist coordination', body: 'Bring the right specialists into the conversation.' },
-      { title: 'Discretion', body: 'Every conversation handled privately and with care.' },
-      { title: 'A tailored next step', body: 'A clear, considered plan for what happens next.' },
+      { title: 'Yachts & superyachts', body: 'Where will you sail, and for how long? We shape the search around your cruising grounds, guest list and time aboard.' },
+      { title: 'Private aviation', body: 'We start with the routes you fly, the airfields you use and who travels with you, then introduce aviation specialists.' },
+      { title: 'Exceptional properties', body: 'Tell us about the setting, architecture and degree of privacy you want in a residence.' },
+      { title: 'Collector automobiles', body: 'A particular year, specification or ownership history can define the search for a collector car.' },
+      { title: 'Art & collectibles', body: 'Share the artist, period or individual work you have in mind for a confidential enquiry.' },
+      { title: 'Bespoke requests', body: 'For a brief that crosses categories, one person coordinates your introductions and next steps.' },
     ],
     deliverables: [
       { title: 'Brief summary', body: 'Your requirements and priorities, in one place.' },
@@ -396,7 +396,7 @@ export const serviceDetails: Record<string, ServiceDetails> = {
       { title: 'Tailored plan', body: 'A considered next step, shaped around you.' },
     ],
     faqs: [
-      { question: 'What is Gemstrat Luxe?', answer: 'A considered starting point for private lifestyle and asset requirements, coordinated around what matters to you.' },
+      { question: 'What is Gemstrat Luxe?', answer: 'Gemstrat Luxe helps private clients define a search for assets such as yachts and aircraft and coordinates introductions to relevant specialists.' },
       { question: 'Is the service confidential?', answer: 'Yes. Every conversation is handled privately and with discretion.' },
       { question: 'Who will I work with?', answer: 'A single point of contact, who coordinates the relevant specialists for your brief.' },
       { question: 'How do we begin?', answer: 'With a private conversation to understand your requirements and priorities.' },

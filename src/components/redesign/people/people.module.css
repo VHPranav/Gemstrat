@@ -1,7 +1,4 @@
-/* People Strategy — a page on a visible column grid, in the house monochrome.
-   Hairline columns run the length of the page (four on desktop, two on small
-   screens) and the blocks sit in their cells. White sections with two black
-   chapters; Frama 400 with tight tracking; square house buttons. */
+/* Shared People & Growth layouts */
 .hero, .band, .areas, .outputs, .faq, .reading { --bg: #fff; --ink: #0d0d0d; --soft: #5b5b5b; --panel: #f2f2f2; --line: #0d0d0d1a; background: var(--bg); color: var(--ink); position: relative; }
 .problems, .cases { --bg: #0b0b0b; --ink: #f4f4f4; --soft: #a1a1a1; --panel: #161616; --line: #ffffff1c; background: var(--bg); color: var(--ink); position: relative; }
 .hero, .problems, .band, .areas, .cases, .outputs, .faq, .reading { --edge: clamp(16px, 3vw, 48px); --pad: clamp(16px, 1.6vw, 26px); }
@@ -9,8 +6,7 @@
 .hero h3, .problems h3, .areas h3, .cases h3, .outputs h3, .reading h3 { font-weight: 400; letter-spacing: -.04em; line-height: 1.08; margin: 0; text-wrap: balance; }
 
 /* ---------- The grid ---------- */
-.frame { position: relative; isolation: isolate; margin: 0 var(--edge); border-inline: 1px solid var(--line); }
-.frame::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 25% 100% repeat-x; }
+.frame { position: relative; isolation: isolate; margin: 0 var(--edge);  }
 
 /* ---------- Intros ---------- */
 .word { display: inline-block; overflow: hidden; vertical-align: top; padding: .04em .1em .14em; margin: -.04em -.1em -.14em; }
@@ -41,10 +37,25 @@
 .hero h1 { grid-column: 3 / 6; grid-row: 2; align-self: end; margin-top: clamp(56px, 7vw, 110px); padding: 0 var(--pad); font-size: clamp(40px, 4.2vw, 70px); line-height: 1; letter-spacing: -.06em; }
 .heroAside { grid-column: 6 / 9; grid-row: 2; align-self: end; display: grid; gap: 26px; padding: 0 var(--pad); }
 .heroAside p { margin: 0; max-width: 30em; font-size: clamp(16px, 1.2vw, 19px); line-height: 1.6; color: var(--soft); }
-.wordmark { margin: clamp(72px, 8.5vw, 136px) 0 0; font-size: var(--wordmark, 31.5vw); line-height: .74; letter-spacing: -.075em; white-space: nowrap; translate: 0 var(--lift, 0px); margin-bottom: -.1em; padding-left: .01em; }
-.letter { display: inline-block; overflow: hidden; vertical-align: top; padding: .08em .02em .3em; margin: -.08em -.02em -.3em; }
+/* Padding, not margin (the site resets paragraph margins); the extra .14em
+   clears the letters' tops, which rise above the tight line box */
+.wordmark { margin: 0; padding: calc(.14em + clamp(40px, 6vw, 96px)) 0 .2em; text-align: center; font-size: var(--wordmark, 31.5vw); line-height: .74; letter-spacing: -.075em; white-space: nowrap; }
+/* The mask is wider than each letter, so the tight tracking never clips a letter's side */
+.letter { display: inline-block; overflow: hidden; vertical-align: top; padding: .08em .12em .3em; margin: -.08em -.12em -.3em; }
 .letter > span { display: inline-block; transform: translateY(105%); transition: transform 1.1s cubic-bezier(.2, .7, .1, 1) var(--d, 0s); }
 .part[data-in] .letter > span { transform: none; }
+
+/* On desktop the hero is exactly one screen: the wordmark is sized by
+   whichever runs out first, width or height, and the photo tile takes the
+   room that is left, staying square until the column narrows it */
+@media (min-width: 901px) {
+  .hero { display: flex; flex-direction: column; height: 100svh; min-height: 560px; }
+  .hero > .frame { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+  .heroGrid { flex: 1 1 auto; min-height: 0; grid-template-rows: minmax(0, 1fr) auto; padding-top: clamp(84px, 11svh, 120px); }
+  .heroTile { align-self: start; justify-self: start; width: auto; height: 100%; max-width: 100%; }
+  .hero h1 { margin-top: clamp(24px, 4svh, 64px); }
+  .wordmark { flex: none; padding-top: calc(.14em + clamp(16px, 3svh, 48px)); font-size: min(var(--wordmark, 31.5vw), 41svh); }
+}
 
 /* ---------- Problems: they drift up past a held statement ---------- */
 .problems { height: 320svh; }
@@ -63,7 +74,7 @@
 
 /* ---------- Principle: a framed band ---------- */
 .band { padding: clamp(64px, 7vw, 112px) 0; }
-.bandBox { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 72px); min-height: 500px; margin: 0 var(--pad); padding: clamp(28px, 3.4vw, 56px); background: var(--bg); border: 12px solid #0d0d0d; border-image: linear-gradient(135deg, #0d0d0d 0%, #8f8f8f 48%, #0d0d0d 100%) 1; }
+.bandBox { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 72px); min-height: 500px; margin: 0 var(--pad); padding: clamp(28px, 3.4vw, 56px); background: var(--bg); }
 .bandCopy { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
 .bandCopy h2 { font-size: clamp(32px, 3.2vw, 54px); max-width: 11em; }
 .bandCopy p { margin: 0; max-width: 28em; font-size: clamp(15px, 1.1vw, 18px); line-height: 1.65; color: var(--soft); }
@@ -84,10 +95,6 @@
 .areaImage img { object-fit: cover; filter: grayscale(1); transition: transform 1s cubic-bezier(.2, .7, .1, 1); }
 .area:hover .areaImage img { transform: scale(1.06); }
 .area p { grid-column: 1 / -1; grid-row: 2; align-self: end; margin: 0; max-width: 26em; font-size: 15px; line-height: 1.6; color: var(--soft); }
-.areaWide { grid-column: span 2; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 440px; }
-.areaWide h3 { font-size: clamp(28px, 2.6vw, 44px); }
-.areaWide .areaImage { grid-row: 1 / 3; width: 100%; height: 100%; aspect-ratio: auto; }
-.areaWide p { grid-column: 1; }
 
 /* ---------- Cases: a held heading and cards on a staggered column ---------- */
 .cases { padding: clamp(80px, 8vw, 130px) 0; }
@@ -158,10 +165,8 @@
 /* ---------- Smaller screens: two columns, then one ---------- */
 @media (max-width: 1100px) {
   .area { min-height: 280px; }
-  .areaWide { min-height: 400px; }
 }
 @media (max-width: 900px) {
-  .frame::before { background-size: 50% 100%; }
   .heroGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .heroTile { grid-column: 1; }
   .hero h1 { grid-column: 1 / -1; margin-top: 56px; }
@@ -191,13 +196,9 @@
 }
 @media (max-width: 600px) {
   .hero h1 { font-size: clamp(38px, 10.5vw, 52px); }
-  .bandBox { border-width: 8px; padding: 26px 20px; }
   .bandSteps li { flex-direction: column; align-items: flex-start; gap: 12px; }
   .bandSteps strong { font-size: clamp(34px, 11vw, 48px); }
   .areaGrid { grid-template-columns: 1fr; }
-  .areaWide { grid-column: auto; grid-template-columns: 1fr; min-height: 0; }
-  .areaWide .areaImage { grid-column: 1 / -1; grid-row: 2; aspect-ratio: 4 / 3; height: auto; }
-  .areaWide p { grid-row: 3; }
   .area { min-height: 0; gap: 22px 16px; }
   .caseGrid { grid-template-columns: 1fr; }
   .caseCard[data-pos="0"], .caseCard[data-pos="1"] { grid-column: 1; grid-row: auto; margin-top: 0; }
@@ -214,3 +215,95 @@
   .problemTrack { position: static; height: auto; transform: none !important; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; padding: 0 var(--pad) 96px; }
   .problem { position: static; width: auto; }
 }
+
+/* Shared editorial layout */
+.people .wordmark {
+  letter-spacing: -.025em;
+  line-height: 1;
+  padding: clamp(32px, 5vw, 80px) 0 .08em;
+  translate: none;
+}
+.people .letter { overflow: visible; }
+.people .letter > span {
+  opacity: 0;
+  transform: translateY(.12em);
+  transition: opacity .6s ease var(--d), transform .8s ease var(--d);
+}
+.people[data-in] .letter > span { opacity: 1; transform: none; }
+.people .problem {
+  background: transparent;
+  border: 0;
+  padding: 14px 0;
+  gap: 10px;
+}
+.people .problem h3 { color: #d3d3d3; }
+.people .bandBox {
+  border: none;
+  padding: 0;
+  min-height: auto;
+  gap: 6vw;
+}
+.people .bandSteps { counter-reset: stage; }
+.people .bandSteps span { border: 0; padding: 0; }
+.people .bandSteps li { counter-increment: stage; }
+.people .bandSteps li::before {
+  content: counter(stage, decimal-leading-zero);
+  color: var(--soft);
+  font-size: 12px;
+}
+.people .bandSteps strong { margin-left: auto; }
+.people .faqList { border: 0; padding: 0; }
+.people .areaGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 0;
+  gap: clamp(36px, 5vw, 80px) 3vw;
+  padding: 0 var(--pad) clamp(72px, 8vw, 132px);
+}
+.people .area {
+  grid-column: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+}
+.people .areaImage {
+  order: -1;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  margin-bottom: 10px;
+}
+.people .area h3 { font-size: clamp(24px, 2.2vw, 38px); max-width: none; }
+.people .area p { align-self: start; }
+.people :is(.postImage, .caseImage) { aspect-ratio: 1; }
+.people img { filter: none; }
+.people[data-drafting] :is(.heroTile, .areaImage, .caseImage, .postImage) { background: transparent; }
+.people[data-drafting] :is(.heroTile, .areaImage, .caseImage, .postImage) img { object-fit: contain; }
+.people[data-drafting] .caseImage img { filter: invert(1); }
+@media (min-width: 901px) {
+  .people.hero { height: auto; min-height: 100svh; }
+  .people .heroGrid { grid-template-rows: auto; align-items: center; }
+  .people .heroGrid :is(h1, .heroAside) { grid-row: 1; align-self: center; margin-top: 0; }
+  .people .heroTile { width: min(100%, 33svh); height: auto; align-self: center; }
+  .people .wordmark { font-size: min(var(--wordmark), 36svh); padding-bottom: max(.08em, 4svh); }
+}
+@media (max-width: 900px) {
+  .people .areaGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .people .heroTile { margin-left: var(--pad); }
+}
+@media (max-width: 600px) {
+  .people .heroGrid { padding-top: 80px; }
+  .people .heroTile { width: min(38vw, 18svh); }
+  .people h1 { margin-top: 28px; }
+  .people .heroAside { margin-top: 20px; gap: 18px; }
+  .people .actions a { gap: 12px; padding-inline: 12px; }
+  .people .areaGrid { grid-template-columns: 1fr; }
+  .people .bandSteps li { display: grid; grid-template-columns: auto 1fr; align-items: center; }
+  .people .bandSteps strong { grid-column: 2; margin-left: 0; }
+  .people .problemTrack { gap: 20px; }
+}
+
+/* Leave space below the two descending p's before the dark section. */
+.people .wordmark[data-wordmark="people"] { padding-bottom: .34em; }
