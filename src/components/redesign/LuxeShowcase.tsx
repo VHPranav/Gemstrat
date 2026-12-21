@@ -9,7 +9,7 @@ import { ease, isStill, span, useFrame } from './serviceMotion';
 
 import css from './luxe-showcase.module.css';
 
-const PATH = '/images/experience/luxe/';
+const PATH = '/images/experience/luxe/line-art/';
 const pad = (n: number) => String(n).padStart(2, '0');
 const delay = (s: number) => ({ '--d': `${s.toFixed(3)}s` }) as CSSProperties;
 
@@ -65,7 +65,7 @@ export function LuxeHero({ service }: { service: Service }) {
       <div className={css.heroBand} aria-hidden="true">
       <div className={css.heroCards}>
         {cards.map((src, i) => <div key={src} className={`${css.heroCard} ${css.card}`} style={delay(.5 + i * .12)} data-side={i === 0 ? 'l' : i === 2 ? 'r' : undefined}>
-          <Image src={`${PATH}${src}-line.webp`} alt="" fill sizes="(max-width: 760px) 90vw, 42vw" preload={i === 1} />
+          <Image src={`${PATH}${src}.webp`} alt="" fill sizes="(max-width: 760px) 90vw, 42vw" preload={i === 1} />
         </div>)}
       </div>
       </div>
@@ -101,7 +101,7 @@ function Statement() {
       <ul className={css.concerns}>
         {briefs.map(([image, label], i) => (
           <li key={image} data-concern data-pos={i}>
-            <Image src={`${PATH}${image}-line.webp`} alt="" width={320} height={320} />
+            <Image src={`${PATH}${image}.webp`} alt="" width={320} height={320} />
             <span>{label}</span>
           </li>
         ))}
@@ -126,13 +126,13 @@ function Covers({ items }: { items: ServiceDetails['covers'] }) {
     <div className={css.gallery}>
       <div className={css.preview}>
         {gallery.map((image, i) => (
-          <Image key={image} src={`${PATH}${image}-line.webp`} width={1200} height={1200} alt="" data-visible={active === i} />
+          <Image key={image} src={`${PATH}${image}.webp`} width={1200} height={1200} alt="" data-visible={active === i} />
         ))}
       </div>
       <ol className={css.coverList} ref={root}>
         {items.map((item, i) => (
           <li key={item.title} data-selected={active === i} onMouseEnter={() => setActive(i)}>
-            <Image src={`${PATH}${gallery[i]}-line.webp`} width={1200} height={1200} alt="" />
+            <Image src={`${PATH}${gallery[i]}.webp`} width={1200} height={1200} alt="" />
             <h3>{item.title}</h3>
             <p>{item.body}</p>
           </li>

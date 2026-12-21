@@ -37,7 +37,7 @@
 .heroBand { overflow: hidden; margin-top: 4vw; }
 .heroCards { display: grid; grid-template-columns: 1fr 1.45fr 1fr; gap: 4px; }
 .heroCard { position: relative; overflow: hidden; height: 31vw; }
-.heroCard img { object-fit: cover; transition: transform 1.5s ease; }
+.heroCard img { object-fit: contain; transition: transform 1.5s ease; }
 .heroCard:hover img { transform: scale(1.035); }
 .heroCard[data-side="l"] { translate: calc(var(--drift) * -1) 0; }
 .heroCard[data-side="r"] { translate: var(--drift) 0; }
@@ -49,7 +49,7 @@
 .concerns li { position: absolute; opacity: 0; will-change: transform; }
 
 .concerns li { width: clamp(150px, 16vw, 280px); }
-.concerns img { width: 100%; height: min(17svh, 14vw); object-fit: contain; background: #0b0b0b; }
+.concerns img { width: 100%; height: min(17svh, 14vw); object-fit: contain; }
 .concerns span { display: block; margin-top: 8px; font-size: 13px; line-height: 1.25; }
 .concerns li:nth-child(odd) { left: 11%; }
 .concerns li:nth-child(even) { right: 11%; }
@@ -70,7 +70,7 @@
 
 .covers { padding: 6vw 6vw 10vw; scroll-margin-top: 70px; }
 .gallery { display: grid; grid-template-columns: 1.45fr 1fr; gap: 5vw; margin-top: 5vw; }
-.preview { position: sticky; top: 18svh; width: min(100%, 64svh); aspect-ratio: 1; align-self: start; justify-self: center; background: #0b0b0b; }
+.preview { position: sticky; top: 18svh; width: min(100%, 64svh); aspect-ratio: 1; align-self: start; justify-self: center; }
 .preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .65s ease; }
 .preview img[data-visible=true] { opacity: 1; }
 .coverList { list-style: none; padding: 0; margin: 0; }
@@ -128,7 +128,7 @@
   .concerns li:nth-child(even) { right: 6%; }
   .preview { display: none; }
   .coverList li { border: 0; padding: 0 0 48px; }
-  .coverList img { display: block; width: 100%; margin-bottom: 22px; }
+  .coverList img { display: block; width: 100%; height: auto; margin-bottom: 22px; }
   .faq { padding: 90px 0; }
   .pillWhite, .pillDark { gap: 12px; padding: 0 12px; }
   .dark { padding: 96px 0 104px; gap: 96px; }
