@@ -279,6 +279,9 @@
 .people .area p { align-self: start; }
 .people :is(.postImage, .caseImage) { aspect-ratio: 1; }
 .people img { filter: none; }
+.people[data-drafting] :is(.heroTile, .areaImage, .caseImage, .postImage) { background: transparent; }
+.people[data-drafting] :is(.heroTile, .areaImage, .caseImage, .postImage) img { object-fit: contain; }
+.people[data-drafting] .caseImage img { filter: invert(1); }
 @media (min-width: 901px) {
   .people.hero { height: auto; min-height: 100svh; }
   .people .heroGrid { grid-template-rows: auto; align-items: center; }

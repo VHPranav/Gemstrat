@@ -77,7 +77,7 @@ export default function ScalingExpertise() {
 
             {/* Image 1 (Top-Left) */}
             <div
-              className="relative w-[240px] sm:w-[280px] lg:w-[310px] xl:w-[335px] aspect-[4/5] bg-neutral-100 overflow-hidden border border-black/5 transition-all duration-800 ease-[cubic-bezier(0.16,1,0.3,1)] group"
+              className="relative w-[240px] sm:w-[280px] lg:w-[310px] xl:w-[335px] aspect-[4/5] overflow-hidden transition-all duration-800 ease-[cubic-bezier(0.16,1,0.3,1)] group"
               style={{
                 opacity: inView ? 1 : 0,
                 transform: inView ? 'none' : 'translate3d(0, 20px, 0)',
@@ -86,11 +86,11 @@ export default function ScalingExpertise() {
               }}
             >
               <Image
-                src="/images/scaling/spiral-staircase.webp"
-                alt="Motion Blur - Dynamic Speed & Focus"
+                src="/images/scaling/growth-line.webp"
+                alt="An architectural stair with successive landings"
                 fill
                 sizes="(max-width: 640px) 240px, 340px"
-                className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03] grayscale"
+                className="object-contain object-center transition-transform duration-700 ease-out group-hover:scale-[1.03] grayscale"
               />
             </div>
 
@@ -131,7 +131,7 @@ export default function ScalingExpertise() {
           {/* ========================================================= */}
           <div className="lg:col-span-4 flex justify-center items-center h-full my-auto">
             <div
-              className="relative w-[230px] sm:w-[270px] lg:w-[295px] xl:w-[325px] aspect-[3/4] bg-neutral-100 overflow-hidden border border-black/5 transition-all duration-800 ease-[cubic-bezier(0.16,1,0.3,1)] group"
+              className="relative w-[230px] sm:w-[270px] lg:w-[295px] xl:w-[325px] aspect-[3/4] overflow-hidden transition-all duration-800 ease-[cubic-bezier(0.16,1,0.3,1)] group"
               style={{
                 opacity: inView ? 1 : 0,
                 transform: inView ? 'none' : 'translate3d(0, 24px, 0)',
@@ -140,11 +140,11 @@ export default function ScalingExpertise() {
               }}
             >
               <Image
-                src="/images/scaling/leadership-window.webp"
-                alt="Deepak - Founder of Gemstrat"
+                src="/images/scaling/leadership-line.webp"
+                alt="An architectural model with a site plan and drafting compass"
                 fill
                 sizes="(max-width: 640px) 240px, 340px"
-                className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03] grayscale"
+                className="object-contain object-center transition-transform duration-700 ease-out group-hover:scale-[1.03] grayscale"
               />
             </div>
           </div>
@@ -198,7 +198,7 @@ export default function ScalingExpertise() {
             {/* Bottom-Right Corner: Image 3 — capped by viewport height so this
                 column (text + image) fits short screens; it sets the row height */}
             <div
-              className="relative w-[240px] sm:w-[280px] lg:w-[min(310px,34vh)] xl:w-[min(335px,34vh)] aspect-[4/5] bg-neutral-100 overflow-hidden border border-black/5 transition-all duration-800 ease-[cubic-bezier(0.16,1,0.3,1)] group"
+              className="relative w-[240px] sm:w-[280px] lg:w-[min(310px,34vh)] xl:w-[min(335px,34vh)] aspect-[4/5] overflow-hidden transition-all duration-800 ease-[cubic-bezier(0.16,1,0.3,1)] group"
               style={{
                 opacity: inView ? 1 : 0,
                 transform: inView ? 'none' : 'translate3d(0, 20px, 0)',
@@ -207,11 +207,11 @@ export default function ScalingExpertise() {
               }}
             >
               <Image
-                src="/images/scaling/glass-facade.webp"
-                alt="Techwear Motion Blur - Execution & Momentum"
+                src="/images/scaling/execution-line.webp"
+                alt="A glass facade assembled from repeatable structural bays"
                 fill
                 sizes="(max-width: 640px) 240px, 340px"
-                className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03] grayscale"
+                className="object-contain object-center transition-transform duration-700 ease-out group-hover:scale-[1.03] grayscale"
               />
             </div>
 

@@ -47,8 +47,8 @@ export function BuildMotion() {
     const words = [...wordBlock.children];
     const stats = root.querySelector<HTMLElement>('[data-stats]')!;
     const counters = [...stats.querySelectorAll<HTMLElement>('[data-count]')];
-    const buildDiagram = root.querySelector<HTMLElement>('[data-build-diagram]')!;
-    const hasBuildImages = !!buildDiagram.querySelector('img[data-panel]');
+    const buildDiagram = root.querySelector<HTMLElement>('[data-build-diagram]');
+    const hasBuildImages = !!buildDiagram?.querySelector('img[data-panel]');
     const buildItems = [...root.querySelectorAll<HTMLElement>('[data-build-item]')];
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     const compact = window.matchMedia('(max-width: 620px)');
@@ -159,7 +159,7 @@ export function BuildMotion() {
       // part of the viewport, leaving the reading area below it.
       const readingPoint = scroll + viewport * (hasBuildImages && compact.matches ? .72 : .53);
       const next = boundaries.filter((boundary) => readingPoint >= boundary).length;
-      if (active !== next) {
+      if (buildDiagram && active !== next) {
         buildDiagram.dataset.active = String(next);
         buildItems[active].removeAttribute('data-current');
         buildItems[next].setAttribute('data-current', '');
@@ -174,7 +174,7 @@ export function BuildMotion() {
     const handoff = requestAnimationFrame(() => {
       if (isHandoffPending()) window.dispatchEvent(new Event(HANDOFF_PAGE));
     });
-    buildItems[0].setAttribute('data-current', '');
+    buildItems[0]?.setAttribute('data-current', '');
     const observer = new ResizeObserver(reflow);
     [root, heroDiagram, heroCopy, wordBlock, process, ...buildItems].forEach((element) => observer.observe(element));
     reduce.addEventListener('change', update);

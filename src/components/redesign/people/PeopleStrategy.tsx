@@ -44,7 +44,7 @@ const Arrow = () => <span aria-hidden="true">→</span>;
 
 export function PeopleHero({ service }: { service: Service }) {
   const page = pageFor(service.slug);
-  return <Part as="section" className={`${css.hero} ${css.people}`} id="overview" data-nav-light>
+  return <Part as="section" className={`${css.hero} ${css.people}`} id="overview" data-drafting={page.draftingArt ? '' : undefined} data-nav-light>
     <div className={css.frame}>
       <div className={css.heroGrid}>
         <div className={`${css.heroTile} ${css.lift}`} style={delay(.1)}>
@@ -157,7 +157,7 @@ function Cases({ page }: { page: Page }) {
         </Part>
         {list.map((c, i) => <Part as="article" key={c.slug} className={css.caseCard} data-pos={i % 2}>
           <span className={css.tag}>{c.industry} · {c.location}</span>
-          <div className={css.caseImage}><Image src={illustrations[c.slug] ?? c.image} alt="" fill sizes="(max-width: 760px) 90vw, 25vw" /></div>
+          <div className={css.caseImage}><Image src={page.draftingArt?.[c.slug] ?? illustrations[c.slug] ?? c.image} alt="" fill sizes="(max-width: 760px) 90vw, 25vw" /></div>
           <h3>{c.title}</h3>
           <p>{c.result}</p>
           <Link href="/perspectives/case-studies" prefetch={false} className={css.textLink}>Read more <Arrow /></Link>
@@ -227,7 +227,7 @@ function Reading({ page }: { page: Page }) {
         </Part>
         {list.map((a, i) => <Part as="article" key={a.slug} className={css.post} style={delay(i * .1)}>
           <Link href={`/perspectives/insights/${a.slug}`} prefetch={false}>
-            <div className={css.postImage}><Image src={illustrations[a.slug] ?? a.image} alt="" fill sizes="(max-width: 760px) 90vw, 25vw" /></div>
+            <div className={css.postImage}><Image src={page.draftingArt?.[a.slug] ?? illustrations[a.slug] ?? a.image} alt="" fill sizes="(max-width: 760px) 90vw, 25vw" /></div>
             <span className={css.postCategory}>{a.category}</span>
             <h3>{a.title}</h3>
             <p>{a.summary}</p>
@@ -245,7 +245,7 @@ export function PeopleBody({ service, details }: { service: Service; details: Se
   const steps = details.steps ?? service.steps;
   const words = details.stepWords ?? [];
   const page = pageFor(service.slug);
-  return <div className={css.people}>
+  return <div className={css.people} data-drafting={page.draftingArt ? '' : undefined}>
     <Problems page={page} />
     <Principle page={page} steps={steps} words={words} />
     <Areas page={page} items={details.covers} />

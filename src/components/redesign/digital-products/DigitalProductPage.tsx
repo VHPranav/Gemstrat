@@ -10,6 +10,8 @@ import { BuildMotion } from './BuildMotion';
 import { TechnologyMark, technologyColor } from './TechnologyMark';
 import css from './digital-products.module.css';
 
+const solutionArtwork = ['crm', 'automation', 'cloud', 'data', 'integrations'];
+
 const buildImages = {
   'web-development': ['corporate-websites', 'e-commerce', 'portals', 'content-management', 'landing-pages'],
   'app-development': ['ios-apps', 'android-apps', 'cross-platform-apps', 'web-apps', 'maintenance'],
@@ -37,16 +39,16 @@ export function DigitalProductPage({ slug, product, next }: Props) {
         <BuildMotion />
 
         <header className={css.hero}>
+          <div className={css.heroBackground} aria-hidden="true">
+            <Image src={`${imageDirectory}/hero-background.webp`} alt="" fill preload sizes="100vw" />
+          </div>
           <div className={`${css.wrap} ${css.heroGrid}`}>
             <div className={css.heroCopy} data-hero-copy>
               <h1>{product.headline}</h1>
               <p className={css.heroSub}>{product.subtext}</p>
               <Link href="/contact" prefetch={false} className={css.button}>Start a project <Arrow /></Link>
             </div>
-            <figure className={css.appHero} data-hero-diagram>
-              <Image src={`${imageDirectory}/hero.webp`} alt="" fill preload
-                sizes="(max-width: 410px) 90vw, (max-width: 620px) 360px, (max-width: 1440px) 44vw, 630px" />
-            </figure>
+            <div className={css.heroArtAnchor} aria-hidden="true" data-hero-diagram />
             <a href="#overview" className={css.explore}><Arrow direction="↓" /> Explore {product.title}</a>
           </div>
         </header>
@@ -72,27 +74,28 @@ export function DigitalProductPage({ slug, product, next }: Props) {
             </dl>
           </section>
 
-          <section className={`${css.wrap} ${css.section} ${css.build}`} aria-labelledby="build-heading">
+          <section className={`${css.wrap} ${css.section} ${css.build}`} aria-labelledby="build-heading" data-solution-build={slug}>
             <h2 id="build-heading">What we build</h2>
-            <div className={css.buildGrid}>
-              <div className={`${css.pinned} ${css.appPinned}`}>
-                <figure className={css.appBuildImages} data-build-diagram data-active="0">
-                  {images.map((image, index) => (
-                    <Image key={image} src={`${imageDirectory}/${image}.webp`} alt="" fill
-                      sizes="(max-width: 620px) min(90vw, 38svh, 340px), (max-width: 1440px) 43vw, 640px"
-                      data-panel={index} />
-                  ))}
-                </figure>
-              </div>
-              <ol className={css.buildList} role="list">
-                {product.builds.map(({ title, body }, index) => (
-                  <li key={title} data-build-item>
-                    <span className={css.buildNumber} aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                    <div><h3>{title}</h3><p>{body}</p></div>
-                  </li>
-                ))}
-              </ol>
-            </div>
+            <ul className={css.solutionCards} role="list">
+              {product.builds.map(({ title, body }, index) => (
+                <li key={title}>
+                  <div className={css.solutionVisual} tabIndex={0} aria-labelledby={`solution-build-${index}`}>
+                    <Image
+                      src={slug === 'digital-solutions'
+                        ? `/images/digital-solutions/line-${solutionArtwork[index]}.webp`
+                        : `${imageDirectory}/line-${images[index]}.webp`}
+                      alt=""
+                      width={480}
+                      height={360}
+                    />
+                    <div className={css.solutionCopy}>
+                      <h3 id={`solution-build-${index}`}>{title}</h3>
+                      <p>{body}</p>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </section>
 
           <section className={`${css.wrap} ${css.section} ${css.process}`} data-process aria-labelledby="process-heading">

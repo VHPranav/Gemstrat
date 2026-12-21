@@ -39,8 +39,6 @@ export function CinemaMotion() {
       .sort((a, b) => a.k - b.k)
       .reduce<number[]>((rank, { i }, order) => { rank[i] = order; return rank; }, []);
     const screens = [...root.querySelectorAll<HTMLElement>('[data-screen-value]')];
-    const feed = [...root.querySelectorAll<HTMLElement>('[data-feed-value]')];
-    const feedNumber = new Intl.NumberFormat('en');
     let currentShot = -1;
     let introTimer = 0;
 
@@ -92,12 +90,7 @@ export function CinemaMotion() {
 
       if (signature && signatureBox) {
         const signatureProgress = motion ? stageProgress(signatureBox) : 1;
-        signature.style.setProperty('--feed-travel', `${-Math.min(2, signatureProgress * 2) * 100}%`);
         signature.style.setProperty('--focus', `${(1 - clamp(signatureProgress * 1.65)) * 9}px`);
-        for (const counter of feed) {
-          const number = feedNumber.format(Math.round(Number(counter.dataset.feedValue) * (.2 + signatureProgress * .8)));
-          if (counter.textContent !== number) counter.textContent = number;
-        }
       }
 
       screens.forEach((counter, i) => {

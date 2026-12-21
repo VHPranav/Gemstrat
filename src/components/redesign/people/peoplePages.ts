@@ -5,6 +5,7 @@ export type Page = {
   /** The oversized word under the hero and its responsive size */
   wordmark: string; wordmarkSize: string;
   tile: string;
+  draftingArt?: Record<string, string>;
   statement: string;
   problems: { title: string; body: string }[];
   principle: { title: string; body: string };
@@ -26,7 +27,13 @@ export const illustrations: Record<string, string> = {
 const PAGES: Record<string, Page> = {
   'people-strategy': {
     wordmark: 'people', wordmarkSize: '26vw',
-    tile: '/images/people-strategy/hero.webp',
+    tile: '/images/people-strategy/line-art/hero.webp',
+    draftingArt: {
+      'workforce-plan-for-growth': '/images/people-strategy/line-art/workforce.webp',
+      'leaders-ready-for-whats-next': '/images/people-strategy/line-art/readiness.webp',
+      'planning-for-adoption-before-launch': '/images/people-strategy/line-art/adoption.webp',
+      'what-a-capability-map-helps-you-decide': '/images/people-strategy/line-art/map.webp',
+    },
     statement: 'Your strategy is moving. Your structure isn’t.',
     problems: [
       { title: 'Roles that no longer fit', body: 'Responsibilities grew around people rather than around the work the plan now needs.' },
@@ -39,7 +46,7 @@ const PAGES: Record<string, Page> = {
       title: 'Six areas, one people plan.',
       body: 'From workforce planning to HR strategy, each part of the work connects back to where the business is going.',
       images: ['strategy', 'planning', 'organisation', 'development', 'transformation', 'hr']
-        .map(name => `/images/people-strategy/${name}.webp`),
+        .map(name => `/images/people-strategy/line-art/${name}.webp`),
     },
     cases: { title: 'See what changes when people plans follow the strategy.', order: ['workforce-plan-for-growth', 'leaders-ready-for-whats-next'] },
     outputs: 'Every engagement leaves clear, written outputs that leaders, HR and managers can act on.',
@@ -47,7 +54,13 @@ const PAGES: Record<string, Page> = {
   },
   'leadership-development': {
     wordmark: 'leaders', wordmarkSize: '25vw',
-    tile: '/images/leadership-development/hero.webp',
+    tile: '/images/leadership-development/line-art/hero.webp',
+    draftingArt: {
+      'leaders-ready-for-whats-next': '/images/leadership-development/line-art/readiness.webp',
+      'workforce-plan-for-growth': '/images/leadership-development/line-art/workforce.webp',
+      'planning-for-adoption-before-launch': '/images/leadership-development/line-art/adoption.webp',
+      'what-a-capability-map-helps-you-decide': '/images/leadership-development/line-art/map.webp',
+    },
     statement: 'The business is moving on. Leadership habits haven’t.',
     problems: [
       { title: 'Promoted, not prepared', body: 'People step into management for their expertise, then lead without the support to do it well.' },
@@ -60,7 +73,7 @@ const PAGES: Record<string, Page> = {
       title: 'Six areas, one leadership plan.',
       body: 'From first-time managers to executives, each part of the programme connects to what the business needs from its leaders.',
       images: ['decisions', 'direction', 'management', 'capability', 'coaching', 'succession']
-        .map(name => `/images/leadership-development/${name}.webp`),
+        .map(name => `/images/leadership-development/line-art/${name}.webp`),
     },
     cases: { title: 'See what changes when leaders are ready.', order: ['leaders-ready-for-whats-next', 'workforce-plan-for-growth'] },
     outputs: 'Every programme leaves clear, written outputs that leaders, HR and managers can act on.',

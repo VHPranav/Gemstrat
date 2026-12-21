@@ -131,27 +131,6 @@ export function ServiceStrip({ service }: { service: MarketingService }) {
   );
 }
 
-function VerticalFeed({ service }: { service: MarketingService }) {
-  return (
-    <>
-      <div className={css.phone} aria-hidden="true">
-        <div className={css.feedTrack}>
-          {[service.builds[0], service.builds[1], service.builds[3]].map((shot) => <div key={shot.title}><Still {...shot} /></div>)}
-        </div>
-        <div className={css.phoneTop}><span>GEMSTRAT</span></div>
-        <div className={css.phoneBottom}>
-          <span><b data-feed-value="42800">42,800</b> Views</span>
-          <span><b data-feed-value="8400">8,400</b> Likes</span>
-        </div>
-      </div>
-      <div className={`${css.wrap} ${css.signatureCopy} ${css.textIn}`} {...textIn}>
-        <h2 id="signature-title"><Words text={service.signature} /></h2>
-        <p>{service.signatureNote}</p>
-      </div>
-    </>
-  );
-}
-
 function Viewfinder({ service }: { service: MarketingService }) {
   return (
     <>
@@ -171,12 +150,11 @@ function Viewfinder({ service }: { service: MarketingService }) {
 }
 
 export function Signature({ service }: { service: MarketingService }) {
-  if (service.format === 'billboard') return null;
-  const Device = service.format === 'feed' ? VerticalFeed : Viewfinder;
+  if (service.format !== 'camera') return null;
   return (
     <section className={css.signature} data-cinema-scene data-signature data-device={service.format} aria-labelledby="signature-title">
       <div className={`${css.scene} ${css.signatureStage}`} data-signature-stage>
-        <Device service={service} />
+        <Viewfinder service={service} />
         <Bars />
       </div>
     </section>

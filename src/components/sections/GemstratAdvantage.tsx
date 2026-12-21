@@ -23,49 +23,49 @@ const ADVANTAGE_PILLARS: PillarItem[] = [
     id: 'pillar-1',
     title: 'Client-Centric, Always',
     subtext: 'We listen deeply and co-create solutions.',
-    image: '/images/advantage/client-centric.webp',
+    image: '/images/advantage/client-centric-line.webp',
   },
   {
     id: 'pillar-2',
     title: 'Industry Fluency',
     subtext: 'We speak the language of modern markets.',
-    image: '/images/advantage/industry-fluency.webp',
+    image: '/images/advantage/industry-fluency-line.webp',
   },
   {
     id: 'pillar-3',
     title: 'Global Reach, Local Pulse',
     subtext: 'Seamless strategic execution across continents.',
-    image: '/images/advantage/global-reach.webp',
+    image: '/images/advantage/global-reach-line.webp',
   },
   {
     id: 'pillar-4',
     title: 'Creative Meets Commercial',
     subtext: 'Bold vision grounded in commercial reality.',
-    image: '/images/advantage/creative-commercial.webp',
+    image: '/images/advantage/creative-commercial-line.webp',
   },
   {
     id: 'pillar-5',
     title: 'Bespoke Strategy, Zero Template',
     subtext: 'Tailored roadmaps engineered specifically for your market edge.',
-    image: '/images/advantage/bespoke-strategy.webp',
+    image: '/images/advantage/bespoke-strategy-line.webp',
   },
   {
     id: 'pillar-6',
     title: 'High-Velocity Execution',
     subtext: 'Turning strategic clarity into deployed assets in record time.',
-    image: '/images/advantage/high-velocity.webp',
+    image: '/images/advantage/high-velocity-line.webp',
   },
   {
     id: 'pillar-7',
     title: 'Engineering & Design Synergy',
     subtext: 'Where technical rigor empowers world-class brand experiences.',
-    image: '/images/advantage/engineering-design.webp',
+    image: '/images/advantage/engineering-design-line.webp',
   },
   {
     id: 'pillar-8',
     title: 'Measurable Commercial Impact',
     subtext: 'Every deliverable calibrated directly against your growth metrics.',
-    image: '/images/advantage/measurable-impact.webp',
+    image: '/images/advantage/measurable-impact-line.webp',
   },
 ];
 
@@ -92,7 +92,7 @@ const PILLAR_SLOTS_MOBILE = ['w-full', 'w-[78%] self-end', 'w-[88%]', 'w-[70%] s
 //   overhangs the frame by 28% top and bottom (156% tall), so travel must stay
 //   below 28/156 ≈ 17.9% or the frame's edge would show.
 // - card: px the whole card drifts against the page over its scroll-through.
-const PILLAR_PARALLAX = [10, 14, 12, 17];
+const PILLAR_PARALLAX = [4, 6, 5, 7];
 const PILLAR_CARD_DRIFT = [40, 110, 70, 150];
 const PILLAR_SIZES = [
   '(min-width: 1024px) 42vw, 100vw',
@@ -234,7 +234,7 @@ export default function GemstratAdvantage() {
               data-in="false"
               className={`group ${PILLAR_SLOTS_MOBILE[idx % 4]} lg:w-auto ${PILLAR_SLOTS[idx]} opacity-0 translate-y-12 transition-[opacity,translate] duration-[1100ms] ease-[cubic-bezier(0.16,1,0.3,1)] data-[in=true]:opacity-100 data-[in=true]:translate-y-0`}
             >
-              <div className="relative w-full aspect-[4/5] overflow-hidden bg-[#eaeaea]">
+              <div className="relative w-full aspect-[4/5] overflow-hidden">
                 {/* Oversized layer the parallax moves; the image inside keeps its
                     own reveal/hover scale */}
                 <div
@@ -246,7 +246,7 @@ export default function GemstratAdvantage() {
                     alt={pillar.title}
                     fill
                     sizes={PILLAR_SIZES[idx % 4]}
-                    className="object-cover grayscale scale-[1.08] transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-data-[in=true]:scale-100 group-hover:!scale-[1.04]"
+                    className="object-contain grayscale scale-[1.08] transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-data-[in=true]:scale-100 group-hover:!scale-[1.04]"
                   />
                 </div>
               </div>
