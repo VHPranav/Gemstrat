@@ -76,7 +76,7 @@ export function TitleCard({ service }: { service: MarketingService; number?: str
  * hold, then drift up and dissolve in a scattered order. CinemaMotion drives each word.
  */
 export function Opportunity({ service }: { service: MarketingService }) {
-  const light = service.format !== 'feed';
+  const light = service.format === 'billboard' || (service.format === 'camera' && service.titleCard !== false);
   return (
     <section id={service.titleCard === false ? 'title-card' : undefined} className={light ? `${css.opportunity} ${css.light}` : css.opportunity} data-cinema-scene data-opportunity data-nav-light={light || undefined} aria-labelledby="opportunity-title">
       <div className={`${css.scene} ${css.opportunityStage}`} data-opportunity-stage>

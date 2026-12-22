@@ -320,6 +320,7 @@
   background: var(--coal);
 }
 
+.opportunity:not(.light) :is(.opportunityStage, .bars i) { background: var(--coal); }
 
 .page .shotPicture[data-line-art] {
   background: transparent;
