@@ -57,7 +57,7 @@ export function ColdOpen({ headline, heroArt, poster, mobilePoster, loop, mobile
 
 export function TitleCard({ service }: { service: MarketingService; number?: string }) {
   return (
-    <section className={`${css.scene} ${css.titleCard} ${css.light}`} id="title-card" data-cinema-scene data-nav-light aria-labelledby="film-title">
+    <section className={`${css.scene} ${css.titleCard}`} id="title-card" data-cinema-scene aria-labelledby="film-title">
       {service.joinIntro ? <div className={`${css.wrap} ${css.titleCopy} ${css.titleJoined} ${css.textIn}`} data-title-copy {...textIn}>
         <h2 id="film-title" className={css.titleEyebrow}>{service.title}</h2>
         <p className={css.titleLead}><Words text={service.opportunity.join(' ')} /></p>
@@ -76,9 +76,8 @@ export function TitleCard({ service }: { service: MarketingService; number?: str
  * hold, then drift up and dissolve in a scattered order. CinemaMotion drives each word.
  */
 export function Opportunity({ service }: { service: MarketingService }) {
-  const light = service.format === 'billboard' || (service.format === 'camera' && service.titleCard !== false);
   return (
-    <section id={service.titleCard === false ? 'title-card' : undefined} className={light ? `${css.opportunity} ${css.light}` : css.opportunity} data-cinema-scene data-opportunity data-nav-light={light || undefined} aria-labelledby="opportunity-title">
+    <section id={service.titleCard === false ? 'title-card' : undefined} className={css.opportunity} data-cinema-scene data-opportunity aria-labelledby="opportunity-title">
       <div className={`${css.scene} ${css.opportunityStage}`} data-opportunity-stage>
         <Bars />
         <div className={`${css.wrap} ${css.opportunityCopy}`}>

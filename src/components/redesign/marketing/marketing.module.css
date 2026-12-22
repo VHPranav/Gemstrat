@@ -1,5 +1,4 @@
 .page {
-  --coal: #0a0a0a;
   --soft: #cecece;
   --edge: max(24px, var(--gutter), calc((100% - 1320px) / 2));
   --letterbox: clamp(26px, calc((100svh - 100vw / 2.39) / 2), 16svh);
@@ -29,9 +28,10 @@
 .still, .coldVideo { filter: grayscale(1); }
 .grade { background: var(--wash); opacity: .12; }
 [data-grade="camera"] :is(.still,.coldVideo) { filter: grayscale(1) contrast(1.13); }
-.heroScrim { background: linear-gradient(0deg, #080808 1%, #080808dc 22%, #0808084d 68%, #08080826 100%), linear-gradient(90deg, #0808085c, transparent 70%); }
-.deepScrim { background: linear-gradient(0deg, #080808e8, #0808084d 56%, #08080870), #08080839; }
-.shell { position: relative; isolation: isolate; }
+.heroScrim { background: linear-gradient(0deg, #0a0a0a 1%, #0a0a0adc 22%, #0a0a0a4d 68%, #0a0a0a26 100%), linear-gradient(90deg, #0a0a0a5c, transparent 70%); }
+.deepScrim { background: linear-gradient(0deg, #0a0a0ae8, #0a0a0a4d 56%, #0a0a0a70), #0a0a0a39; }
+.shell { --coal: #0a0a0a; position: relative; isolation: isolate; background: var(--coal); }
+.shell > footer { background: var(--coal); }
 .shell::after {
   content: "";
   position: absolute;
@@ -43,14 +43,14 @@
   opacity: .071;
 }
 .bars { position: absolute; z-index: 4; inset: 0; pointer-events: none; }
-.bars i { position: absolute; left: 0; right: 0; height: var(--letterbox); background: #080808; }
+.bars i { position: absolute; left: 0; right: 0; height: var(--letterbox); background: var(--coal); }
 .bars i:first-child { top: 0; transform-origin: top; }
 .bars i:last-child { bottom: 0; transform-origin: bottom; }
 
 
-.intro { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 28px; border: 0; color: var(--paper); background: #050505; }
+.intro { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 28px; border: 0; color: var(--paper); background: var(--coal); }
 .intro[open] { display: grid; place-items: center; }
-.intro::backdrop { background: #050505; }
+.intro::backdrop { background: var(--coal); }
 .intro p { display: grid; text-align: center; font-size: clamp(36px, 7vw, 95px); line-height: .94; letter-spacing: -.05em; animation: projector 1.32s linear both; }
 .intro p span { margin-top: 18px; font-size: 12px; text-transform: uppercase; letter-spacing: .29em; }
 .intro form { position: absolute; bottom: 24px; right: var(--edge); }
@@ -78,7 +78,7 @@
 [data-preroll] .coldCopy { opacity: 0; }
 [data-cinema-ready] .coldCopy { transition: opacity .52s ease; }
 
-.titleCard { min-height: 76svh; display: grid; align-items: center; text-align: center; padding: 100px 0; background: #080808; scroll-margin-top: 74px; }
+.titleCard { min-height: 76svh; display: grid; align-items: center; text-align: center; padding: 100px 0; background: var(--coal); scroll-margin-top: 74px; }
 .titleCopy { position: relative; z-index: 5; }
 .titleCopy h2 {
   margin-top: 27px;
@@ -95,10 +95,10 @@
 .titleJoined .titleSub { max-width: 36ch !important; margin: 38px auto 0 !important; text-wrap: balance; }
 .titleCopy > p:last-child, .signatureCopy > p:last-child { max-width: 47ch; margin: 23px auto 0; color: var(--soft); font: 400 clamp(16px, 1.55vw, 22px)/1.52 var(--body-font); }
 
-.signatureStage { display: grid; align-items: end; padding-block: 145px calc(var(--letterbox) + 30px); background: #101010; }
+.signatureStage { display: grid; align-items: end; padding-block: 145px calc(var(--letterbox) + 30px); background: var(--coal); }
 /* Act I: one statement. Words are in place on arrival, hold, then drift up
    and dissolve in a scattered order (CinemaMotion), like the home page statement. */
-.opportunityStage { display: grid; align-items: center; padding-block: 130px calc(var(--letterbox) + 30px); background: #080808; }
+.opportunityStage { display: grid; align-items: center; padding-block: 130px calc(var(--letterbox) + 30px); background: var(--coal); }
 .statement { margin: 28px auto 0 !important; text-align: center; max-width: 19ch; font-size: clamp(40px, 6.2vw, 100px); line-height: 1.04; letter-spacing: -.045em; text-wrap: balance; }
 .statementLine { display: block; }
 .statementLine + .statementLine { margin-top: .22em; }
@@ -108,9 +108,9 @@
 .opportunityCopy, .signatureCopy, .shotCopy, .screenCopy { position: relative; z-index: 5; }
 .slate h2, .resultsSlate h2, .faq h2 { font-size: clamp(42px, 6vw, 90px); line-height: .94; letter-spacing: -.052em; }
 
-.reelStage { position: relative; isolation: isolate; display: flex; flex-direction: column; background: #0b0b0b; }
+.reelStage { position: relative; isolation: isolate; display: flex; flex-direction: column; background: var(--coal); }
 .reelTrack { width: 100%; }
-.reelShot { min-height: 100svh; display: grid; align-items: center; padding-block: 190px calc(var(--letterbox) + 27px); scroll-margin-top: 70px; background: #0b0b0b; }
+.reelShot { min-height: 100svh; display: grid; align-items: center; padding-block: 190px calc(var(--letterbox) + 27px); scroll-margin-top: 70px; background: var(--coal); }
 /* Act II: a shot list. Copy on black at the left, the shot framed at the right */
 .shotGrid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
 .shotFrame { margin: 0; display: grid; gap: 10px; }
@@ -125,7 +125,6 @@
 .slate a[aria-current], .slate a:hover { background: var(--paper); color: var(--coal); }
 .reelStage > .bars { display: none; }
 .reelStage { min-height: 100svh; }
-.reelStage > .bars i { background: #0b0b0b; }
 
 .signatureStage { min-height: 100svh; }
 .signatureCopy h2 { font-size: clamp(55px, 11vw, 168px); letter-spacing: -.066em; line-height: .87; text-wrap: balance; margin-top: 13px; }
@@ -262,11 +261,6 @@
 }
 /* The title card and Act I play on white: a daylight break between the dark
    opening and the dark film strip. Ink, labels and greys flip with it. */
-.light { --paper: #0a0a0a; --grade: #0a0a0a; --soft: #5c5c5c; color: var(--paper); background: #fff; }
-.light .label span { color: #8a8a8a; }
-.titleCard.light, .light .opportunityStage { background: #fff; }
-.light .opportunityStage .bars i { background: #fff; }
-
 /* Text intros: heading words rise from behind a mask, one after another, and
    the lines around them follow. Once per block, the first time it is seen.
    With reduced motion, before scripts run, or while paused, text simply shows. */
@@ -315,12 +309,6 @@
 }
 .page:is([data-grade="billboard"], [data-grade="feed"]) .shotPicture .still { object-fit: contain; filter: none; }
 .page:is([data-grade="billboard"], [data-grade="feed"]) .shotPicture .grade { display: none; }
-
-.page[data-grade="feed"] :is(.opportunityStage, .reelStage, .reelShot, .shotPicture, .bars i) {
-  background: var(--coal);
-}
-
-.opportunity:not(.light) :is(.opportunityStage, .bars i) { background: var(--coal); }
 
 .page .shotPicture[data-line-art] {
   background: transparent;
