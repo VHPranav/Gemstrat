@@ -1,0 +1,91 @@
+/* The track is the scrolling; the stage stays put while it goes by */
+.track { --row: clamp(150px, 24svh, 210px); height: calc(100svh + var(--count) * 58svh); margin-top: -15svh; }
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 80px);
+  overflow: hidden;
+}
+
+.card { justify-self: center; width: min(100%, 500px); }
+.card svg { display: block; width: 100%; height: auto; overflow: visible; }
+.card path, .card circle { stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+
+.screen { fill: #141414; stroke: #141414; }
+.back { fill: url(#screen-shade); stroke: #141414; }
+.flank { fill: url(#screen-sheen); stroke: #141414; }
+.shadow { fill: #000; opacity: .18; filter: blur(14px); }
+.edge { fill: none; stroke: #ffffff38; }
+.dot { fill: #6a6a6a; }
+
+.side { fill: #3d3d3d; stroke: none; }
+.ink, .button { fill: #f4f4f4; stroke: none; }
+.soft { fill: #262626; stroke: #ffffff38; }
+.image { fill: url(#screen-sheen); stroke: none; }
+.text { fill: #8c8c8c; stroke: none; }
+.label { fill: none; stroke: #141414; stroke-width: 3; }
+.picture { fill: none; stroke: #141414; stroke-width: 2; }
+
+/* The screen stays; only the page on it changes */
+.page { opacity: 0; transition: opacity .2s; }
+.page.on { opacity: 1; }
+.on .drop { animation: drop .55s cubic-bezier(.3, 1.45, .5, 1) both; }
+
+/* The greys that drift over its sides */
+.lightA { stop-color: #fff; animation: light 3.2s ease-in-out infinite; }
+.lightB { stop-color: #9c9c9c; animation: light 3.2s ease-in-out -1.1s infinite; }
+.lightC { stop-color: #dedede; animation: light 3.2s ease-in-out -2.2s infinite; }
+.shadeA { stop-color: #8c8c8c; animation: shade 3.2s ease-in-out -.6s infinite; }
+.shadeB { stop-color: #e6e6e6; animation: shade 3.2s ease-in-out -1.7s infinite; }
+.shadeC { stop-color: #5c5c5c; animation: shade 3.2s ease-in-out -2.8s infinite; }
+
+
+/* The names roll past a fixed middle, fading out at top and bottom */
+.window {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  mask-image: linear-gradient(transparent 6%, #000 32%, #000 68%, transparent 94%);
+}
+.window .list {
+  position: absolute;
+  inset: calc(50% - var(--row) / 2) 0 auto;
+  transform: translateY(calc(var(--at, 0) * var(--row) * -1));
+}
+.item {
+  height: var(--row);
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(16px, 3vw, 44px);
+}
+/* Type as in the page's other sections */
+.list .item h3 { opacity: .13; transition: opacity .4s; }
+.list .item[data-near="0"] h3 { opacity: 1; }
+.list .item[data-near="1"] h3 { opacity: .24; }
+.list .item p { max-width: 49ch; font: 400 15px/1.62 var(--body); color: var(--graphite); }
+.item p span { opacity: 0; transition: opacity .3s; }
+.item[data-near="0"] p span { opacity: 1; }
+
+@keyframes drop { from { opacity: 0; transform: translate(6px, -30px); } 40% { opacity: 1; } }
+@keyframes light { 50% { stop-color: #6e6e6e; } }
+@keyframes shade { 50% { stop-color: #2e2e2e; } }
+
+/* Card on top, the names under it */
+@media (max-width: 760px) {
+  .track { --row: 180px; margin-top: 8px; }
+  .stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); align-content: stretch; gap: 0; padding-top: 74px; }
+  .card { width: min(76vw, 290px); }
+  .window { mask-image: linear-gradient(transparent, #000 10%, #000 70%, transparent); }
+  .window .list { inset: calc(26% - var(--row) / 2) 0 auto; }
+  .item { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 10px; text-align: center; }
+  .list .item p { margin-inline: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track * { animation: none !important; transition: none !important; }
+}

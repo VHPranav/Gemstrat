@@ -7,8 +7,10 @@ import { ServiceFaq } from '@/components/redesign/ServiceFaq';
 import { CASES, formatFigure } from '@/components/redesign/theoryContent';
 import { digitalProcess, digitalReasons, getDigitalProduct } from '@/data/redesign/digitalProducts';
 import { BuildIllustration } from './BuildIllustration';
+import { BuildScreens } from './BuildScreens';
 import { BuildMotion } from './BuildMotion';
 import { BuildStack } from './BuildStack';
+import { HeroBuild } from './HeroBuild';
 import { HeroStack } from './HeroStack';
 import { TechnologyMark, technologyColor } from './TechnologyMark';
 import css from './digital-products.module.css';
@@ -41,7 +43,13 @@ export function DigitalProductPage({ slug, product, number, next }: Props) {
               <p className={css.heroSub}>{product.subtext}</p>
               <Link href="/contact" prefetch={false} className={css.button}>Start a project <Arrow /></Link>
             </div>
-            {connected ? <HeroStack titles={product.builds.map(({ title }) => title)} /> : <BuildIllustration product={product} hero />}
+            {connected ? (
+              <HeroStack titles={product.builds.map(({ title }) => title)} />
+            ) : slug === 'web-development' ? (
+              <HeroBuild />
+            ) : (
+              <BuildIllustration product={product} hero />
+            )}
             <a href="#overview" className={css.explore}><Arrow direction="↓" /> Explore {product.title}</a>
           </div>
         </header>
@@ -71,6 +79,8 @@ export function DigitalProductPage({ slug, product, number, next }: Props) {
             <h2 id="build-heading">What we build</h2>
             {connected ? (
               <BuildStack builds={product.builds} />
+            ) : slug === 'web-development' ? (
+              <BuildScreens builds={product.builds} />
             ) : (
               <div className={css.buildGrid}>
                 <div className={css.pinned}>

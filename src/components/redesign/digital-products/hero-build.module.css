@@ -1,0 +1,47 @@
+/* The page that builds itself, on the black hero. Everything's resting style is
+   its finished one; the animations bring it there from nothing. */
+.build { position: relative; min-width: 0; margin: 0; color: #f4f4f4; }
+.build svg { display: block; width: 100%; height: auto; overflow: visible; }
+.build path, .build circle { stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+
+.tail { fill: none; stroke: #f4f4f4b8; }
+.screen { fill: #0f0f0f; stroke: #e9e9e9b8; }
+.back { fill: #141414; stroke: #e9e9e966; }
+.edge { fill: none; stroke: #e9e9e966; }
+.dot { fill: #6a6a6a; }
+
+.wire path { fill: none; stroke: #ffffff3d; vector-effect: none; stroke-width: .8; stroke-dasharray: 1; animation: draw .9s cubic-bezier(.36, .05, .22, 1) var(--d) both; }
+
+.side { fill: #3d3d3d; stroke: none; }
+.bright { fill: #f4f4f4; stroke: none; }
+.soft { fill: #262626; stroke: #ffffff38; }
+.image { fill: url(#build-sheen); stroke: none; }
+.text { fill: #8c8c8c; stroke: none; }
+.label { fill: none; stroke: #111; stroke-width: 4; vector-effect: none; }
+.picture path, .picture circle { fill: none; stroke: #141414; stroke-width: 1.6; vector-effect: none; stroke-dasharray: 1; animation: draw .8s ease var(--d) both; }
+
+.drop { animation: drop .7s cubic-bezier(.3, 1.45, .5, 1) var(--d) both; }
+.fill { transform-box: fill-box; transform-origin: left; animation: fill .5s cubic-bezier(.16, 1, .3, 1) var(--d) both; }
+
+/* Cleared away before it starts again */
+.run { animation: leave .6s ease 7.5s forwards; }
+
+/* The greys that drift over the picture */
+.lightA { stop-color: #fff; animation: light 3.2s ease-in-out infinite; }
+.lightB { stop-color: #9c9c9c; animation: light 3.2s ease-in-out -1.1s infinite; }
+.lightC { stop-color: #dedede; animation: light 3.2s ease-in-out -2.2s infinite; }
+
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes drop { from { opacity: 0; transform: translate(8px, -46px); } 35% { opacity: 1; } }
+@keyframes fill { from { opacity: 0; transform: scaleX(0); } }
+@keyframes leave { to { opacity: 0; } }
+@keyframes light { 50% { stop-color: #6e6e6e; } }
+
+@media (max-width: 620px) {
+  .build { width: min(100%, 360px); justify-self: center; }
+}
+
+/* The finished page, held still */
+@media (prefers-reduced-motion: reduce) {
+  .build * { animation: none !important; }
+}

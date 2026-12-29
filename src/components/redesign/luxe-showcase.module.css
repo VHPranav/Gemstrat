@@ -1,4 +1,4 @@
-.hero, .statement, .covers, .faq { --bg: #f5f4f0; --ink: #0d0d0d; --soft: #5b5b5b; --panel: #f2f2f2; --line: #0d0d0d14; background: var(--bg); color: var(--ink); position: relative; }
+.hero, .statement, .covers, .faq { --bg: #ffffff; --ink: #0d0d0d; --soft: #5b5b5b; --panel: #f2f2f2; --line: #0d0d0d14; background: var(--bg); color: var(--ink); position: relative; }
 .dark, .closing { --bg: #0b0b0b; --ink: #f4f4f4; --soft: #a3a3a3; --panel: #161616; --line: #ffffff17; background: var(--bg); color: var(--ink); position: relative; }
 .hero h1, .statement h2, .head h2, .splitHead h2, .closing h2 { font-weight: 400; letter-spacing: -.055em; line-height: 1.02; margin: 0; text-wrap: balance; }
 .hero h1 { letter-spacing: -.065em; line-height: .98; }

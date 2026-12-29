@@ -140,7 +140,7 @@
 .deviceBar { display: flex; align-items: center; gap: 7px; padding: 12px 14px; border-bottom: 1px solid #ffffff1a; }
 .deviceBar i { width: 9px; height: 9px; border-radius: 50%; background: #ffffff33; }
 .deviceBar span { margin-left: 14px; flex: 1; max-width: 340px; padding: 5px 12px; border-radius: 6px; background: #ffffff12; font-size: 11px; color: #aaa; letter-spacing: .02em; }
-.deviceView { position: relative; flex: 1; overflow: hidden; border-radius: 0 0 12px 12px; background: #f6f6f4; color: #111; }
+.deviceView { position: relative; flex: 1; overflow: hidden; border-radius: 0 0 12px 12px; background: #ffffff; color: #111; }
 .deviceScreen { position: absolute; left: 0; right: 0; top: 0; will-change: transform; }
 .deviceScreenPart { position: relative; overflow: hidden; }
 .deviceDots { position: absolute; right: -26px; top: 50%; translate: 0 -50%; display: flex; flex-direction: column; gap: 10px; }

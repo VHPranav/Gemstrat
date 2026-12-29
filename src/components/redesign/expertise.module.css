@@ -10,7 +10,7 @@
 /* Each lens covers the screen; the scroll clips it to a moving window */
 .lens { position: absolute; inset: 0; z-index: 1; visibility: hidden; clip-path: inset(0 0 100% 0); will-change: clip-path; }
 .lens canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.lensBlueprint { background: #eeece6; }
+.lensBlueprint { background: #ffffff; }
 .lensData { background: #050505; }
 .lensClear { filter: brightness(1.12) contrast(1.06); }
 .peopleDim { position: absolute; inset: 0; filter: brightness(.2) blur(2px); }

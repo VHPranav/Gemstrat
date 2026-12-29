@@ -9,7 +9,7 @@
 .manifestoBottom p { max-width: 490px; font-size: clamp(19px, 2vw, 28px); line-height: 1.45; margin: 0 0 0 auto; color: #b3b3b3; }
 .connection { max-width: 940px; margin: 100px auto 0; }
 .connectionArt { width: 100%; height: auto; display: block; filter: invert(1); mix-blend-mode: screen; }
-.method { background: #f7f7f4; color: #111; }
+.method { background: #ffffff; color: #111; }
 .method .sectionMeta, .invitation .sectionMeta { border-color: #0003; color: #666; }
 .methodHeading { display: flex; align-items: end; justify-content: space-between; gap: 36px; margin: 60px 0 80px; }
 .methodHeading h2, .partnershipHeading h2 { font-size: clamp(46px, 6.3vw, 98px); line-height: 1.02; font-weight: 400; letter-spacing: -.05em; margin: 0; }
@@ -35,7 +35,7 @@
 .commitments article > span { font-size: 11px; color: #777; }
 .commitments h3 { font-size: clamp(25px, 2.8vw, 40px); font-weight: 400; letter-spacing: -.035em; line-height: 1.1; margin: 45px 0 24px; }
 .commitments p { font-size: 16px; line-height: 1.6; color: #999; max-width: 310px; }
-.root .invitation { background: #f7f7f4; color: #111; padding-top: 0; overflow: hidden; }
+.root .invitation { background: #ffffff; color: #111; padding-top: 0; overflow: hidden; }
 .invitationArt { margin: 0 -32px 56px; }
 .gridArt { width: 100%; height: clamp(100px, 20vw, 290px); object-fit: cover; object-position: center; mix-blend-mode: multiply; display: block; }
 .invitation h2 { font-size: clamp(52px, 8vw, 125px); line-height: 1.02; font-weight: 400; letter-spacing: -.055em; margin: 70px 0 45px; }
