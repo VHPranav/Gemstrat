@@ -1,4 +1,6 @@
 .page {
+  /* Pure white on these pages, not the site's off-white */
+  --paper: #fff;
   position: relative;
   isolation: isolate;
   background: var(--paper);
@@ -10,6 +12,8 @@
   --body: "PP Frama Text", Frama, sans-serif;
 }
 
+/* The backdrop too, which shows when a page is pulled past its end */
+:global(body):has(.page) { background: #fff; }
 
 .wrap { width: calc(100% - var(--edge) * 2); margin-inline: auto; }
 
@@ -214,7 +218,7 @@
 .stats dd { font-size: clamp(38px, 6.8vw, 102px); line-height: .92; letter-spacing: -.042em; font-variant-numeric: tabular-nums; }
 
 .buildGrid { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 76px); margin-top: 35px; }
-.pinned { position: sticky; top: clamp(90px, 19vh, 210px); align-self: start; background: var(--sand); }
+.pinned { position: sticky; top: clamp(90px, 19vh, 210px); align-self: start; background: var(--paper); border: 1px solid var(--rule); --diagram-field: var(--paper); }
 .pinned .diagramCaption { bottom: 2.6%; font-size: clamp(9px, 1.2vw, 11px); white-space: nowrap; }
 .pinned .illustrationPath, .pinned .diagramDetails { opacity: .39; }
 .pinned .diagramNode { opacity: .55; }
@@ -227,7 +231,7 @@
 
 .buildList li { min-height: clamp(166px, 25vh, 270px); display: grid; align-content: center; grid-template-columns: 33px minmax(0, 1fr); gap: 12px; padding: 22px 12px; border-top: 1px solid var(--rule); transition: background-color .25s; }
 .buildList li:last-child { border-bottom: 1px solid var(--rule); }
-.buildList [data-current] { background: #ebebeb; box-shadow: inset 2px 0 var(--graphite); }
+.buildList [data-current] { box-shadow: inset 2px 0 var(--graphite); }
 .buildNumber { font-size: 12px; font-weight: 550; color: var(--graphite); padding-top: 6px; }
 .buildList p, .reasons p, .steps p, .sectionHeader > p, .faq details p {
   max-width: 49ch;
@@ -254,7 +258,7 @@
 .sectionHeader > p { margin-top: 0; }
 
 .workGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 29%), 1fr)); gap: 16px; }
-.case { min-width: 0; display: block; background: #ebebeb; color: inherit; text-decoration: none; transition: transform .35s cubic-bezier(.2, .7, .3, 1); }
+.case { min-width: 0; display: block; background: var(--paper); border: 1px solid var(--rule); color: inherit; text-decoration: none; transition: transform .35s cubic-bezier(.2, .7, .3, 1); }
 .caseImage { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 16 / 10; background: var(--sand); }
 .caseImage img { object-fit: cover; filter: saturate(.22); }
 .caseArrow { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 42px; height: 42px; background: var(--paper); color: var(--ink); font-size: 20px; }

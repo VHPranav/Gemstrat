@@ -1,0 +1,79 @@
+/* The module stack on the black hero */
+.stack { position: relative; min-width: 0; margin: 0; color: #f4f4f4; }
+.stack > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.stack path, .stack circle, .stack g g rect {
+  stroke: var(--ink-line);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.module {
+  cursor: pointer;
+  /* Waiting: a faint outline */
+  --ink-line: #f4f4f44d;
+  --face-top: #151515;
+  --face-right: #101010;
+  --face-left: #0c0c0c;
+  transition: transform .8s cubic-bezier(.16, 1, .3, 1);
+}
+.module.on {
+  --ink-line: #fff;
+  --face-top: #f4f4f4;
+  --face-right: var(--sheen);
+  --face-left: var(--shade);
+  filter: drop-shadow(0 14px 22px #ffffff30);
+}
+
+.stack .inset, .stack .detail { fill: none; }
+.stack .dot { fill: var(--face-top); }
+.stack .icon { fill: none; stroke-width: .55; vector-effect: none; }
+.on .inset { stroke: #14141452; }
+.stack .on .detail { stroke: #141414; }
+.on .dot { fill: #141414; }
+.stack .on .icon { stroke: #111; stroke-dasharray: 1; animation: draw 1.1s cubic-bezier(.36, .05, .22, 1) both; }
+
+/* Each icon has its own small movement while lit */
+.spin, .bob, .pulse { transform-box: fill-box; transform-origin: center; }
+.on .spin { animation: turn 5s linear 1.1s infinite; }
+.on .bob { animation: bob 2.4s ease-in-out 1.1s infinite; }
+.on .pulse { animation: pulse 2.2s ease-in-out 1.1s infinite; }
+
+.stack .tail { fill: none; --ink-line: #f4f4f4b8; }
+
+/* The names, the lit one joined to its module */
+.label { cursor: pointer; transition: transform .8s cubic-bezier(.16, 1, .3, 1); }
+.label text { fill: currentColor; font-size: 16px; letter-spacing: -.01em; opacity: .42; transition: opacity .35s; }
+.number { font-size: 10px; font-weight: 550; letter-spacing: .14em; }
+.label.on text { opacity: 1; }
+.stack .lead { fill: none; --ink-line: #f4f4f4; vector-effect: none; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset .6s .2s, opacity .2s; }
+.stack .on .lead { stroke-dashoffset: 0; opacity: 1; }
+.tip, .bar { fill: currentColor; stroke: none; opacity: 0; transition: opacity .3s .2s; }
+.on .tip, .on .bar { opacity: 1; }
+.bar { transform-box: fill-box; transform-origin: center; transform: scaleY(0); transition: transform .5s .2s cubic-bezier(.16, 1, .3, 1), opacity .3s; }
+.on .bar { transform: scaleY(1); }
+
+/* The greys that drift over the lit sides */
+.lightA { stop-color: #fff; animation: light 3.2s ease-in-out infinite; }
+.lightB { stop-color: #a8a8a8; animation: light 3.2s ease-in-out -1.1s infinite; }
+.lightC { stop-color: #e4e4e4; animation: light 3.2s ease-in-out -2.2s infinite; }
+.shadeA { stop-color: #7a7a7a; animation: shade 3.2s ease-in-out -.6s infinite; }
+.shadeB { stop-color: #d6d6d6; animation: shade 3.2s ease-in-out -1.7s infinite; }
+.shadeC { stop-color: #4d4d4d; animation: shade 3.2s ease-in-out -2.8s infinite; }
+
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes turn { to { transform: rotate(360deg); } }
+@keyframes bob { 50% { transform: translate(-.7px, -.7px); } }
+@keyframes pulse { 50% { transform: scale(1.1); } }
+@keyframes light { 50% { stop-color: #8a8a8a; } }
+@keyframes shade { 50% { stop-color: #262626; } }
+
+@media (max-width: 620px) {
+  .stack { width: min(100%, 360px); justify-self: center; }
+  .label text { font-size: 19px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack * { animation: none !important; transition: none !important; }
+}

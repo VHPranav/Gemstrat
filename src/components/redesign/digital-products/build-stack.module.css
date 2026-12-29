@@ -1,0 +1,115 @@
+/* Three columns, with no rules between them: the modules down the middle */
+.stack { position: relative; margin-top: 35px; }
+.paints { position: absolute; width: 0; height: 0; }
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) minmax(0, 1fr);
+  grid-template-areas: "left core right";
+  min-height: clamp(250px, 36vh, 320px);
+  /* Waiting to be read: drawn faintly */
+  --ink-line: #16161636;
+  --face-top: #fcfcfc;
+  --face-right: #f6f6f6;
+  --face-left: #efefef;
+}
+.row[data-current] {
+  --ink-line: #141414;
+  --face-top: #141414;
+  --face-right: var(--sheen);
+  --face-left: var(--shade);
+}
+
+.core { grid-area: core; position: relative; overflow: hidden; }
+.core > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.core path, .core circle, .core rect {
+  stroke: var(--ink-line);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  transition: stroke .35s, opacity .35s;
+}
+
+.core .inset, .core .detail { fill: none; }
+.core .dot { fill: #fff; }
+.core .shadow { fill: #000; stroke: none; opacity: 0; filter: blur(9px); }
+.core .icon { fill: none; stroke-width: .55; vector-effect: none; }
+.core .lead { fill: none; stroke: #141414; vector-effect: none; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset .6s .12s, opacity .2s; }
+.core .tip { fill: #141414; stroke: none; opacity: 0; }
+
+.slab { transition: transform .55s cubic-bezier(.16, 1, .3, 1); }
+
+/* The one being read lifts and lights */
+.row[data-current] .slab { transform: translateY(-9px); }
+.row[data-current] .inset { stroke: #ffffff5c; }
+.row[data-current] .dot { stroke: #141414; }
+.row[data-current] .icon { stroke: #fff; stroke-dasharray: 1; animation: draw 1.2s cubic-bezier(.36, .05, .22, 1) both; }
+.row[data-current] .shadow { opacity: .2; }
+.row[data-current] .lead { stroke-dashoffset: 0; opacity: 1; }
+.row[data-current] .tip { opacity: 1; animation: blink 1.6s ease-in-out .7s infinite; }
+
+/* Each icon has its own small movement while lit */
+.spin, .bob, .pulse { transform-box: fill-box; transform-origin: center; }
+.row[data-current] .spin { animation: turn 5s linear 1.2s infinite; }
+.row[data-current] .bob { animation: bob 2.4s ease-in-out 1.2s infinite; }
+.row[data-current] .pulse { animation: pulse 2.2s ease-in-out 1.2s infinite; }
+
+/* The greys that drift over its sides */
+.lightA { stop-color: #fff; animation: light 3.2s ease-in-out infinite; }
+.lightB { stop-color: #b9b9b9; animation: light 3.2s ease-in-out -1.1s infinite; }
+.lightC { stop-color: #f1f1f1; animation: light 3.2s ease-in-out -2.2s infinite; }
+.shadeA { stop-color: #8c8c8c; animation: shade 3.2s ease-in-out -.6s infinite; }
+.shadeB { stop-color: #e6e6e6; animation: shade 3.2s ease-in-out -1.7s infinite; }
+.shadeC { stop-color: #5c5c5c; animation: shade 3.2s ease-in-out -2.8s infinite; }
+
+/* The text, on alternate sides, with a bar on the edge facing its module */
+.card {
+  grid-area: right;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 28px clamp(16px, 2.4vw, 34px);
+}
+.row:nth-child(even) .card { grid-area: left; }
+.card::before {
+  content: "";
+  position: absolute;
+  inset: -1px auto -1px -2px;
+  width: 3px;
+  background: linear-gradient(180deg, #141414, #c9c9c9 30%, #141414 60%, #a5a5a5 85%, #141414);
+  background-size: 100% 200%;
+  transform: scaleY(0);
+  transition: transform .5s cubic-bezier(.16, 1, .3, 1);
+}
+.row:nth-child(even) .card::before { inset: -1px -2px -1px auto; }
+.row[data-current] .card::before { transform: scaleY(1); animation: run 3s linear infinite; }
+.card > * { opacity: .42; transition: opacity .35s; }
+.row[data-current] .card > * { opacity: 1; }
+.number { font-size: 12px; font-weight: 550; letter-spacing: .14em; color: var(--graphite); }
+.stack .card h3 { font-size: clamp(22px, 2.1vw, 32px); }
+.card p { max-width: 30em; color: var(--graphite); font: 400 clamp(13px, 1.1vw, 15px)/1.55 var(--body); }
+
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes turn { to { transform: rotate(360deg); } }
+@keyframes bob { 50% { transform: translate(-.7px, -.7px); } }
+@keyframes pulse { 50% { transform: scale(1.1); } }
+@keyframes blink { 50% { opacity: .25; } }
+@keyframes run { to { background-position: 0 200%; } }
+@keyframes light { 50% { stop-color: #9d9d9d; } }
+@keyframes shade { 50% { stop-color: #2e2e2e; } }
+
+/* One column: each module above its own text */
+@media (max-width: 720px) {
+  .row, .row:nth-child(even) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "core" "right"; }
+  .core { height: 215px; }
+  .card, .row:nth-child(even) .card { grid-area: right; justify-content: start; padding: 4px 20px 32px; }
+  .card::before, .row:nth-child(even) .card::before { inset: -1px auto -1px -1px; }
+  .core .lead, .core .tip { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack * { animation: none !important; transition: none !important; }
+}

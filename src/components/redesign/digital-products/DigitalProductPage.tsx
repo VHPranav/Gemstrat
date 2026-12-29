@@ -8,6 +8,8 @@ import { CASES, formatFigure } from '@/components/redesign/theoryContent';
 import { digitalProcess, digitalReasons, getDigitalProduct } from '@/data/redesign/digitalProducts';
 import { BuildIllustration } from './BuildIllustration';
 import { BuildMotion } from './BuildMotion';
+import { BuildStack } from './BuildStack';
+import { HeroStack } from './HeroStack';
 import { TechnologyMark, technologyColor } from './TechnologyMark';
 import css from './digital-products.module.css';
 
@@ -17,7 +19,9 @@ function Arrow({ direction = '↗' }: { direction?: string }) {
   return <span aria-hidden="true">{direction}</span>;
 }
 
-export function DigitalProductPage({ product, number, next }: Props) {
+export function DigitalProductPage({ slug, product, number, next }: Props) {
+  // Digital Solutions has its own drawings; the others share the line diagrams
+  const connected = slug === 'digital-solutions';
   const figures = [
     { value: product.builds.length, label: 'Build disciplines' },
     { value: digitalProcess.length, label: 'Delivery stages' },
@@ -37,7 +41,7 @@ export function DigitalProductPage({ product, number, next }: Props) {
               <p className={css.heroSub}>{product.subtext}</p>
               <Link href="/contact" prefetch={false} className={css.button}>Start a project <Arrow /></Link>
             </div>
-            <BuildIllustration product={product} hero />
+            {connected ? <HeroStack titles={product.builds.map(({ title }) => title)} /> : <BuildIllustration product={product} hero />}
             <a href="#overview" className={css.explore}><Arrow direction="↓" /> Explore {product.title}</a>
           </div>
         </header>
@@ -65,19 +69,23 @@ export function DigitalProductPage({ product, number, next }: Props) {
 
           <section className={`${css.wrap} ${css.section} ${css.build}`} aria-labelledby="build-heading">
             <h2 id="build-heading">What we build</h2>
-            <div className={css.buildGrid}>
-              <div className={css.pinned}>
-                <BuildIllustration product={product} />
+            {connected ? (
+              <BuildStack builds={product.builds} />
+            ) : (
+              <div className={css.buildGrid}>
+                <div className={css.pinned}>
+                  <BuildIllustration product={product} />
+                </div>
+                <ol className={css.buildList} role="list">
+                  {product.builds.map(({ title, body }, index) => (
+                    <li key={title} data-build-item>
+                      <span className={css.buildNumber} aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                      <div><h3>{title}</h3><p>{body}</p></div>
+                    </li>
+                  ))}
+                </ol>
               </div>
-              <ol className={css.buildList} role="list">
-                {product.builds.map(({ title, body }, index) => (
-                  <li key={title} data-build-item>
-                    <span className={css.buildNumber} aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                    <div><h3>{title}</h3><p>{body}</p></div>
-                  </li>
-                ))}
-              </ol>
-            </div>
+            )}
           </section>
 
           <section className={`${css.wrap} ${css.section} ${css.process}`} data-process aria-labelledby="process-heading">
