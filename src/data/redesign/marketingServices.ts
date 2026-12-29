@@ -153,6 +153,7 @@ export const marketingServices = {
     description: 'Gemstrat brings consulting-grade strategy to the screen, producing brand films, corporate videos and marketing videos for businesses built around clear commercial goals.',
     closing: 'Let’s make something worth watching.',
     format: 'camera',
+    bento: true,
     builds: [
       { title: 'Brand films', body: 'Cinematic brand films built around the one scene that captures who you are and makes audiences fall for your story.', ...productionStill('02-brand-films'), lineArt: '/images/marketing-film/production/line-art/brand-films-drafting.webp' },
       { title: 'Commercials', body: 'Punchy commercials that land the product and the promise in seconds, built to win attention on TV, digital and social.', ...productionStill('03-commercials'), lineArt: '/images/marketing-film/production/line-art/commercials-drafting.webp' },

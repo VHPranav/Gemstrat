@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { AdLayers, CoreCube, Hoardings, MediaPlan, ResultBars } from './BentoFigures';
+import { CineCamera, Cutdowns, Darkroom, Interview, Spot } from './FilmFigures';
 import { Chip, Circle, Feed, Mic, Target } from './NeoFigures';
 import css from './bento.module.css';
 
@@ -23,6 +24,13 @@ const PAGES: Record<string, { area: string; Figure: () => ReactNode }[]> = {
     { area: css.second, Figure: Target },
     { area: css.tall, Figure: Feed },
     { area: css.low, Figure: Circle },
+  ],
+  'film-content-production': [
+    { area: css.big, Figure: CineCamera },
+    { area: css.first, Figure: Spot },
+    { area: css.second, Figure: Interview },
+    { area: css.tall, Figure: Cutdowns },
+    { area: css.low, Figure: Darkroom },
   ],
 };
 

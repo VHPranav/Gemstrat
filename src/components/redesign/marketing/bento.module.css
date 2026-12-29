@@ -1,5 +1,4 @@
-/* Sharp-edged tiles: grey ones round a black one. A grey tile turns black
-   under the pointer */
+/* Sharp-edged tiles: grey ones round a black one */
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "tall first second" "tall big big" "low big big"; grid-auto-rows: minmax(clamp(330px, 42svh, 390px), auto); gap: 14px; margin-top: clamp(28px, 4vw, 52px) !important; }
 .tall { grid-area: tall; }
 .first { grid-area: first; }
@@ -10,13 +9,13 @@
 .paints { position: absolute; width: 0; height: 0; overflow: hidden; }
 
 /* The faces of the 3D figures: --face-* for each tile's ground, --line for edges */
-.tile { display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 2.2vw, 32px); background: #f1f1f1; color: #141414; transition: background-color .35s, color .35s; --line: #1c1c1c; --face-top: #fdfdfd; --face-right: #ececec; --face-left: #dedede; }
+.tile { display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 2.2vw, 32px); background: #f1f1f1; color: #141414; --line: #1c1c1c; --face-top: #fdfdfd; --face-right: #ececec; --face-left: #dedede; }
 .grid h3 { font-size: clamp(22px, 2.1vw, 32px); line-height: 1.08; letter-spacing: -.04em; }
-.grid p { max-width: 34ch; font: 400 15px/1.55 var(--body-font); color: #5c5c5c; transition: color .35s; }
+.grid p { max-width: 34ch; font: 400 15px/1.55 var(--body-font); color: #5c5c5c; }
 
 .figure { flex: 1; position: relative; min-height: 120px; }
 .figure svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.figure :is(path, rect, circle) { stroke: var(--line); stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; transition: fill .35s, stroke .35s; }
+.figure :is(path, rect, circle) { stroke: var(--line); stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 
 /* Line work, and the solid black forms among it */
 .figure .wire, .figure .trend { fill: none; }
@@ -40,7 +39,6 @@
 .figure .shadow { fill: #0000001a; stroke: none; }
 .figure .edge { fill: #9a9a9a; stroke: none; }
 .figure .edgeBack { fill: #9a9a9a; }
-/* The rings keep their colours on hover, or the bullseye would be lost */
 .figure .ringDark { fill: #141414; }
 .figure .ringLight { fill: #fff; }
 /* An arrow is edged, so it shows on the black rings and the white */
@@ -49,24 +47,15 @@
 .figure .shaftCore { stroke: #fff; stroke-width: 2.2; }
 .figure .vane { fill: #fff; stroke: #141414; }
 .figure .vaneBest { fill: #141414; stroke: #fff; }
+/* Film: lenses and screens that stay dark, and the edit's playhead */
+.figure .white { fill: #fff; }
+.figure .screen { fill: #141414; }
+.figure .playhead { fill: none; stroke-width: 2; vector-effect: none; }
+.big .figure .rod { stroke: #d6d6d6; stroke-width: 9; }
 /* These two are dashed or moving lines, so they keep their own width */
 .figure .pulse { fill: none; stroke: #fff; stroke-width: 2.2; vector-effect: none; stroke-dasharray: .12 1; opacity: 0; }
 
 .words { fill: #fff; letter-spacing: -.04em; }
-
-@media (hover: hover) {
-  .tile:hover { background: #0c0c0c; color: #fff; --line: #ffffffd9; --face-top: #141414; --face-right: #0f0f0f; --face-left: #090909; }
-  .tile:hover p { color: #c9c9c9; }
-  .tile:hover .solid { --face-top: #fff; --face-right: #cfcfcf; --face-left: #a6a6a6; }
-  .tile:hover .node { fill: #0c0c0c; }
-  .tile:hover .black { fill: #fff; }
-  .tile:hover .paper { fill: #141414; }
-  .tile:hover .words { fill: #141414; }
-  .tile:hover .spot { fill: #fff; }
-  .tile:hover .rod { stroke: #fff; }
-  .tile:hover .knob { fill: #9a9a9a; }
-  .big:hover .black { fill: #141414; }
-}
 
 /* The large one: black, its words on the left and the figure beside them */
 .big { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); grid-template-rows: auto 1fr; column-gap: 24px; background: #0c0c0c; color: #fff; --line: #ffffffb3; --face-top: #262626; --face-right: #181818; --face-left: #0e0e0e; }
@@ -74,7 +63,6 @@
 .big p { grid-column: 1; align-self: end; }
 .big .figure { grid-column: 2; grid-row: 1 / -1; }
 .grid .big p { color: #c9c9c9; }
-.big:hover { --face-top: #262626; --face-right: #181818; --face-left: #0e0e0e; }
 .big .core { --face-top: #fff; --face-right: var(--sheen); --face-left: var(--shade); }
 
 /* Each figure assembles the first time its tile is seen, then keeps a small
@@ -94,6 +82,9 @@
   .tile[data-in] .wave { animation: wave 2.1s ease-in-out var(--d) infinite; }
   .tile[data-in] .shot { animation: shot .55s cubic-bezier(.3, 1.5, .6, 1) var(--d) both; }
   .tile[data-in] .pulse { animation: pulse 3s linear var(--d) infinite; }
+  .tile[data-in] .spin { animation: spin 7s linear infinite; }
+  .tile[data-in] .run { transform-box: fill-box; transform-origin: left; animation: run 3.2s linear infinite; }
+  .tile[data-in] .scrub { animation: scrub 3.6s ease-in-out infinite alternate; }
   .tile[data-in] .drift { animation: drift 6s ease-in-out 1.4s infinite; }
 }
 /* A dashed line cannot keep a hairline width while it draws itself */
@@ -102,6 +93,9 @@
 @keyframes like { from { transform: translateY(14px); opacity: 0; } 25% { opacity: 1; } to { transform: translateY(-26px); opacity: 0; } }
 @keyframes wave { 0%, 100% { opacity: .1; } 45% { opacity: 1; } }
 @keyframes shot { from { transform: translate(-60px, 35px); opacity: 0; } 35% { opacity: 1; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes run { from { transform: scaleX(0); } }
+@keyframes scrub { from { transform: translateX(-44px); } to { transform: translateX(44px); } }
 @keyframes pulse { from { stroke-dashoffset: .12; opacity: 1; } to { stroke-dashoffset: -1; opacity: 1; } }
 @keyframes drop { from { opacity: 0; transform: translateY(-26px); } 40% { opacity: 1; } }
 @keyframes grow { from { transform: scaleY(.04); } }
