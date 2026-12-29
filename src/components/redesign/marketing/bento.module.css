@@ -1,18 +1,18 @@
 /* Sharp-edged tiles: grey ones round a black one. A grey tile turns black
    under the pointer */
-.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "ads stats ooh" "ads brand brand" "media brand brand"; grid-auto-rows: minmax(clamp(330px, 42svh, 390px), auto); gap: 14px; margin-top: clamp(28px, 4vw, 52px) !important; }
-.ads { grid-area: ads; }
-.stats { grid-area: stats; }
-.ooh { grid-area: ooh; }
-.media { grid-area: media; }
-.brand { grid-area: brand; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "tall first second" "tall big big" "low big big"; grid-auto-rows: minmax(clamp(330px, 42svh, 390px), auto); gap: 14px; margin-top: clamp(28px, 4vw, 52px) !important; }
+.tall { grid-area: tall; }
+.first { grid-area: first; }
+.second { grid-area: second; }
+.low { grid-area: low; }
+.big { grid-area: big; }
 
 .paints { position: absolute; width: 0; height: 0; overflow: hidden; }
 
 /* The faces of the 3D figures: --face-* for each tile's ground, --line for edges */
 .tile { display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 2.2vw, 32px); background: #f1f1f1; color: #141414; transition: background-color .35s, color .35s; --line: #1c1c1c; --face-top: #fdfdfd; --face-right: #ececec; --face-left: #dedede; }
 .grid h3 { font-size: clamp(22px, 2.1vw, 32px); line-height: 1.08; letter-spacing: -.04em; }
-.grid p { max-width: 34ch; font: 400 clamp(14px, 1.15vw, 16px)/1.55 var(--body-font); color: #5c5c5c; transition: color .35s; }
+.grid p { max-width: 34ch; font: 400 15px/1.55 var(--body-font); color: #5c5c5c; transition: color .35s; }
 
 .figure { flex: 1; position: relative; min-height: 120px; }
 .figure svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -29,24 +29,53 @@
 .figure .dim { fill: #7d7d7d; stroke: none; }
 .figure .lamp { fill: #fff; }
 .figure .ripple { fill: none; stroke: #141414; opacity: 0; }
-.words { fill: #fff; font-weight: 600; letter-spacing: -.02em; }
+.figure .head { fill: var(--face-top); }
+.figure .spot { fill: #f1f1f1; stroke: none; }
+/* The microphone and the target */
+.figure .steel { fill: url(#mic-steel); }
+.figure .mesh { fill: none; stroke: #00000059; }
+.figure .collar { fill: #fff; }
+.figure .knob { fill: #fff; }
+.figure .rod { fill: none; stroke: #141414; stroke-width: 7; stroke-linecap: round; vector-effect: none; }
+.figure .shadow { fill: #0000001a; stroke: none; }
+.figure .edge { fill: #9a9a9a; stroke: none; }
+.figure .edgeBack { fill: #9a9a9a; }
+/* The rings keep their colours on hover, or the bullseye would be lost */
+.figure .ringDark { fill: #141414; }
+.figure .ringLight { fill: #fff; }
+/* An arrow is edged, so it shows on the black rings and the white */
+.figure .shaft, .figure .shaftCore { fill: none; vector-effect: none; stroke-linecap: round; }
+.figure .shaft { stroke: #141414; stroke-width: 5.5; }
+.figure .shaftCore { stroke: #fff; stroke-width: 2.2; }
+.figure .vane { fill: #fff; stroke: #141414; }
+.figure .vaneBest { fill: #141414; stroke: #fff; }
+/* These two are dashed or moving lines, so they keep their own width */
+.figure .pulse { fill: none; stroke: #fff; stroke-width: 2.2; vector-effect: none; stroke-dasharray: .12 1; opacity: 0; }
+
+.words { fill: #fff; letter-spacing: -.04em; }
 
 @media (hover: hover) {
   .tile:hover { background: #0c0c0c; color: #fff; --line: #ffffffd9; --face-top: #141414; --face-right: #0f0f0f; --face-left: #090909; }
   .tile:hover p { color: #c9c9c9; }
   .tile:hover .solid { --face-top: #fff; --face-right: #cfcfcf; --face-left: #a6a6a6; }
   .tile:hover .node { fill: #0c0c0c; }
+  .tile:hover .black { fill: #fff; }
+  .tile:hover .paper { fill: #141414; }
+  .tile:hover .words { fill: #141414; }
+  .tile:hover .spot { fill: #fff; }
+  .tile:hover .rod { stroke: #fff; }
+  .tile:hover .knob { fill: #9a9a9a; }
+  .big:hover .black { fill: #141414; }
 }
 
 /* The large one: black, its words on the left and the figure beside them */
-.brand { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); grid-template-rows: auto 1fr; column-gap: 24px; background: #0c0c0c; color: #fff; --line: #ffffffb3; --face-top: #262626; --face-right: #181818; --face-left: #0e0e0e; }
-.brand h3 { grid-column: 1; }
-.brand p { grid-column: 1; align-self: end; }
-.brand .figure { grid-column: 2; grid-row: 1 / -1; }
-.grid .brand h3 { font-size: clamp(34px, 4.2vw, 62px); line-height: 1; max-width: 6em; }
-.grid .brand p { color: #c9c9c9; font-size: clamp(15px, 1.35vw, 19px); }
-.brand:hover { --face-top: #262626; --face-right: #181818; --face-left: #0e0e0e; }
-.brand .core { --face-top: #fff; --face-right: var(--sheen); --face-left: var(--shade); }
+.big { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); grid-template-rows: auto 1fr; column-gap: 24px; background: #0c0c0c; color: #fff; --line: #ffffffb3; --face-top: #262626; --face-right: #181818; --face-left: #0e0e0e; }
+.big h3 { grid-column: 1; }
+.big p { grid-column: 1; align-self: end; }
+.big .figure { grid-column: 2; grid-row: 1 / -1; }
+.grid .big p { color: #c9c9c9; }
+.big:hover { --face-top: #262626; --face-right: #181818; --face-left: #0e0e0e; }
+.big .core { --face-top: #fff; --face-right: var(--sheen); --face-left: var(--shade); }
 
 /* Each figure assembles the first time its tile is seen, then keeps a small
    movement. Without scripts or with reduced motion it is simply there */
@@ -61,11 +90,19 @@
   .tile[data-in] .ripple { transform-origin: center; animation: ripple 2.4s ease-out 1.6s infinite; }
   .tile[data-in] .lamp { animation: lamp 2.6s ease-in-out var(--d) infinite; }
   .tile[data-in] .book { animation: book 3.4s cubic-bezier(.3, 1.4, .5, 1) var(--d) infinite; }
+  .tile[data-in] .like { animation: like 2.6s ease-in var(--d) infinite; }
+  .tile[data-in] .wave { animation: wave 2.1s ease-in-out var(--d) infinite; }
+  .tile[data-in] .shot { animation: shot .55s cubic-bezier(.3, 1.5, .6, 1) var(--d) both; }
+  .tile[data-in] .pulse { animation: pulse 3s linear var(--d) infinite; }
   .tile[data-in] .drift { animation: drift 6s ease-in-out 1.4s infinite; }
 }
 /* A dashed line cannot keep a hairline width while it draws itself */
 .figure .trend { vector-effect: none; stroke-width: 1.2; }
 
+@keyframes like { from { transform: translateY(14px); opacity: 0; } 25% { opacity: 1; } to { transform: translateY(-26px); opacity: 0; } }
+@keyframes wave { 0%, 100% { opacity: .1; } 45% { opacity: 1; } }
+@keyframes shot { from { transform: translate(-60px, 35px); opacity: 0; } 35% { opacity: 1; } }
+@keyframes pulse { from { stroke-dashoffset: .12; opacity: 1; } to { stroke-dashoffset: -1; opacity: 1; } }
 @keyframes drop { from { opacity: 0; transform: translateY(-26px); } 40% { opacity: 1; } }
 @keyframes grow { from { transform: scaleY(.04); } }
 @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
@@ -76,12 +113,12 @@
 @keyframes drift { 50% { transform: translate(var(--dx), var(--dy)); } }
 
 @media (max-width: 900px) {
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "ads stats" "ads ooh" "brand brand" "media media"; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "tall first" "tall second" "big big" "low low"; }
 }
 @media (max-width: 620px) {
-  .grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "ads" "stats" "ooh" "media" "brand"; grid-auto-rows: auto; gap: 10px; }
+  .grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "tall" "first" "second" "low" "big"; grid-auto-rows: auto; gap: 10px; }
   .figure { flex: none; height: 210px; }
-  .ads .figure { height: 320px; }
-  .brand { display: flex; }
-  .brand .figure { height: 320px; }
+  .tall .figure { height: 320px; }
+  .big { display: flex; }
+  .big .figure { height: 320px; }
 }

@@ -1,21 +1,21 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { at, Box, COS, Flat, line, n, OnPlan, SIN } from '@/components/redesign/digital-products/iso';
-import css from './ad-bento.module.css';
+import css from './bento.module.css';
 
 // The 3D figures on the Advertising page's bento tiles, drawn in isometric line
 // work with a few solid black forms: an ad taken apart in layers, results, two
 // billboards, a media plan and a cube cut open round one solid core.
 
-const delay = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
+export const delay = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
 
 /** Artwork on a face that looks down-left: x runs along the face, y upwards is negative */
-function OnFace({ x = 0, y = 0, z = 0, children }: { x?: number; y?: number; z?: number; children: ReactNode }) {
+export function OnFace({ x = 0, y = 0, z = 0, children }: { x?: number; y?: number; z?: number; children: ReactNode }) {
   const [e, f] = at(x, y, z);
   return <g transform={`matrix(${COS} ${SIN} 0 1 ${n(e)} ${n(f)})`}>{children}</g>;
 }
 
 /** A part that drops into place when its tile is first seen */
-function Part({ d, children }: { d: number; children: ReactNode }) {
+export function Part({ d, children }: { d: number; children: ReactNode }) {
   return <g className={css.drop} style={delay(d)}>{children}</g>;
 }
 
@@ -131,10 +131,10 @@ export function Hoardings() {
   return (
     <svg viewBox="186 60 270 186">
       <Part d={0}>
-        <Hoarding x={-34} y={20} half={78} foot={30} tall={70} words={['OWN THE', 'GLANCE.']} />
+        <Hoarding x={-34} y={20} half={78} foot={30} tall={70} words={['Own the', 'glance.']} />
       </Part>
       <Part d={220}>
-        <Hoarding x={66} y={-50} half={42} foot={22} tall={44} words={['GLANCE.']} />
+        <Hoarding x={66} y={-50} half={42} foot={22} tall={44} words={['glance.']} />
       </Part>
     </svg>
   );

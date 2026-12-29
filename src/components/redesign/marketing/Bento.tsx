@@ -1,21 +1,32 @@
-import type { CSSProperties } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { AdLayers, CoreCube, Hoardings, MediaPlan, ResultBars } from './BentoFigures';
-import css from './ad-bento.module.css';
+import { Chip, Circle, Feed, Mic, Target } from './NeoFigures';
+import css from './bento.module.css';
 
-// 'What we do' on the Advertising page: five sharp-edged tiles, each with a 3D
-// figure of its own. Brand strategy, the idea the rest carry, gets the large
-// black tile. A figure assembles when its tile is first seen.
+// 'What we do' as a bento grid: five sharp-edged tiles, each with a 3D figure of
+// its own, one of them large and black. A figure assembles when its tile is first
+// seen.
 
-// In the order the data lists the items
-const TILES = [
-  { area: css.ads, Figure: AdLayers },
-  { area: css.stats, Figure: ResultBars },
-  { area: css.ooh, Figure: Hoardings },
-  { area: css.media, Figure: MediaPlan },
-  { area: css.brand, Figure: CoreCube },
-];
+// For each page, in the order its data lists the items. Every page has one of
+// each place: the tall tile, two along the top, one below and the large black one
+const PAGES: Record<string, { area: string; Figure: () => ReactNode }[]> = {
+  'advertising-marketing': [
+    { area: css.tall, Figure: AdLayers },
+    { area: css.first, Figure: ResultBars },
+    { area: css.second, Figure: Hoardings },
+    { area: css.low, Figure: MediaPlan },
+    { area: css.big, Figure: CoreCube },
+  ],
+  'neo-marketing': [
+    { area: css.big, Figure: Chip },
+    { area: css.first, Figure: Mic },
+    { area: css.second, Figure: Target },
+    { area: css.tall, Figure: Feed },
+    { area: css.low, Figure: Circle },
+  ],
+};
 
-export function AdBento({ builds }: { builds: readonly { title: string; body: string }[] }) {
+export function Bento({ slug, builds }: { slug: string; builds: readonly { title: string; body: string }[] }) {
   return (
     <ul
       className={css.grid}
@@ -40,7 +51,7 @@ export function AdBento({ builds }: { builds: readonly { title: string; body: st
         </svg>
       </li>
       {builds.map(({ title, body }, index) => {
-        const { area, Figure } = TILES[index];
+        const { area, Figure } = PAGES[slug][index];
         return (
           <li key={title} className={`${css.tile} ${area}`} data-text-in>
             <h3>{title}</h3>

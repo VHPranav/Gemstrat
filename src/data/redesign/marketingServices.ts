@@ -107,6 +107,7 @@ export const marketingServices = {
     opportunity: ['Make something they decide to watch.'],
     credits: false,
     titleCard: false,
+    bento: true,
     signature: 'Earn the next second.',
     signatureNote: 'Give each post a reason to stay in the feed.',
     title: 'Neo Marketing',

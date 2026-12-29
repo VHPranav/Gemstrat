@@ -5,7 +5,7 @@ import { ServiceFaq } from '@/components/redesign/ServiceFaq';
 import type { MarketingService } from '@/data/redesign/marketingServices';
 import { ColdOpenVideo, ScreeningPlayer } from './CinemaMedia';
 import { PlatformMark } from './PlatformMark';
-import { AdBento } from './AdBento';
+import { Bento } from './Bento';
 import css from './marketing.module.css';
 
 function Still({ image, mobileImage, position }: { image: string; mobileImage?: string; position?: string }) {
@@ -138,7 +138,7 @@ export function ServiceBento({ service }: { service: MarketingService }) {
         <div className={`${css.bentoSlate} ${css.textIn}`} {...textIn}>
           <h2 id="bento-title"><Words text="What we do" /></h2>
         </div>
-        <AdBento builds={service.builds} />
+        <Bento slug={service.slug} builds={service.builds} />
       </div>
     </section>
   );
