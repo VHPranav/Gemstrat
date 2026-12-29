@@ -28,6 +28,8 @@ export type MarketingService = {
   credits?: boolean;
   /** Show the opportunity line inside the title card instead of its own section */
   joinIntro?: boolean;
+  /** Show "What we do" as a bento grid in place of the film strip */
+  bento?: boolean;
   /** Set false to leave out the title card (the opportunity scene follows the opening) */
   titleCard?: boolean;
   signature: string;
@@ -66,6 +68,7 @@ export const marketingServices = {
     opportunity: ['Give people one thing to remember.'],
     credits: false,
     titleCard: false,
+    bento: true,
     signature: 'Own the glance.',
     signatureNote: 'One idea built to travel from street to screen.',
     title: 'Advertising & Marketing',

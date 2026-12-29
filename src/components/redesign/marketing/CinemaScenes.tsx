@@ -5,6 +5,7 @@ import { ServiceFaq } from '@/components/redesign/ServiceFaq';
 import type { MarketingService } from '@/data/redesign/marketingServices';
 import { ColdOpenVideo, ScreeningPlayer } from './CinemaMedia';
 import { PlatformMark } from './PlatformMark';
+import { AdBento } from './AdBento';
 import css from './marketing.module.css';
 
 function Still({ image, mobileImage, position }: { image: string; mobileImage?: string; position?: string }) {
@@ -125,6 +126,19 @@ export function ServiceStrip({ service }: { service: MarketingService }) {
           </nav>
         </div>
         <Bars />
+      </div>
+    </section>
+  );
+}
+
+export function ServiceBento({ service }: { service: MarketingService }) {
+  return (
+    <section className={css.bentoSection} aria-labelledby="bento-title">
+      <div className={css.wrap}>
+        <div className={`${css.bentoSlate} ${css.textIn}`} {...textIn}>
+          <h2 id="bento-title"><Words text="What we do" /></h2>
+        </div>
+        <AdBento builds={service.builds} />
       </div>
     </section>
   );

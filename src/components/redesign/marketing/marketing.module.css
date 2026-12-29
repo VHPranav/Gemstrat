@@ -106,7 +106,7 @@
 .statement [data-statement-word] { display: inline-block; will-change: transform, opacity, filter; }
 .focusPull { position: absolute; inset: 0; }
 .opportunityCopy, .signatureCopy, .shotCopy, .screenCopy { position: relative; z-index: 5; }
-.slate h2, .resultsSlate h2, .faq h2 { font-size: clamp(42px, 6vw, 90px); line-height: .94; letter-spacing: -.052em; }
+.slate h2, .resultsSlate h2, .faq h2, .bentoSlate h2 { font-size: clamp(42px, 6vw, 90px); line-height: .94; letter-spacing: -.052em; }
 
 .reelStage { position: relative; isolation: isolate; display: flex; flex-direction: column; background: var(--coal); }
 .reelTrack { width: 100%; }
@@ -125,6 +125,9 @@
 .slate a[aria-current], .slate a:hover { background: var(--paper); color: var(--coal); }
 .reelStage > .bars { display: none; }
 .reelStage { min-height: 100svh; }
+
+/* 'What we do' as a bento grid, on white */
+.bentoSection { background: #fff; color: #141414; padding-block: clamp(76px, 9.2vw, 142px); }
 
 .signatureStage { min-height: 100svh; }
 .signatureCopy h2 { font-size: clamp(55px, 11vw, 168px); letter-spacing: -.066em; line-height: .87; text-wrap: balance; margin-top: 13px; }
@@ -206,7 +209,10 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .page[data-cinema-ready]:not([data-cinema-paused]) {
-    .opportunity { height: 258svh; }
+    /* The next section rises over the end of the statement, so there is no
+       empty screen once the words have gone */
+    .opportunity { height: 170svh; margin-bottom: -60svh; }
+    .opportunity + section { position: relative; z-index: 6; }
     .opportunityStage,.signatureStage,.creditsStage { position: sticky; top: 0; height: 100svh; }
     .signature { height: 172svh; }
     .creditsTimeline { height: 240svh; }

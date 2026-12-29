@@ -69,7 +69,7 @@ export function CinemaMotion() {
         // Already in place when you arrive; held for a read, then each word
         // drifts up and blurs away in its scattered turn, as on the home page
         const r = scatter[i] / last;
-        const dissolve = clamp((act - (.34 + r * .44)) / .14);
+        const dissolve = clamp((act - (.18 + r * .42)) / .16);
         setWordStyle(word, 1 - dissolve, dissolve * 10, -dissolve * 16);
       });
 
