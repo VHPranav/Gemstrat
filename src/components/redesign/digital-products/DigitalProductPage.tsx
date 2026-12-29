@@ -11,6 +11,7 @@ import { BuildScreens } from './BuildScreens';
 import { BuildMotion } from './BuildMotion';
 import { BuildStack } from './BuildStack';
 import { HeroBuild } from './HeroBuild';
+import { HeroPhones } from './HeroPhones';
 import { HeroStack } from './HeroStack';
 import { TechnologyMark, technologyColor } from './TechnologyMark';
 import css from './digital-products.module.css';
@@ -47,6 +48,8 @@ export function DigitalProductPage({ slug, product, number, next }: Props) {
               <HeroStack titles={product.builds.map(({ title }) => title)} />
             ) : slug === 'web-development' ? (
               <HeroBuild />
+            ) : slug === 'app-development' ? (
+              <HeroPhones />
             ) : (
               <BuildIllustration product={product} hero />
             )}
@@ -79,8 +82,8 @@ export function DigitalProductPage({ slug, product, number, next }: Props) {
             <h2 id="build-heading">What we build</h2>
             {connected ? (
               <BuildStack builds={product.builds} />
-            ) : slug === 'web-development' ? (
-              <BuildScreens builds={product.builds} />
+            ) : slug === 'web-development' || slug === 'app-development' ? (
+              <BuildScreens builds={product.builds} phone={slug === 'app-development'} />
             ) : (
               <div className={css.buildGrid}>
                 <div className={css.pinned}>

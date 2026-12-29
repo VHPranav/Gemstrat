@@ -2,16 +2,16 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { onScrollFrame } from '@/lib/scrollFrame';
+import { BuildPhones } from './BuildPhones';
 import { box } from './HeroBuild';
+import { Page, type Tile } from './screenPage';
 import css from './build-screens.module.css';
 
-// 'What we build' on Web Development: a pinned screen. A card like the hero's
-// stands on the left and builds a page of each kind, while its name rolls up to
-// the middle with its description beside it.
+// 'What we build' on Web and App Development: a pinned screen. A browser or a
+// phone, like the hero's, stands on the left and builds a screen of each kind,
+// while its name rolls up to the middle with its description beside it.
 
-// Each page is laid out flat in 400 × 250, in the order the blocks land
-type Tone = 'ink' | 'button' | 'soft' | 'image' | 'text';
-type Tile = [x: number, y: number, w: number, h: number, tone: Tone, r?: number];
+// Each web page is laid out flat in 400 × 250, listed in the order the blocks land
 
 const NAV: Tile[] = [
   [20, 41, 42, 11, 'ink'],
@@ -94,13 +94,6 @@ const PAGES: Tile[][] = [
   ],
 ];
 
-/** The picture inside an image block, kept in proportion: to the right on a banner, else centred */
-function mountains(x: number, y: number, w: number, h: number) {
-  const width = Math.min(w, h * 1.4);
-  const left = x + (w - width) * (w > 300 ? 1 : 0.5);
-  return `M ${left + width * 0.1} ${y + h * 0.82} l ${width * 0.3} ${-h * 0.42} l ${width * 0.18} ${h * 0.22} l ${width * 0.12} ${-h * 0.14} l ${width * 0.2} ${h * 0.26}`;
-}
-
 /** Holds on each item, then moves on to the next */
 function step(raw: number) {
   const base = Math.floor(raw);
@@ -108,7 +101,7 @@ function step(raw: number) {
   return base + t * t * (3 - 2 * t);
 }
 
-export function BuildScreens({ builds }: { builds: readonly { title: string; body: string }[] }) {
+export function BuildScreens({ builds, phone = false }: { builds: readonly { title: string; body: string }[]; phone?: boolean }) {
   const track = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   // The first page waits to be seen before it builds
@@ -133,8 +126,8 @@ export function BuildScreens({ builds }: { builds: readonly { title: string; bod
   return (
     <div ref={track} className={css.track} style={{ '--count': count } as CSSProperties}>
       <div className={css.stage}>
-        <div className={css.card} aria-hidden="true">
-          <svg viewBox="-4 -14 400 374" focusable="false">
+        <div className={phone ? `${css.card} ${css.tall}` : css.card} aria-hidden="true">
+          <svg viewBox={phone ? '0 -18 415 486' : '-4 -14 400 374'} focusable="false">
             <defs>
               <linearGradient id="screen-sheen" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0" className={css.lightA} />
@@ -147,29 +140,26 @@ export function BuildScreens({ builds }: { builds: readonly { title: string; bod
                 <stop offset="1" className={css.shadeC} />
               </linearGradient>
             </defs>
-            {/* The hero's screen, at the same angle, as solid as the Digital Solutions modules */}
-            <g transform="matrix(.94 .26 0 1 0 0)">
-              <path className={css.shadow} d={box(14, 34, 400, 250, 10)} />
-              <path className={css.back} d={box(17, -14, 400, 250, 10)} />
-              <path className={css.flank} d="M 397 3 l 17 -14 A 10 10 0 0 1 417 -4 V 226 A 10 10 0 0 1 414 233 l -17 14 A 10 10 0 0 0 400 240 V 10 A 10 10 0 0 0 397 3 Z" />
-              <path className={css.screen} d={box(0, 0, 400, 250, 10)} />
-              <path className={css.edge} d="M 0 29 H 400" />
-              <path className={css.edge} d={box(116, 8, 168, 14, 7)} />
-              {[16, 30, 44].map((cx) => <circle key={cx} className={css.dot} cx={cx} cy="15" r="3.5" />)}
+            {phone ? (
+              <BuildPhones active={active} seen={seen} />
+            ) : (
+              <>
+                {/* The hero's screen, at the same angle, as solid as the Digital Solutions modules */}
+                <g transform="matrix(.94 .26 0 1 0 0)">
+                  <path className={css.shadow} d={box(14, 34, 400, 250, 10)} />
+                  <path className={css.back} d={box(17, -14, 400, 250, 10)} />
+                  <path className={css.flank} d="M 397 3 l 17 -14 A 10 10 0 0 1 417 -4 V 226 A 10 10 0 0 1 414 233 l -17 14 A 10 10 0 0 0 400 240 V 10 A 10 10 0 0 0 397 3 Z" />
+                  <path className={css.screen} d={box(0, 0, 400, 250, 10)} />
+                  <path className={css.edge} d="M 0 29 H 400" />
+                  <path className={css.edge} d={box(116, 8, 168, 14, 7)} />
+                  {[16, 30, 44].map((cx) => <circle key={cx} className={css.dot} cx={cx} cy="15" r="3.5" />)}
 
-              {PAGES.map((page, index) => (
-                <g key={index} className={seen && index === active % PAGES.length ? `${css.page} ${css.on}` : css.page}>
-                  {page.map(([x, y, w, h, tone, r], i) => (
-                    <g key={i} className={css.drop} style={{ animationDelay: `${i * 30}ms` }}>
-                      {tone !== 'text' && <path className={css.side} d={box(x + 4, y - 4, w, h, r)} />}
-                      <path className={css[tone]} d={box(x, y, w, h, r)} />
-                      {tone === 'button' && <path className={css.label} d={`M ${x + w * 0.3} ${y + h / 2} h ${w * 0.4}`} />}
-                      {tone === 'image' && <path className={css.picture} d={mountains(x, y, w, h)} />}
-                    </g>
+                  {PAGES.map((page, index) => (
+                    <Page key={index} tiles={page} on={seen && index === active % PAGES.length} />
                   ))}
                 </g>
-              ))}
-            </g>
+              </>
+            )}
           </svg>
         </div>
 

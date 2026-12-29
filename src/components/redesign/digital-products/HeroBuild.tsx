@@ -32,9 +32,10 @@ const BUTTON = 10;
 const CARDS = [20, 144, 268];
 
 /** When something starts, in seconds into the loop */
-const at = (seconds: number) => ({ '--d': `${seconds}s` }) as CSSProperties;
+export const at = (seconds: number) => ({ '--d': `${seconds}s` }) as CSSProperties;
 
-export function HeroBuild() {
+/** Starts the drawing again each time it has faded away */
+export function useLoop() {
   const [run, setRun] = useState(0);
   const loop = useRef<SVGGElement>(null);
 
@@ -50,6 +51,12 @@ export function HeroBuild() {
       current = false;
     };
   }, [run]);
+
+  return { run, loop };
+}
+
+export function HeroBuild() {
+  const { run, loop } = useLoop();
 
   return (
     <figure className={css.build} data-hero-diagram>
