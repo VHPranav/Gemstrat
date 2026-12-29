@@ -52,7 +52,6 @@ export default function GemstratAdvantage() {
   return (
     <section id="advantage" className={css.section}>
       <div className={css.head}>
-        <p className={css.label}>Why Gemstrat / 08</p>
         <h2 className={`font-frama ${css.heading}`}>
           The Gemstrat
           <br />

@@ -10,23 +10,9 @@
   color: #111;
 }
 
-/* Label in the first column, heading from the second, as the cards line up */
-.head {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  align-items: end;
-  padding: clamp(12px, 2.6svh, 34px) 0 clamp(16px, 3svh, 36px);
-}
-.label {
-  margin: 0;
-  padding: 0 1.4vw .5em;
-  font-size: 11px;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: #777;
-}
+/* Heading on the left, in line with the first card's text */
+.head { padding: clamp(12px, 2.6svh, 34px) 0 clamp(16px, 3svh, 36px); }
 .heading {
-  grid-column: 2 / -1;
   margin: 0;
   padding: 0 1.4vw;
   font-size: clamp(38px, min(5.4vw, 9svh), 92px);
@@ -84,9 +70,7 @@
 }
 
 @media (max-width: 1023px) {
-  .head, .grid { grid-template-columns: repeat(2, 1fr); }
-  .heading { grid-column: 1 / -1; grid-row: 2; }
-  .label { padding-bottom: 14px; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
   .card { min-height: 240px; }
 }
 
@@ -96,7 +80,8 @@
   .top { margin-bottom: 8px; }
 }
 
-/* Lines between the cards only, none round the outside */
+/* Lines round the grid and between the cards, never doubled at the edges */
+.grid { border: 1px solid #11111129; }
 .card { border-top: 1px solid #11111129; border-left: 1px solid #11111129; }
 @media (min-width: 1024px) {
   .card:nth-child(4n + 1) { border-left: 0; }
