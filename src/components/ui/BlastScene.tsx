@@ -371,7 +371,7 @@ export default function BlastScene({ className, onIntroDone }: BlastSceneProps) 
       const toPxMatrix = new DOMMatrix([k, 0, 0, k, left, top]);
       const letters = new SVGLoader().parse(svg).paths.map((path, i) => {
         // Each shape's outline and holes, as one list of paths
-        const paths = SVGLoader.createShapes(path).flatMap((shape): THREE.Path[] => [shape, ...shape.holes]);
+        const paths = path.toShapes().flatMap((shape): THREE.Path[] => [shape, ...shape.holes]);
         // The letter's exact outline in px, for a sharp white fill
         const shape = new Path2D();
         shape.addPath(new Path2D(WORDMARK_PATHS[i].d), toPxMatrix);

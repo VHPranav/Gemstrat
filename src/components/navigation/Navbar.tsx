@@ -4,7 +4,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
-import { onScrollFrame } from '@/lib/scrollFrame';
 import { ZIcon } from '@/components/navigation/ZIcon';
 import { usePathname, useRouter } from 'next/navigation';
 import { goTo, setRouterPush } from '@/lib/navigate';
@@ -19,8 +18,8 @@ const ZMenu = dynamic(() => import('@/components/navigation/ZMenu'), { ssr: fals
 // Navbar
 // Minimal fixed header: Gemstrat logo on the left; on the right the menu
 // button — the logo's Z, which flies out and blasts into the menu (ZMenu) —
-// and the "Let's talk" button. Square-cornered to match the hero. Switches to
-// dark-on-light while it sits over the white sections.
+// and the "Let's talk" button. Square-cornered to match the hero. Inverts
+// itself over light backgrounds.
 // ---------------------------------------------------------------------------
 
 // Every service for the menu's services panel, grouped by practice, with
@@ -46,7 +45,6 @@ const LETS_TALK_WIDTH = 'w-[6rem] sm:w-[7.5rem]';
 type MenuState = 'closed' | 'open' | 'closing';
 
 export default function Navbar() {
-  const [isLight, setIsLight] = useState(false);
   const [menu, setMenu] = useState<MenuState>('closed');
   const [target, setTarget] = useState<string | null>(null);
   // The menu is mounted ahead of the first click, so its 3D is ready
@@ -61,31 +59,6 @@ export default function Navbar() {
     setRouterPush((href) => router.push(href));
     return () => setRouterPush(null);
   }, [router]);
-
-  // Light theme while the top of the viewport overlaps a white section
-  useEffect(() => {
-    const overlapsTop = (el: HTMLElement | null) => {
-      if (!el) return false;
-      const rect = el.getBoundingClientRect();
-      return rect.top <= 60 && rect.bottom >= 60;
-    };
-    const handleScroll = () => {
-      const focusAreas = document.getElementById('focus-areas');
-      const pastFocus = (() => {
-        const last = document.getElementById('focus-item-4');
-        return last ? last.getBoundingClientRect().bottom < 80 : false;
-      })();
-      setIsLight(
-        (overlapsTop(focusAreas) && !pastFocus) ||
-          overlapsTop(document.getElementById('advantage')) ||
-          overlapsTop(document.getElementById('leadership')) ||
-          // White sections on the other pages
-          Array.from(document.querySelectorAll<HTMLElement>('[data-nav-light]')).some(overlapsTop)
-      );
-    };
-
-    return onScrollFrame(handleScroll);
-  }, []);
 
   // Escape closes the menu
   useEffect(() => {
@@ -127,12 +100,13 @@ export default function Navbar() {
     else scrollTo(href);
   };
 
-  // Over a white section the bar goes dark-on-light — unless the menu is
-  // up, which is always dark
-  const light = isLight && menu === 'closed';
+  // The bar is drawn white and blended by difference, so it inverts itself
+  // over whatever is behind it: white on dark, black on white. Not while the
+  // menu is up, as that would invert the menu too.
+  const blend = menu === 'closed' ? 'mix-blend-difference' : '';
 
   return (
-    <header data-site-header data-tone={light ? 'light' : 'dark'} className="fixed top-0 left-0 right-0 z-[900] pointer-events-none">
+    <header data-site-header className={`fixed top-0 left-0 right-0 z-[900] pointer-events-none ${blend}`}>
       {/* The menu sits below the bar, so the bar's buttons stay on top */}
       {armed && (
         <ZMenu
@@ -160,14 +134,13 @@ export default function Navbar() {
           className="nav-item-in pointer-events-auto flex items-center h-10 transition-opacity duration-300 hover:opacity-75"
           aria-label="Gemstrat home"
         >
-          {/* The wordmark is white; over the white sections it flips to black */}
           <Image
             src="/images/gems.svg"
             alt=""
             width={183}
             height={37}
             priority
-            className={`h-5 sm:h-6 w-auto shrink-0 transition-[filter] duration-300 ${light ? 'invert' : ''}`}
+            className="h-5 sm:h-6 w-auto shrink-0"
           />
         </Link>
 
@@ -185,9 +158,7 @@ export default function Navbar() {
             aria-controls="site-menu"
             aria-label={menu === 'open' ? 'Close menu' : 'Open menu'}
             style={{ animationDelay: '0.86s' }}
-            className={`nav-item-in pointer-events-auto relative flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 cursor-pointer border bg-transparent transition duration-300 ease-out hover:scale-105 active:scale-95 ${
-              light ? 'border-black text-black hover:bg-black/5' : 'border-white text-white hover:bg-white/10'
-            }`}
+            className="nav-item-in pointer-events-auto relative flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 cursor-pointer border border-white bg-transparent text-white hover:bg-white/10 transition duration-300 ease-out hover:scale-105 active:scale-95"
           >
             {/* Fades only: scaling it would leave the browser holding a
                 blurry low-resolution copy of the icon */}
@@ -216,9 +187,7 @@ export default function Navbar() {
             prefetch={prefetchShellLinks}
             onClick={go(pathname === '/' ? '#contact' : '/contact')}
             style={{ animationDelay: '0.92s' }}
-            className={`nav-item-in pointer-events-auto group flex items-center justify-between ${LETS_TALK_WIDTH} h-7 sm:h-8 pl-3 pr-2.5 sm:pl-3.5 sm:pr-3 font-sans text-[10px] sm:text-[11px] uppercase tracking-[0.04em] transition-colors duration-300 ${
-              light ? 'bg-black text-white hover:bg-zinc-800' : 'bg-white text-black hover:bg-zinc-200'
-            }`}
+            className={`nav-item-in pointer-events-auto group flex items-center justify-between ${LETS_TALK_WIDTH} h-7 sm:h-8 pl-3 pr-2.5 sm:pl-3.5 sm:pr-3 font-sans text-[10px] sm:text-[11px] uppercase tracking-[0.04em] bg-white text-black hover:bg-zinc-200 transition-colors duration-300`}
           >
             <span>Let&apos;s talk</span>
             <svg

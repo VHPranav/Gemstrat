@@ -390,12 +390,10 @@ html[data-perf="lite"] *::after {
   -webkit-backdrop-filter: none !important;
   mix-blend-mode: normal !important;
 }
-/* The navbar wordmark turns black over white sections with a single cheap
-   invert. Keep it against both the global img grayscale rule (unlayered, so
-   it beats Tailwind's .invert) and lite mode, or it vanishes white-on-white. */
-header img.invert,
-html[data-perf="lite"] header img.invert {
-  filter: invert(1) !important;
+/* The navbar inverts itself over light backgrounds with a single blend layer:
+   keep it in lite mode, or it vanishes white-on-white. */
+html[data-perf="lite"] header[data-site-header].mix-blend-difference {
+  mix-blend-mode: difference !important;
 }
 
 /* ---------- Sub pages (src/components/pages/SubPage.tsx) ---------- */

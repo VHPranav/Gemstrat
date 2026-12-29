@@ -19,8 +19,8 @@ const BlastScene = dynamic(() => import('@/components/ui/BlastScene'), {
 // Full-screen WebGL scene (BlastScene) with the copy laid over it. The scene
 // sits in a sticky layer behind both the hero and the section passed as
 // `children` (the Statement): the first scroll blows the logo apart, its
-// pieces float behind the next section, and the scene fades out as that
-// section ends.
+// pieces float behind the next section and reassemble there. The logo stays
+// visible until whatever follows the Hero slides up over it.
 // ---------------------------------------------------------------------------
 
 const HEADLINE = [
@@ -36,17 +36,6 @@ const WORD_WINDOW = 0.4;
 // Scattered order the words leave in (like the Statement's), as indexes into
 // Solving(0) what(1) matters,(2) / building(3) what(4) lasts.(5)
 const DISSOLVE_ORDER = [3, 1, 5, 0, 4, 2]; // building, what, lasts., Solving, what, matters,
-// The scene fades out over this window of the following section's own scroll
-// progress (0 = its sticky locks, 1 = it ends). The Statement's words finish
-// dissolving at 0.82, so the scene goes from there to its end.
-const SCENE_FADE_START = 0.82;
-const SCENE_FADE_END = 1;
-// The logo reassembles behind the next section (see BlastScene); the scene
-// dims meanwhile so that section's copy reads clearly over it
-const SCENE_DIM = 0.35; // opacity behind the next section
-const DIM_START = 1.15; // viewport heights scrolled
-const DIM_END = 1.7;
-
 function Arrow() {
   return (
     <svg width="14" height="10" viewBox="0 0 14 10" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
@@ -79,8 +68,6 @@ function CtaLink({ href, children, delay }: { href: string; children: React.Reac
 export default function Hero({ children }: { children?: React.ReactNode }) {
   const lite = usePerfLite();
   const copyRef = useRef<HTMLDivElement>(null);
-  const sceneRef = useRef<HTMLDivElement>(null);
-  const afterRef = useRef<HTMLDivElement>(null);
   const releaseRef = useRef<(() => void) | null>(null);
 
   // The copy waits for the scene's construction intro. The hold is taken
@@ -119,29 +106,6 @@ export default function Hero({ children }: { children?: React.ReactNode }) {
     });
   }, []);
 
-  // The scene dims as the following section arrives and fades out as it
-  // ends; once gone it leaves layout, so the scene's own visibility check
-  // pauses its rendering
-  useEffect(() => {
-    return onScrollFrame(() => {
-      const scene = sceneRef.current;
-      const after = afterRef.current?.lastElementChild;
-      if (!scene) return;
-      let opacity = 1;
-      if (after) {
-        const rect = after.getBoundingClientRect();
-        const total = rect.height - window.innerHeight;
-        const p = total > 0 ? Math.min(Math.max(-rect.top / total, 0), 1) : 0;
-        const t = Math.min(Math.max((p - SCENE_FADE_START) / (SCENE_FADE_END - SCENE_FADE_START), 0), 1);
-        opacity = 1 - t * t * (3 - 2 * t);
-      }
-      const d = Math.min(Math.max((window.scrollY / window.innerHeight - DIM_START) / (DIM_END - DIM_START), 0), 1);
-      opacity *= 1 - (1 - SCENE_DIM) * d * d * (3 - 2 * d);
-      scene.style.opacity = opacity.toFixed(3);
-      scene.style.display = opacity <= 0.001 ? 'none' : '';
-    });
-  }, []);
-
   let wordIndex = 0;
 
   return (
@@ -149,9 +113,7 @@ export default function Hero({ children }: { children?: React.ReactNode }) {
       {/* WebGL scene: a sticky full-screen layer behind the hero and the next
           section; the negative margin takes it out of the flow */}
       <div className="sticky top-0 z-0 h-screen h-[100svh] -mb-[100vh] -mb-[100svh] overflow-hidden">
-        <div ref={sceneRef} className="absolute inset-0">
-          {!lite && <BlastScene className="absolute inset-0" onIntroDone={onIntroDone} />}
-        </div>
+        {!lite && <BlastScene className="absolute inset-0" onIntroDone={onIntroDone} />}
       </div>
 
       <section id="hero" className="relative z-10 w-full h-[170vh] h-[170svh] text-white select-none">
@@ -239,9 +201,11 @@ export default function Hero({ children }: { children?: React.ReactNode }) {
       </section>
 
       {/* The next section scrolls in over the same scene */}
-      <div ref={afterRef} className="relative z-10">
-        {children}
-      </div>
+      <div className="relative z-10">{children}</div>
+
+      {/* Keeps the scene pinned for one more screen, so the next section (pulled
+          up by the same height) slides over it instead of pushing it away */}
+      <div aria-hidden="true" className="h-screen h-[100svh] pointer-events-none" />
     </div>
   );
 }

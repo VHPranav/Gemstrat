@@ -123,7 +123,7 @@ export default function RegionClock({ className = '' }: { className?: string }) 
       <span key={city} className="hero-swap-in inline-block text-white">
         {city}.
       </span>{' '}
-      <span key={`${city}-${line}`} className="hero-swap-in text-white/55">
+      <span key={`${city}-${line}`} className="hero-swap-in block text-white/55">
         {line}
       </span>
     </p>

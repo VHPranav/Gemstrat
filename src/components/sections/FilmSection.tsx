@@ -4,8 +4,10 @@ import React, { useEffect, useRef } from 'react';
 
 // ---------------------------------------------------------------------------
 // FilmSection
-// The Gemstrat film, full viewport width and height, in the normal page flow
-// (no pinning): it simply scrolls in after the hero and Statement.
+// The Gemstrat film, full viewport width and height. It scrolls up over the
+// hero's 3D logo after the Statement (the negative margin overlaps the Hero's
+// closing spacer), and keeps going, lifting off the Focus areas panel that
+// waits behind it (see AboutIntro).
 // ---------------------------------------------------------------------------
 
 // 1080p H.264 at 4.5 Mbps, no audio, fast-start (re-encoded from the 95 MB master)
@@ -43,7 +45,7 @@ export default function FilmSection() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="film" aria-label="Gemstrat film" className="relative w-full h-screen h-[100svh] bg-[#090909] overflow-hidden">
+    <section ref={sectionRef} id="film" aria-label="Gemstrat film" className="relative z-20 -mt-[100vh] -mt-[100svh] w-full h-screen h-[100svh] bg-[#090909] overflow-hidden">
       <video
         ref={videoRef}
         poster={POSTER_SRC}
