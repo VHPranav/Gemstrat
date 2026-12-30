@@ -5,7 +5,7 @@ const directory = new URL('../public/images/presence/', import.meta.url);
 const w = 384;
 const h = 256;
 for (const file of await readdir(directory)) {
-  if (!file.endsWith('.png')) continue;
+  if (!file.endsWith('.webp')) continue;
   const { data } = await sharp(new URL(file, directory).pathname)
     .resize(w, h).flatten({ background: '#ffffff' }).greyscale().raw().toBuffer({ resolveWithObject: true });
   const lines = [];
@@ -20,5 +20,5 @@ for (const file of await readdir(directory)) {
       }
     }
   }
-  await writeFile(new URL(file.replace('.png', '-trace.json'), directory), JSON.stringify({ w, h, lines }));
+  await writeFile(new URL(file.replace('.webp', '-trace.json'), directory), JSON.stringify({ w, h, lines }));
 }

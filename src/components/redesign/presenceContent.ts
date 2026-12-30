@@ -88,7 +88,8 @@ export const presence = offices.map(office => {
   const name = office.source === 'united-states' ? 'USA' : region.name;
   return {
     ...office,
-    image: `/images/presence/${office.image}.png`,
+    image: `/images/presence/${office.image}.webp`,
+    icon: `/images/presence/icons/${office.image}.png`,
     region: name,
     keyServices: services.filter(service => region.services.includes(service.slug)),
     contact,

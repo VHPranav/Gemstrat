@@ -11,6 +11,16 @@ import { ease, isStill, pinned, span, useFrame } from './serviceMotion';
 import css from './luxe-showcase.module.css';
 
 const PHOTOS = '/images/experience/luxe/';
+/** Screens this upright only show the middle of a photograph */
+const UPRIGHT = '(max-width: 760px) and (max-aspect-ratio: 3/5)';
+
+/** A full-screen photograph, with a narrower copy for phones */
+function Photo({ name, alt, eager }: { name: string; alt: string; eager?: boolean }) {
+  return <picture>
+    <source media={UPRIGHT} srcSet={`${PHOTOS}web/${name}-tall.webp`} />
+    <Image src={`${PHOTOS}web/${name}.webp`} alt={alt} fill sizes="100vw" loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'auto'} />
+  </picture>;
+}
 const pad = (n: number) => String(n).padStart(2, '0');
 const delay = (s: number) => ({ '--d': `${s.toFixed(3)}s` }) as CSSProperties;
 
@@ -58,7 +68,7 @@ export function LuxeHero({ service }: { service: Service }) {
       </div>
     </div>
     <div ref={shot} className={css.heroShot}>
-      <Image src="/images/experience/luxe/yacht.webp" alt="A superyacht under way on open water" fill sizes="100vw" preload />
+      <Photo name="yacht" alt="A superyacht under way on open water" eager />
     </div>
   </Part>;
 }
@@ -74,7 +84,7 @@ const briefs = [
  *  forward one at a time, the way "What you get" does on the other service pages */
 function Statement() {
   return <Deliverables id="luxe-statement" items={briefs.map(([, title]) => ({ title, body: '' }))}
-    art={briefs.map(([drawing]) => <Image key={drawing} src={`${PHOTOS}line-art/${drawing}-soft.webp`} alt="" fill sizes="100vw" loading="eager" />)} lead="When it matters most, the usual way rarely fits." leadClass={css.statementLine} />;
+    art={briefs.map(([drawing]) => <Image key={drawing} src={`${PHOTOS}line-art/${drawing}-soft.webp`} alt="" fill sizes="100vw" />)} lead="When it matters most, the usual way rarely fits." leadClass={css.statementLine} />;
 }
 
 const gallery = ['yacht', 'jet', 'estate', 'motor', 'art', 'private'];
@@ -95,7 +105,7 @@ function Covers({ items }: { items: ServiceDetails['covers'] }) {
       shot.style.clipPath = `inset(${((1 - up) * 100).toFixed(2)}% 0 0 0)`;
       shot.style.filter = `brightness(${(1 - over * .8).toFixed(3)})`;
       // The camera keeps easing back for as long as the photograph is on screen
-      if (!still) (shot.firstElementChild as HTMLElement).style.transform = `scale(${(1.2 - span(at, i - .35, i + 1.3) * .2).toFixed(4)})`;
+      if (!still) shot.querySelector('img')!.style.transform = `scale(${(1.2 - span(at, i - .35, i + 1.3) * .2).toFixed(4)})`;
     });
     setActive(Math.min(items.length - 1, Math.floor(at)));
   });
@@ -106,7 +116,7 @@ function Covers({ items }: { items: ServiceDetails['covers'] }) {
       <div className={css.stage}>
         <div aria-hidden="true">
           {gallery.map((image, i) => <div key={image} className={css.shot} data-shot style={{ clipPath: i ? 'inset(100% 0 0 0)' : undefined }}>
-            <Image src={`${PHOTOS}${image}.webp`} alt="" fill sizes="100vw" loading="eager" />
+            <Photo name={image} alt="" />
           </div>)}
         </div>
         <div className={css.caption}>

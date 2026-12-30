@@ -84,7 +84,7 @@ export default function LandmarkReveal({ image, landmark, progress }: { image: s
       }
     };
     drawing.src = image;
-    fetch(image.replace('.png', '-trace.json'), { signal: controller.signal })
+    fetch(image.replace('.webp', '-trace.json'), { signal: controller.signal })
       .then(response => response.ok ? response.json() : null)
       .then(data => { if (!controller.signal.aborted) setTrace(data); })
       .catch(() => {});

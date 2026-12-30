@@ -5,3 +5,8 @@
 
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Pictures keep their names when they change, so they are kept for a day, then
+# shown from the cache for up to a week while a fresh copy is fetched
+/images/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
