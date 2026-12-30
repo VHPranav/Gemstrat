@@ -72,7 +72,18 @@ export function RegionMap({ region }: { region: Region }) {
   const degrees = `${Math.abs(place.lat).toFixed(1)}° ${place.lat < 0 ? 'S' : 'N'}, ${Math.abs(place.lon).toFixed(1)}° ${place.lon < 0 ? 'W' : 'E'}`;
   return <figure className={css.close}>
     <svg viewBox={`${box.x} ${box.y} ${size} ${size}`} role="img" aria-label={`Map of ${region.name}, with ${region.city} marked`}>
-      <path className={css.land} d={land} />
+      {/* Only the surrounding land dies away; the page's country stays solid */}
+      <defs>
+        <radialGradient id={`fade-${region.slug}`}>
+          <stop offset=".36" stopColor="#fff" />
+          <stop offset=".66" stopColor="#fff" stopOpacity=".35" />
+          <stop offset=".96" stopColor="#fff" stopOpacity="0" />
+        </radialGradient>
+        <mask id={`edge-${region.slug}`} maskUnits="userSpaceOnUse" x={box.x} y={box.y} width={size} height={size}>
+          <rect x={box.x} y={box.y} width={size} height={size} fill={`url(#fade-${region.slug})`} />
+        </mask>
+      </defs>
+      <g mask={`url(#edge-${region.slug})`}><path className={css.land} d={land} /></g>
       <path className={css.own} d={own} />
       <rect className={css.city} x={city.x - mark / 2} y={city.y - mark / 2} width={mark} height={mark} strokeWidth={mark * .3} />
     </svg>

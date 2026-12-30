@@ -5,8 +5,7 @@
 .hero > p { max-width: 42em; padding-top: 26px; font-size: clamp(15px, 1.2vw, 18px); line-height: 1.6; text-wrap: balance; }
 .world { position: relative; display: flex; flex: 1; align-items: center; justify-content: center; width: 100vw; margin-top: 8px; }
 .map { position: relative; width: min(108%, 1700px, 210svh); flex: none; }
-/* The map dies away into the dark on all four sides (the city squares stay sharp) */
-.canvas { --across: linear-gradient(90deg, transparent 4%, #000 26%, #000 74%, transparent 96%); --down: linear-gradient(transparent, #000 11%, #000 68%, transparent); display: block; width: 100%; height: 100%; -webkit-mask-image: var(--across), var(--down); mask-image: var(--across), var(--down); -webkit-mask-composite: source-in; mask-composite: intersect; }
+.canvas { display: block; width: 100%; height: 100%; }
 
 /* Each city is a square on the map */
 .other, .here { position: absolute; width: 0; height: 0; color: #fff; text-decoration: none; }
@@ -17,8 +16,7 @@
 
 /* The close-up beside the introduction */
 .close { width: 100%; max-width: 600px; margin: 0 auto; }
-/* No frame: the map dies away into the page on all four sides */
-.close svg { --across: linear-gradient(90deg, transparent, #000 24%, #000 76%, transparent); --down: linear-gradient(transparent, #000 24%, #000 76%, transparent); display: block; width: 100%; aspect-ratio: 1; -webkit-mask-image: var(--across), var(--down); mask-image: var(--across), var(--down); -webkit-mask-composite: source-in; mask-composite: intersect; }
+.close svg { display: block; width: 100%; aspect-ratio: 1; }
 .close .land, .close .own { fill: none; stroke: #000; stroke-linecap: square; }
 .close .land { stroke-width: 2.6; }
 .close .own { stroke-width: 6.6; }
@@ -30,7 +28,6 @@
 @media (max-width: 760px) {
   .hero { min-height: max(600px, 92svh); padding: 116px 20px 28px; }
   /* The sides fade at the edge of the screen, not of the wider map */
-  .world { display: block; flex: none; margin-top: auto; padding: 44px 0 16px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent); }
+  .world { display: block; flex: none; margin-top: auto; padding: 44px 0 16px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 28%, #000 72%, transparent); mask-image: linear-gradient(90deg, transparent, #000 28%, #000 72%, transparent); }
   .map { width: 260vw; margin-left: calc(50vw - var(--at) * 260vw); }
-  .canvas { -webkit-mask-image: var(--down); mask-image: var(--down); }
 }

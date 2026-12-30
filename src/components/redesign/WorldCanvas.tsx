@@ -8,7 +8,7 @@ import { apart, project, squash, view } from './worldProjection';
 /** A city's place on the flat map, as fractions of its width and height */
 export type Point = { x: number; y: number };
 
-type Dot = { x: number; y: number; size: number; d: number };
+type Dot = { x: number; y: number; size: number; d: number; a: number };
 
 /**
  * The dotted world, lying back in perspective: the page's own country lit, and
@@ -31,6 +31,9 @@ export function WorldCanvas({ code, here, others, className }: { code: string; h
     let arcs: { x: number; y: number; scale: number }[][] = [];
     const landLayer = document.createElement('canvas');
     const ownLayer = document.createElement('canvas');
+
+    /** How strongly a dot shows: it dies away towards every side of the map */
+    const edge = (x: number, y: number) => ease(clamp((Math.min(x, w - x) / w - .05) / .33)) * clamp((y / h - .19) / .24) * clamp((.98 - y / h) / .36);
 
     // A square lying on the map, so it looks flattened
     const tile = (target: CanvasRenderingContext2D, dot: { x: number; y: number }, size: number) => {
@@ -57,22 +60,24 @@ export function WorldCanvas({ code, here, others, className }: { code: string; h
           if (row[c] === ' ') continue;
           const at = project((c + .5 + (r % 2) * .5) / (grid.cols + .5), fy);
           const x = at.x * w, y = at.y * h;
-          const dot = { x, y, size: unit * at.scale, d: Math.hypot(x - centre.x * w, y - centre.y * h) };
-          (row[c] === mine ? own : land).push(dot);
+          const isMine = row[c] === mine;
+          // The page's own country keeps most of its light wherever it falls
+          const a = isMine ? .6 + .4 * edge(x, y) : edge(x, y);
+          (isMine ? own : land).push({ x, y, a, size: unit * at.scale, d: Math.hypot(x - centre.x * w, y - centre.y * h) });
         }
       });
       land.sort((a, b) => a.d - b.d);
 
       const base = landLayer.getContext('2d')!;
       base.fillStyle = '#fff';
-      land.forEach(dot => tile(base, dot, dot.size * .42));
+      land.forEach(dot => { base.globalAlpha = dot.a; tile(base, dot, dot.size * .42); });
 
       // The country is drawn once, with a soft light round it
       const lit = ownLayer.getContext('2d')!;
       lit.fillStyle = '#fff';
       lit.shadowColor = 'rgba(255,255,255,.45)';
       lit.shadowBlur = unit * 1.7;
-      own.forEach(dot => tile(lit, dot, dot.size * .74));
+      own.forEach(dot => { lit.globalAlpha = dot.a; tile(lit, dot, dot.size * .74); });
 
       // Each line stands up off the map, highest half way, and higher the further it comes
       arcs = sources.map(source => {
@@ -109,7 +114,8 @@ export function WorldCanvas({ code, here, others, className }: { code: string; h
       // The land spreads out from the city as the page opens
       if (t < 1.5) {
         const reach = ease(t / 1.5) * w * 1.1;
-        for (const dot of land) { if (dot.d > reach) break; tile(context, dot, dot.size * .42); }
+        for (const dot of land) { if (dot.d > reach) break; context.globalAlpha = dot.a; tile(context, dot, dot.size * .42); }
+        context.globalAlpha = 1;
       } else context.drawImage(landLayer, 0, 0);
 
       context.globalAlpha = clamp((t - .4) / .8);
