@@ -1,15 +1,16 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
-import { Fragment, useEffect, useRef, type CSSProperties, type ElementType, type ReactNode } from 'react';
+import { Fragment, useEffect, useRef, useState, type CSSProperties, type ElementType, type ReactNode } from 'react';
 import type { Service } from '@/data/redesign/content';
 import { articles } from '@/data/redesign/content';
 import type { ServiceDetails } from '../serviceDetails';
 import { CASES } from '../theoryContent';
 import { isStill, span, useFrame } from '../serviceMotion';
 import { Related } from '../ServiceTemplate';
-import { illustrations, pageFor, type Page } from './peoplePages';
+import { pageFor, type Page } from './peoplePages';
+import { Stage } from './Stage';
+import { CHART, LEADERS, TEAM } from './scenes';
 import css from './people.module.css';
 
 const delay = (s: number) => ({ '--d': `${s.toFixed(3)}s` }) as CSSProperties;
@@ -42,13 +43,24 @@ const Arrow = () => <span aria-hidden="true">→</span>;
 
 // ---------------------------------------------------------------------------
 
+/** An org chart that builds itself, then keeps changing shape */
+function OrgChart() {
+  const [shape, setShape] = useState(0);
+  useEffect(() => {
+    if (isStill()) return;
+    const timer = setInterval(() => setShape((i) => (i + 1) % CHART.length), 3600);
+    return () => clearInterval(timer);
+  }, []);
+  return <Stage scene={CHART[shape]} kind="blocks" viewBox="104 92 412 222" />;
+}
+
 export function PeopleHero({ service }: { service: Service }) {
   const page = pageFor(service.slug);
-  return <Part as="section" className={`${css.hero} ${css.people}`} id="overview" data-drafting={page.draftingArt ? '' : undefined} data-nav-light>
+  return <Part as="section" className={`${css.hero} ${css.people}`} id="overview" data-nav-light>
     <div className={css.frame}>
       <div className={css.heroGrid}>
-        <div className={`${css.heroTile} ${css.lift}`} style={delay(.1)}>
-          <Image src={page.tile} alt="" fill sizes="(max-width: 900px) 50vw, 25vw" preload />
+        <div className={`${css.heroChart} ${css.lift}`} style={delay(.1)}>
+          <OrgChart />
         </div>
         <h1>{rise(service.headline, .25, .06)}</h1>
         <div className={css.heroAside}>
@@ -123,20 +135,53 @@ function Principle({ page, steps, words }: { page: Page; steps: Service['steps']
 // ---------------------------------------------------------------------------
 
 
-/** Six illustrated areas */
-function Areas({ page, items }: { page: Page; items: ServiceDetails['covers'] }) {
-  return <section className={css.areas} id="covers" data-nav-light>
-    <div className={css.frame}>
-      <Part className={css.areasHead}>
-        <h2>{rise(page.areas.title, 0)}</h2>
-        <p className={css.lift} style={delay(.3)}>{page.areas.body}</p>
-      </Part>
-      <ul className={css.areaGrid}>
-        {items.map((item, i) => <Part as="li" key={item.title} className={css.area} style={delay((i % 3) * .08)}>
+/** The six areas: one team of twelve that regroups for each. On wide screens
+    the stage holds while the list moves on; otherwise each area has its own */
+/** The drawing beside each of the six areas: the two pages have their own */
+const teamArt = (i: number) => <Stage scene={TEAM[i % TEAM.length]} kind="people" viewBox="90 22 440 308" />;
+const leaderArt = (i: number) => <Stage scene={LEADERS[i % LEADERS.length]} kind="people" viewBox="140 85 340 215" />;
+
+function Areas({ page, items, art }: { page: Page; items: ServiceDetails['covers']; art: (i: number) => ReactNode }) {
+  const root = useRef<HTMLElement>(null);
+  const [current, setCurrent] = useState(0);
+  useFrame(root, el => {
+    const pin = el.querySelector<HTMLElement>('[data-pin]')!;
+    const r = pin.getBoundingClientRect();
+    const run = r.height - window.innerHeight;
+    if (run > 0) setCurrent(Math.min(items.length - 1, Math.max(0, Math.floor((-r.top / run) * items.length))));
+  });
+  const jump = (i: number) => {
+    const r = root.current!.querySelector<HTMLElement>('[data-pin]')!.getBoundingClientRect();
+    window.scrollTo({ top: window.scrollY + r.top + ((r.height - window.innerHeight) * (i + .5)) / items.length, behavior: 'smooth' });
+  };
+  return <section className={css.team} id="covers" ref={root} data-nav-light>
+    <div className={css.teamPin} data-pin>
+      <div className={css.teamView}>
+        <div className={css.teamCopy}>
+          <h2>{page.areas.title}</h2>
+          <p>{page.areas.body}</p>
+          <ol>
+            {items.map((item, i) => <li key={item.title} data-on={i === current || undefined}>
+              <h3><button type="button" onClick={() => jump(i)} aria-current={i === current || undefined}>{item.title}</button></h3>
+              <div><p>{item.body}</p></div>
+            </li>)}
+          </ol>
+        </div>
+        <div className={css.teamStage}>
+          {art(current)}
+        </div>
+      </div>
+    </div>
+
+    <div className={css.teamStack}>
+      <h2>{page.areas.title}</h2>
+      <p>{page.areas.body}</p>
+      <ul>
+        {items.map((item, i) => <li key={item.title}>
+          {art(i)}
           <h3>{item.title}</h3>
-          <div className={css.areaImage}><Image src={page.areas.images[i % page.areas.images.length]} alt="" fill sizes="(max-width: 600px) 90vw, (max-width: 900px) 45vw, 30vw" /></div>
           <p>{item.body}</p>
-        </Part>)}
+        </li>)}
       </ul>
     </div>
   </section>;
@@ -144,20 +189,49 @@ function Areas({ page, items }: { page: Page; items: ServiceDetails['covers'] })
 
 // ---------------------------------------------------------------------------
 
-/** Cases on a staggered column, beside a heading that holds */
+/** A number that counts up the first time it is seen */
+function Count({ to }: { to: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || isStill()) return;
+    let raf = 0;
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      io.disconnect();
+      const start = performance.now();
+      const step = (now: number) => {
+        const k = Math.min(1, (now - start) / 1400);
+        el.textContent = String(Math.round(to * (1 - (1 - k) ** 3)));
+        if (k < 1) raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    }, { threshold: .6 });
+    io.observe(el);
+    return () => { io.disconnect(); cancelAnimationFrame(raf); };
+  }, [to]);
+  return <span ref={ref}>{to}</span>;
+}
+
+/** Cases, each led by its results in large type */
 function Cases({ page }: { page: Page }) {
   const list = page.cases.order.map(slug => CASES.find(c => c.slug === slug)).filter(c => !!c);
   if (!list.length) return null;
   return <section className={css.cases} id="results">
     <div className={css.frame}>
+      <Part className={css.casesHead}>
+        <h2>{rise(page.cases.title, 0)}</h2>
+        <p className={css.lift} style={delay(.3)}>Illustrative cases showing how the work comes together.</p>
+      </Part>
       <div className={css.caseGrid}>
-        <Part className={css.casesHead}>
-          <h2>{rise(page.cases.title, 0)}</h2>
-          <p className={css.lift} style={delay(.3)}>Illustrative cases showing how the work comes together.</p>
-        </Part>
-        {list.map((c, i) => <Part as="article" key={c.slug} className={css.caseCard} data-pos={i % 2}>
+        {list.map((c, i) => <Part as="article" key={c.slug} className={css.caseCard} style={delay(i * .12)}>
           <span className={css.tag}>{c.industry} · {c.location}</span>
-          <div className={css.caseImage}><Image src={page.draftingArt?.[c.slug] ?? illustrations[c.slug] ?? c.image} alt="" fill sizes="(max-width: 760px) 90vw, 25vw" /></div>
+          <dl className={css.results}>
+            {c.figures.map(f => <div key={f.label}>
+              <dt>{f.label}</dt>
+              <dd>{'prefix' in f && f.prefix}<Count to={f.value} />{f.suffix && <small data-mark={f.suffix === '%' || undefined}>{f.suffix}</small>}</dd>
+            </div>)}
+          </dl>
           <h3>{c.title}</h3>
           <p>{c.result}</p>
           <Link href="/perspectives/case-studies" prefetch={false} className={css.textLink}>Read more <Arrow /></Link>
@@ -227,7 +301,6 @@ function Reading({ page }: { page: Page }) {
         </Part>
         {list.map((a, i) => <Part as="article" key={a.slug} className={css.post} style={delay(i * .1)}>
           <Link href={`/perspectives/insights/${a.slug}`} prefetch={false}>
-            <div className={css.postImage}><Image src={page.draftingArt?.[a.slug] ?? illustrations[a.slug] ?? a.image} alt="" fill sizes="(max-width: 760px) 90vw, 25vw" /></div>
             <span className={css.postCategory}>{a.category}</span>
             <h3>{a.title}</h3>
             <p>{a.summary}</p>
@@ -245,10 +318,10 @@ export function PeopleBody({ service, details }: { service: Service; details: Se
   const steps = details.steps ?? service.steps;
   const words = details.stepWords ?? [];
   const page = pageFor(service.slug);
-  return <div className={css.people} data-drafting={page.draftingArt ? '' : undefined}>
+  return <div className={css.people}>
     <Problems page={page} />
     <Principle page={page} steps={steps} words={words} />
-    <Areas page={page} items={details.covers} />
+    <Areas page={page} items={details.covers} art={service.slug === 'leadership-development' ? leaderArt : teamArt} />
     <Cases page={page} />
     <Outputs page={page} items={details.deliverables} words={words} />
     <Questions faqs={details.faqs} />
