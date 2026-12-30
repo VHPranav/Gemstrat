@@ -6,8 +6,10 @@ import type { MarketingService } from '@/data/redesign/marketingServices';
 import { ColdOpenVideo, ScreeningPlayer } from './CinemaMedia';
 import { PlatformMark } from './PlatformMark';
 import { Bento } from './Bento';
+import { FilmReel } from './FilmReel';
 import { SceneHero } from './SceneHero';
 import css from './marketing.module.css';
+import reel from './filmReel.module.css';
 
 function Still({ image, mobileImage, position }: { image: string; mobileImage?: string; position?: string }) {
   if (!mobileImage) return <Image src={image} alt="" fill sizes="100vw" className={css.still} style={{ objectPosition: position }} />;
@@ -155,6 +157,44 @@ export function ServiceBento({ service }: { service: MarketingService }) {
         </div>
         <Bento slug={service.slug} builds={service.builds} />
       </div>
+    </section>
+  );
+}
+
+/** 'What we do' as film frames: each service over its own still */
+export function ServiceReel({ service }: { service: MarketingService }) {
+  return (
+    <section className={reel.section} aria-labelledby="reel-title">
+      <div className={css.wrap}>
+        <div className={`${css.bentoSlate} ${reel.slate} ${css.textIn}`} {...textIn}>
+          <h2 id="reel-title"><Words text="What we do" /></h2>
+        </div>
+      </div>
+      <FilmReel>
+        {service.builds.map(({ title, body, image, mobileImage, facts }) => (
+          <li key={title} className={reel.frame}>
+            <picture>
+              {mobileImage && <source media="(max-width: 800px)" srcSet={mobileImage} />}
+              {/* The static export serves pre-sized WebP sources. */}
+              <img src={image} alt="" decoding="async" />
+            </picture>
+            <div className={`${reel.copy} ${css.textIn}`} {...textIn}>
+              <div>
+                <h3><Words text={title} /></h3>
+                {facts && (
+                  <dl className={reel.sheet}>
+                    {facts.map(([term, value]) => <div key={term}><dt>{term}</dt><dd>{value}</dd></div>)}
+                  </dl>
+                )}
+              </div>
+              <div className={reel.side}>
+                <p>{body}</p>
+                <Link href="/contact" prefetch={false} className={reel.talk}>Talk to us <span aria-hidden="true">→</span></Link>
+              </div>
+            </div>
+          </li>
+        ))}
+      </FilmReel>
     </section>
   );
 }

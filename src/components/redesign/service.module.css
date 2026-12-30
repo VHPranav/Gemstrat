@@ -346,6 +346,12 @@
 /* What you get: the names wait one behind another in depth; the camera moves through them */
 .depthStage.deliverablesStage { display: block; padding: 0; background: #ffffff; perspective: none; }
 .depthHead { position: absolute; z-index: 200; left: 6vw; right: 6vw; top: 13svh; display: flex; justify-content: space-between; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #777; }
+.depthArt { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.depthArt img { object-fit: cover; }
+/* Fades into the page on all four sides */
+.depthArt::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #fff 3%, transparent 28%, transparent 72%, #fff 97%), linear-gradient(#fff 6%, transparent 30%, transparent 70%, #fff 94%); }
+/* On a tall screen a full crop would lose most of the drawing, so it is only enlarged */
+@media (max-aspect-ratio: 3/4) { .depthArt img { object-fit: contain; scale: 1.6; } }
 .depthName { position: absolute; left: 50%; top: 44%; margin: 0 !important; width: max-content; max-width: 92vw; text-align: center; font-size: clamp(44px, 7.6vw, 132px); font-weight: 400; letter-spacing: -.06em; line-height: 1; color: #111; transform-origin: 50% 50%; }
 .depthCopy { position: absolute; z-index: 150; left: 50%; bottom: 13svh; translate: -50% 0; width: min(560px, 86vw); margin: 0 !important; text-align: center; font-size: clamp(15px, 1.25vw, 20px); line-height: 1.55; color: #555; visibility: hidden; }
 .depthCopy [data-w] { display: inline-block; white-space: pre; }

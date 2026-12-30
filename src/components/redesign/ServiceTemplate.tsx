@@ -346,10 +346,13 @@ function Approach({ steps, keywords, wipe }: { steps: Service['steps']; keywords
 // ---------------------------------------------------------------------------
 // What you get: documents that fan out
 // ---------------------------------------------------------------------------
-export function Deliverables({ items, wipe }: { items: ServiceDetails['deliverables']; image?: string; wipe?: Wipe }) {
+/** `lead` is a line that takes the screen by itself before the names come forward.
+ *  `art` is a drawing for each name, shown faintly across the screen behind it */
+export function Deliverables({ items, wipe, id = 'deliverables', lead, leadClass = '', art }: { items: ServiceDetails['deliverables']; image?: string; wipe?: Wipe; id?: string; lead?: string; leadClass?: string; art?: ReactNode[] }) {
   const w = wipeProps(wipe);
   const root = useRef<HTMLElement>(null);
-  const n = items.length;
+  const list = lead ? [{ title: lead, body: '' }, ...items] : items;
+  const n = list.length;
   // Cinematic, without a photo: the deliverable names wait one behind
   // another in depth. The current one is large and sharp; scrolling moves
   // the camera forward, so it grows and flies past while the next comes
@@ -365,8 +368,9 @@ export function Deliverables({ items, wipe }: { items: ServiceDetails['deliverab
     const lite = isLite();
     el.querySelectorAll<HTMLElement>('[data-depth]').forEach((item, i) => {
       const p = i - at; // > 0: waiting further back; < 0: already passed
-      const scale = p >= 0 ? 1 / (1 + p * 1.1) : 1 + -p * 4.5;
-      const opacity = p >= 0 ? clamp(1 - p * .72) : clamp(1 + p * 2.6);
+      // The lead line only fades; the names wait until it has gone
+      const scale = p >= 0 ? 1 / (1 + p * 1.1) : 1 + -p * (lead && i === 0 ? .2 : 4.5);
+      const opacity = (p >= 0 ? clamp(1 - p * .72) : clamp(1 + p * 2.6)) * (lead && i > 0 ? span(at, .4, 1) : 1);
       const blur = lite ? 0 : Math.min(26, Math.abs(p) * 14);
       // Waiting names sit higher up the tunnel, so they peek out above the current one
       const rise = p > 0 ? Math.min(p, 2) * 17 : 0;
@@ -379,21 +383,31 @@ export function Deliverables({ items, wipe }: { items: ServiceDetails['deliverab
       item.style.zIndex = String(100 - Math.round(Math.abs(p) * 10));
       item.style.visibility = opacity > .01 ? 'visible' : 'hidden';
     });
+    el.querySelectorAll<HTMLElement>('[data-art]').forEach((drawing, i) => {
+      // Cross-fades with its name, growing a little as the camera moves through
+      const p = i + (lead ? 1 : 0) - at;
+      drawing.style.opacity = (clamp(1 - Math.abs(p) * 1.4) * .28).toFixed(3);
+      drawing.style.transform = `scale(${(1 - p * .12).toFixed(4)})`;
+    });
     el.querySelectorAll<HTMLElement>('[data-depth-copy]').forEach((copy, i) => {
       const amount = still ? (i === 0 ? 1 : 0) : clamp(1 - Math.abs(at - i) * 3);
       copy.style.visibility = amount > 0 ? 'visible' : 'hidden';
       reveal([...copy.querySelectorAll<HTMLElement>('[data-w]')], amount, still);
     });
   });
-  return <section className={`${css.deliverables} ${w.className}`} ref={root} id="deliverables" data-nav-light data-lead={w['data-lead']} data-trail={w['data-trail']} style={{ ...w.style, height: `calc(${(n + 1) * 80}svh + var(--wipe-extra, 0px))` }}>
+  return <section className={`${css.deliverables} ${w.className}`} ref={root} id={id} data-nav-light data-lead={w['data-lead']} data-trail={w['data-trail']} style={{ ...w.style, height: `calc(${(n + 1) * 80}svh + var(--wipe-extra, 0px))` }}>
     <div className={`${css.deliverablesStage} ${css.depthStage}`}>
-      <div className={css.depthHead}>
+      {art?.map((drawing, i) => <div className={css.depthArt} data-art key={i} aria-hidden="true">{drawing}</div>)}
+      {!lead && <div className={css.depthHead}>
         <span>What you get</span>
-      </div>
-      {items.map(item => <h3 className={css.depthName} data-depth key={item.title}>
-        {item.title}
-      </h3>)}
-      {items.map(item => <p className={css.depthCopy} data-depth-copy key={item.title}>{words(item.body)}</p>)}
+      </div>}
+      {list.map((item, i) => {
+        const Name = lead && i === 0 ? 'h2' : 'h3';
+        return <Name className={lead && i === 0 ? `${css.depthName} ${leadClass}` : css.depthName} data-depth key={item.title}>
+          {item.title}
+        </Name>;
+      })}
+      {list.map(item => <p className={css.depthCopy} data-depth-copy key={item.title}>{words(item.body)}</p>)}
     </div>
   </section>;
 }

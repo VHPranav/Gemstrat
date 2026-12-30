@@ -5,11 +5,12 @@ import Link from 'next/link';
 import { Fragment, useEffect, useRef, useState, type CSSProperties, type ElementType, type ReactNode } from 'react';
 import type { Service } from '@/data/redesign/content';
 import type { ServiceDetails } from './serviceDetails';
-import { ease, isStill, span, useFrame } from './serviceMotion';
+import { Deliverables } from './ServiceTemplate';
+import { ease, isStill, pinned, span, useFrame } from './serviceMotion';
 
 import css from './luxe-showcase.module.css';
 
-const PATH = '/images/experience/luxe/line-art/';
+const PHOTOS = '/images/experience/luxe/';
 const pad = (n: number) => String(n).padStart(2, '0');
 const delay = (s: number) => ({ '--d': `${s.toFixed(3)}s` }) as CSSProperties;
 
@@ -38,37 +39,26 @@ function Part({ as: Tag = 'div', className, children, ...rest }: PartProps) {
 
 
 export function LuxeHero({ service }: { service: Service }) {
-  const root = useRef<HTMLDivElement>(null);
-  // As the page scrolls away, the outer illustrations drift apart a little
-  useFrame(root, el => {
+  const shot = useRef<HTMLDivElement>(null);
+  // The photo drifts inside its frame as the page scrolls past
+  useFrame(shot, el => {
     if (isStill()) return;
     const r = el.getBoundingClientRect();
-    const t = span(-r.top, 0, r.height);
-    el.style.setProperty('--drift', `${(t * 60).toFixed(1)}px`);
+    el.style.setProperty('--past', span(window.innerHeight - r.bottom, 0, r.height).toFixed(4));
   });
-  const cards = ['jet', 'yacht', 'estate'];
+  const lines = service.headline.split(/(?<=\.)\s+/);
   return <Part as="section" className={css.hero} id="overview" data-nav-light>
-    <div ref={root} className={css.heroInner}>
-      <div className={css.heroTop}>
-        <div>
-          <h1><small>GEMSTRAT</small> {rise('LUXE', .1)}</h1>
-        </div>
-        <div className={css.heroAside}>
-          <h2>{rise(service.headline, .15)}</h2>
-          <p className={css.lift} style={delay(.35)}>{service.intro}</p>
-          <div className={`${css.actions} ${css.lift}`} style={delay(.75)}>
-            <Link href="/contact" prefetch={false} className={css.pillDark}>Request a private conversation <span aria-hidden="true">↗</span></Link>
-            <a href="#covers" className={css.pillLight}>Explore our expertise ↓</a>
-          </div>
+    <div className={css.heroHead}>
+      <h1>{lines.map((line, i) => <span key={line} className={css.heroLine}>{rise(line, .1 + i * .15)}</span>)}</h1>
+      <div className={css.heroAside}>
+        <p className={css.lift} style={delay(.45)}>{service.intro}</p>
+        <div className={`${css.actions} ${css.lift}`} style={delay(.6)}>
+          <Link href="/contact" prefetch={false} className={css.pillDark}>Request a private conversation <span aria-hidden="true">↗</span></Link>
         </div>
       </div>
-      <div className={css.heroBand} aria-hidden="true">
-      <div className={css.heroCards}>
-        {cards.map((src, i) => <div key={src} className={`${css.heroCard} ${css.card}`} style={delay(.5 + i * .12)} data-side={i === 0 ? 'l' : i === 2 ? 'r' : undefined}>
-          <Image src={`${PATH}${src}.webp`} alt="" fill sizes="(max-width: 760px) 90vw, 42vw" preload={i === 1} />
-        </div>)}
-      </div>
-      </div>
+    </div>
+    <div ref={shot} className={css.heroShot}>
+      <Image src="/images/experience/luxe/yacht.webp" alt="A superyacht under way on open water" fill sizes="100vw" preload />
     </div>
   </Part>;
 }
@@ -80,64 +70,58 @@ const briefs = [
   ['art', 'A work for a private collection'],
 ];
 
+/** The line takes the screen alone and fades; then the four requests come
+ *  forward one at a time, the way "What you get" does on the other service pages */
 function Statement() {
-  const root = useRef<HTMLElement>(null);
-  useFrame(root, el => {
-    const still = isStill();
-    const r = el.getBoundingClientRect();
-    const t = still ? 1 : span(window.innerHeight - r.top, window.innerHeight * .2, r.height * .85);
-    el.querySelectorAll<HTMLElement>('[data-concern]').forEach((c, i) => {
-      const p = ease(span(t, .08 + i * .1, .5 + i * .1));
-      const from = i % 2 ? 1 : -1;
-      c.style.transform = `translateX(${(from * (1 - p) * 38).toFixed(2)}vw)`;
-      c.style.opacity = String(p);
-    });
-  });
-  return <section className={css.statement} ref={root} data-nav-light aria-labelledby="luxe-statement">
-    <div className={css.statementStage}>
-      <Part className={css.statementTitle}>
-        <h2 id="luxe-statement">{rise('When it matters most, the usual way rarely fits.', 0, .06)}</h2>
-      </Part>
-      <ul className={css.concerns}>
-        {briefs.map(([image, label], i) => (
-          <li key={image} data-concern data-pos={i}>
-            <Image src={`${PATH}${image}.webp`} alt="" width={320} height={320} />
-            <span>{label}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>;
+  return <Deliverables id="luxe-statement" items={briefs.map(([, title]) => ({ title, body: '' }))}
+    art={briefs.map(([drawing]) => <Image key={drawing} src={`${PHOTOS}line-art/${drawing}-soft.webp`} alt="" fill sizes="100vw" loading="eager" />)} lead="When it matters most, the usual way rarely fits." leadClass={css.statementLine} />;
 }
 
 const gallery = ['yacht', 'jet', 'estate', 'motor', 'art', 'private'];
 
+/** Each thing sourced gets the whole screen. While the stage stays put, the
+ *  next photograph slides up over the last one and its name rolls into place */
 function Covers({ items }: { items: ServiceDetails['covers'] }) {
-  const root = useRef<HTMLOListElement>(null);
+  const track = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
-  useFrame(root, list => {
-    if (window.innerWidth <= 760) return;
-    const rows = Array.from(list.children);
-    const index = rows.findIndex(row => row.getBoundingClientRect().bottom > window.innerHeight * .55);
-    setActive(index < 0 ? rows.length - 1 : index);
+  useFrame(track, el => {
+    const still = isStill();
+    const at = pinned(el) * items.length;
+    // How far photograph i has slid up over the one before
+    const shown = (i: number) => i === 0 ? 1 : i >= items.length ? 0 : still ? Number(at >= i) : ease(span(at, i - .35, i + .3));
+    el.querySelectorAll<HTMLElement>('[data-shot]').forEach((shot, i) => {
+      const up = shown(i);
+      const over = shown(i + 1);
+      shot.style.clipPath = `inset(${((1 - up) * 100).toFixed(2)}% 0 0 0)`;
+      shot.style.filter = `brightness(${(1 - over * .8).toFixed(3)})`;
+      // The camera keeps easing back for as long as the photograph is on screen
+      if (!still) (shot.firstElementChild as HTMLElement).style.transform = `scale(${(1.2 - span(at, i - .35, i + 1.3) * .2).toFixed(4)})`;
+    });
+    setActive(Math.min(items.length - 1, Math.floor(at)));
   });
-  return <section className={css.covers} id="covers" data-nav-light>
+  const where = (i: number) => i === active ? 'on' : i < active ? 'past' : 'next';
+  return <section className={css.covers} id="covers">
     <h2>What we source and arrange</h2>
-    <div className={css.gallery}>
-      <div className={css.preview}>
-        {gallery.map((image, i) => (
-          <Image key={image} src={`${PATH}${image}.webp`} width={1200} height={1200} alt="" data-visible={active === i} />
-        ))}
+    <div className={css.track} ref={track} style={{ '--n': items.length } as CSSProperties}>
+      <div className={css.stage}>
+        <div aria-hidden="true">
+          {gallery.map((image, i) => <div key={image} className={css.shot} data-shot style={{ clipPath: i ? 'inset(100% 0 0 0)' : undefined }}>
+            <Image src={`${PHOTOS}${image}.webp`} alt="" fill sizes="100vw" loading="eager" />
+          </div>)}
+        </div>
+        <div className={css.caption}>
+          <p className={css.count} aria-hidden="true">
+            <span className={css.roll}>{items.map((item, i) => <span key={item.title} data-at={where(i)}>{i + 1}</span>)}</span>
+            – {items.length}
+          </p>
+          <ol className={css.names}>
+            {items.map((item, i) => <li key={item.title} data-at={where(i)}>
+              <h3 className={css.roll}><span data-at={where(i)}>{item.title}</span></h3>
+              <p>{item.body}</p>
+            </li>)}
+          </ol>
+        </div>
       </div>
-      <ol className={css.coverList} ref={root}>
-        {items.map((item, i) => (
-          <li key={item.title} data-selected={active === i} onMouseEnter={() => setActive(i)}>
-            <Image src={`${PATH}${gallery[i]}.webp`} width={1200} height={1200} alt="" />
-            <h3>{item.title}</h3>
-            <p>{item.body}</p>
-          </li>
-        ))}
-      </ol>
     </div>
   </section>;
 }

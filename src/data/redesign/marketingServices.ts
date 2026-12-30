@@ -32,6 +32,8 @@ export type MarketingService = {
   joinIntro?: boolean;
   /** Show "What we do" as a bento grid in place of the film strip */
   bento?: boolean;
+  /** Show "What we do" as a stack of film frames instead */
+  reel?: boolean;
   /** Set false to leave out the title card (the opportunity scene follows the opening) */
   titleCard?: boolean;
   signature: string;
@@ -43,7 +45,7 @@ export type MarketingService = {
   subtext: string;
   description: string;
   format: 'billboard' | 'feed' | 'camera';
-  builds: Five<Visual & { title: string; body: string; lineArt?: string }>;
+  builds: Five<Visual & { title: string; body: string; lineArt?: string; facts?: readonly (readonly [string, string])[] }>;
   campaigns: readonly [Campaign, Campaign] | readonly [Campaign, Campaign, Campaign];
   platforms: readonly Platform[];
   testimonial?: { quote: string; name: string; company: string };
@@ -157,13 +159,13 @@ export const marketingServices = {
     description: 'Gemstrat brings consulting-grade strategy to the screen, producing brand films, corporate videos and marketing videos for businesses built around clear commercial goals.',
     closing: 'Let’s make something worth watching.',
     format: 'camera',
-    bento: true,
+    reel: true,
     builds: [
-      { title: 'Brand films', body: 'Cinematic brand films built around the one scene that captures who you are and makes audiences fall for your story.', ...productionStill('02-brand-films'), lineArt: '/images/marketing-film/production/line-art/brand-films-drafting.webp' },
-      { title: 'Commercials', body: 'Punchy commercials that land the product and the promise in seconds, built to win attention on TV, digital and social.', ...productionStill('03-commercials'), lineArt: '/images/marketing-film/production/line-art/commercials-drafting.webp' },
-      { title: 'Corporate video', body: 'Corporate video production that brings real people, real processes and real achievements to life, earning trust from clients, investors and talent.', ...productionStill('04-corporate-video'), lineArt: '/images/marketing-film/production/line-art/corporate-video-drafting.webp' },
-      { title: 'Social content', body: 'Scroll-stopping video content shot for the vertical frame, packed with bold hooks and fast cutdowns for every platform.', ...productionStill('05-social-content'), lineArt: '/images/marketing-film/production/line-art/social-content-drafting.webp' },
-      { title: 'Photography & post-production', body: 'Sharp photography and expert video editing services, from color grading to sound design, that give every frame a polished, premium finish.', ...productionStill('06-post-production'), lineArt: '/images/marketing-film/production/line-art/post-production-drafting.webp' },
+      { title: 'Brand films', body: 'Cinematic brand films built around the one scene that captures who you are and makes audiences fall for your story.', ...productionStill('02-brand-films'), lineArt: '/images/marketing-film/production/line-art/brand-films-drafting.webp', facts: [['Built around', 'One scene'], ['Shows', 'Who you are'], ['Made for', 'Your audience']] },
+      { title: 'Commercials', body: 'Punchy commercials that land the product and the promise in seconds, built to win attention on TV, digital and social.', ...productionStill('03-commercials'), lineArt: '/images/marketing-film/production/line-art/commercials-drafting.webp', facts: [['Length', 'Seconds'], ['Lands', 'Product and promise'], ['Runs on', 'TV, digital, social']] },
+      { title: 'Corporate video', body: 'Corporate video production that brings real people, real processes and real achievements to life, earning trust from clients, investors and talent.', ...productionStill('04-corporate-video'), lineArt: '/images/marketing-film/production/line-art/corporate-video-drafting.webp', facts: [['Shows', 'People and processes'], ['Proves', 'Real achievements'], ['Made for', 'Clients, investors, talent']] },
+      { title: 'Social content', body: 'Scroll-stopping video content shot for the vertical frame, packed with bold hooks and fast cutdowns for every platform.', ...productionStill('05-social-content'), lineArt: '/images/marketing-film/production/line-art/social-content-drafting.webp', facts: [['Shot', 'Vertical'], ['Built on', 'Bold hooks'], ['Cut for', 'Every platform']] },
+      { title: 'Photography & post-production', body: 'Sharp photography and expert video editing services, from color grading to sound design, that give every frame a polished, premium finish.', ...productionStill('06-post-production'), lineArt: '/images/marketing-film/production/line-art/post-production-drafting.webp', facts: [['Shoot', 'Photography'], ['Edit', 'Colour and sound'], ['Finish', 'Premium']] },
     ],
     campaigns: [
       { name: 'The people behind the precision', sector: 'Brand film', client: 'Illustrative engagement', ...productionStill('07-campaign-precision'), value: 74, suffix: '%', result: 'illustrative completion rate', idea: 'Candid interviews and behind-the-scenes footage turn deep technical expertise into a corporate film that clients and new hires actually want to watch.' },
