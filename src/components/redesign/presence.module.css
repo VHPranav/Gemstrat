@@ -59,6 +59,11 @@
 .localTime { margin-top: 1.25rem; font-variant-numeric: tabular-nums; }
 /* Sits just under the ground line, in clear paper, so no drawing can cover it */
 .journeyLabel { position: absolute; z-index: 2; right: 3vw; top: calc(95.8svh + .55rem); line-height: 1; white-space: nowrap; }
+.countries { display: flex; justify-content: center; gap: clamp(1.25rem, 6vw, 6rem); padding: 0 6vw clamp(5rem, 9vw, 9rem); background: #fff; color: #000; }
+.countries a { display: grid; justify-items: center; gap: .9rem; transition: translate .25s; }
+.countries a:hover, .countries a:focus-visible { translate: 0 -6px; }
+.countries img { width: clamp(2.75rem, 5.5vw, 5rem); height: auto; }
+.countries span { font-size: .75rem; letter-spacing: .09em; }
 .index { background: #fff; color: #141414; padding: clamp(5rem, 9vw, 9rem) 6vw; }
 .indexIntro { margin: 1.25rem 0 3.5rem !important; }
 .region { scroll-margin-top: 100px; border-top: 1px solid #dedede; }
@@ -66,7 +71,7 @@
 .row { display: grid; grid-template-columns: 3rem 1fr 6rem 120px 2rem; align-items: center; gap: 1rem; width: 100%; padding: .6rem 0; text-align: left; cursor: pointer; background: transparent; border: 0; color: inherit; }
 .row:hover { color: #555; }
 .rowCity { font-size: clamp(1.8rem, 3vw, 3.5rem); letter-spacing: -.05em; }
-.row img { mix-blend-mode: multiply; filter: grayscale(1); }
+.row img { justify-self: center; width: auto; height: 5rem; }
 .rowIcon { font-size: 1.5rem; text-align: right; }
 .accordion { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .4s, visibility .4s allow-discrete; }
 .accordion[data-expanded='true'] { grid-template-rows: 1fr; visibility: visible; }
@@ -95,7 +100,7 @@
   .journeyLabel { position: static; margin-top: 2rem; }
   .row { grid-template-columns: 1.8rem 1fr 85px 1.4rem; gap: .25rem .65rem; padding: 1rem 0; }
   .rowCity, .rowTime { grid-column: 2; }
-  .row img { grid-area: 1 / 3 / span 2; width: 100%; height: auto; }
+  .row img { grid-area: 1 / 3 / span 2; width: auto; height: 4rem; }
   .rowIcon { grid-area: 1 / 4 / span 2; }
   .details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

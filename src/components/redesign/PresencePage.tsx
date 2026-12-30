@@ -1,3 +1,4 @@
+import CountryRow from './CountryRow';
 import HorizonScene from './HorizonScene';
 import RegionIndex from './RegionIndex';
 import { PageFrame } from './PageParts';
@@ -18,5 +19,6 @@ export default function PresencePage() {
     {structuredData.map(data => <script key={data['@type']} type="application/ld+json"
       dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replaceAll('<', '\\u003c') }} />)}
     <RegionIndex />
+    <CountryRow />
   </PageFrame>;
 }

@@ -49,7 +49,8 @@ export default function RegionIndex() {
           <span className={styles.number}>{String(i + 1).padStart(2, '0')}</span>
           <span className={styles.rowCity}>{office.region}</span>
           <span className={styles.rowTime}><PresenceTime zone={office.timezone} /></span>
-          <Image src={office.image} alt="" width={120} height={80} />
+          {/* The footer's emblem, which stays clean at this size */}
+          <Image src={office.image.replace('/presence/', '/presence/icons/')} alt="" width={160} height={210} />
           <span className={styles.rowIcon} aria-hidden="true">{expanded ? '−' : '+'}</span>
         </button></h3>
         <div className={styles.accordion} data-expanded={expanded} id={panel} inert={!expanded}>
