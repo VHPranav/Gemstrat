@@ -187,7 +187,6 @@ export function getMarketingService(slug: string) {
   const index = slugs.findIndex((key) => key === slug);
   if (index < 0) return;
 
-  const nextSlug = slugs[(index + 1) % slugs.length];
   const service: MarketingService = marketingServices[slugs[index]];
-  return { service, number: String(index + 1).padStart(2, '0'), next: marketingServices[nextSlug] };
+  return { service, number: String(index + 1).padStart(2, '0') };
 }

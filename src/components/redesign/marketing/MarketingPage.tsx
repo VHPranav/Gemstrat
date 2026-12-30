@@ -7,7 +7,7 @@ import css from './marketing.module.css';
 
 type Props = NonNullable<ReturnType<typeof getMarketingService>>;
 
-export function MarketingPage({ service, number, next }: Props) {
+export function MarketingPage({ service, number }: Props) {
   return (
     <div className={css.shell}>
       <main id="marketing-service" className={css.page} data-grade={service.format} style={{ '--grade': service.grade, '--wash': service.wash } as CSSProperties}>
@@ -19,7 +19,7 @@ export function MarketingPage({ service, number, next }: Props) {
         <Signature service={service} />
         <Results service={service} />
         <Press testimonial={service.testimonial} />
-        <Credits service={service} next={next} />
+        <Credits service={service} />
         <BehindTheScenes service={service} />
       </main>
       <PageFooter />

@@ -11,8 +11,8 @@ export { styles };
 export function Eyebrow({ children }: { children: ReactNode }) { return <div className={styles.eyebrow}>{children}</div>; }
 export function Arrow() { return <span className={styles.arrow} aria-hidden="true">↗</span>; }
 
-export function SectionHead({ label, title, description }: { label: string; title: string; description?: string }) {
-  return <div className={styles.sectionHead}><Eyebrow>{label}</Eyebrow><div><h2>{title}</h2>{description && <p>{description}</p>}</div></div>;
+export function SectionHead({ label, title, description }: { label?: string; title: string; description?: string }) {
+  return <div className={`${styles.sectionHead} ${label ? '' : styles.soloHead}`}>{label && <Eyebrow>{label}</Eyebrow>}<div><h2>{title}</h2>{description && <p>{description}</p>}</div></div>;
 }
 
 export function PageHero({ category, title, intro, art = 'angular-convergence', image, clean = false }: { clean?: boolean; category: string; title: string; intro: string; art?: string; image?: string }) {
@@ -22,10 +22,6 @@ export function PageHero({ category, title, intro, art = 'angular-convergence', 
     {!image && <div className={styles.heroArt} aria-hidden="true"><AbstractArtwork name={art} priority /></div>}
     {!clean && <div className={styles.heroBottom}><span>Independent thinking. Connected expertise.</span><a href="#overview">Explore below ↓</a></div>}
   </header>;
-}
-
-export function JumpNav({ items }: { items: { id: string; title: string }[] }) {
-  return <nav className={styles.anchorNav} aria-label="On this page" data-nav-light>{items.map(i => <a key={i.id} href={`#${i.id}`}>{i.title}</a>)}</nav>;
 }
 
 export function ContactCTA({ title = 'What would you like to move forward?', text = 'Bring us the challenge. Let’s find a clear direction together.', dark = false, titleWidth }: { title?: string; text?: string; dark?: boolean; titleWidth?: string }) {
@@ -40,8 +36,8 @@ export function PageFooter({ regionLinks, light = false }: { regionLinks?: { tit
   </footer>;
 }
 
-export function PageFrame({ title, category, intro, art, image, children, cta = true, about = false, hero, ctaTitle, ctaText, ctaTitleWidth, regionLinks, theme = 'light' }: { theme?: 'light' | 'dark'; ctaTitle?: string; ctaText?: string; ctaTitleWidth?: string; regionLinks?: { title: string; href: string }[]; hero?: ReactNode; about?: boolean; title: string; category: string; intro: string; art?: string; image?: string; children: ReactNode; cta?: boolean }) {
-  return <SubPage bare title={[]} intro="" next={{ label: 'Explore', href: '#overview' }} closing={false}><div className={`${styles.page} ${about ? styles.about : ''} ${theme === 'dark' ? styles.darkPage : ''}`}>{hero ?? <PageHero clean={about} title={title} category={category} intro={intro} art={art} image={image} />}{children}{about ? <div className={styles.endcap}>{cta && <ContactCTA title={ctaTitle} text={ctaText} titleWidth={ctaTitleWidth} dark={theme === 'dark'} />}<PageFooter regionLinks={regionLinks} light={theme === 'dark'} /></div> : <>{cta && <ContactCTA dark={theme === 'dark'} />}<PageFooter regionLinks={regionLinks} light={theme === 'dark'} /></>}</div></SubPage>;
+export function PageFrame({ title, category, intro, art, image, children, cta = true, about = false, hero, ctaTitle, ctaText, ctaTitleWidth, regionLinks, theme = 'light', mono = false }: { mono?: boolean; theme?: 'light' | 'dark'; ctaTitle?: string; ctaText?: string; ctaTitleWidth?: string; regionLinks?: { title: string; href: string }[]; hero?: ReactNode; about?: boolean; title: string; category: string; intro: string; art?: string; image?: string; children: ReactNode; cta?: boolean }) {
+  return <SubPage bare title={[]} intro="" next={{ label: 'Explore', href: '#overview' }} closing={false}><div className={`${styles.page} ${about ? styles.about : ''} ${theme === 'dark' ? styles.darkPage : ''} ${mono ? styles.mono : ''}`}>{hero ?? <PageHero clean={about} title={title} category={category} intro={intro} art={art} image={image} />}{children}{about ? <div className={styles.endcap}>{cta && <ContactCTA title={ctaTitle} text={ctaText} titleWidth={ctaTitleWidth} dark={theme === 'dark'} />}<PageFooter regionLinks={regionLinks} light={theme === 'dark'} /></div> : <>{cta && <ContactCTA dark={theme === 'dark'} />}<PageFooter regionLinks={regionLinks} light={theme === 'dark'} /></>}</div></SubPage>;
 }
 
 export function ServiceCards({ items }: { items: Service[] }) {
@@ -51,7 +47,6 @@ export function ServiceCards({ items }: { items: Service[] }) {
 export function ServicePage({ service }: { service: Service }) {
   const related = services.filter(s => s.slug !== service.slug && s.group === service.group).slice(0, 3);
   return <PageFrame category={`${service.group} / ${service.title}`} title={service.headline} intro={service.intro} art={service.art}>
-    <JumpNav items={[{ id: 'overview', title: 'The opportunity' }, { id: 'capabilities', title: 'How we help' }, { id: 'outputs', title: 'What you take forward' }, { id: 'questions', title: 'Your questions' }]} />
     <section className={styles.section} id="overview" data-nav-light><div className={styles.split}><div><Eyebrow>{service.title}</Eyebrow><h2 style={{ marginTop: 30 }}>A clear starting point.<br /><span className={styles.muted}>A practical way forward.</span></h2><p>{service.intro}</p><Link href="/contact" className={styles.link}>Discuss your priorities <Arrow /></Link></div><div className={styles.imageWrap}><Image className={styles.image} src={service.image} alt="" width={900} height={1100} sizes="(max-width:640px) 90vw, 45vw" /><div className={styles.imageCaption}><span>{service.group}</span><span>Gemstrat / {service.title}</span></div></div></div></section>
     <section className={`${styles.section} ${styles.dark}`} id="capabilities"><SectionHead label="How we help" title="From understanding to action." /><div className={styles.steps}>{service.steps.map((s, i) => <article className={styles.step} key={s.title}><span className={styles.number}>0{i + 1}</span><h3>{s.title}</h3><p>{s.body}</p></article>)}</div></section>
     <section className={styles.output} id="outputs" data-nav-light><Eyebrow>What you take forward</Eyebrow><div><h2>Useful work. Clear next steps.</h2><p>{service.outputs.charAt(0).toUpperCase() + service.outputs.slice(1)}.</p></div></section>

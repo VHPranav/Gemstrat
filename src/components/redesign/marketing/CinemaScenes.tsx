@@ -277,7 +277,7 @@ export function Press({ testimonial }: Pick<MarketingService, 'testimonial'>) {
   );
 }
 
-export function Credits({ service, next }: { service: MarketingService; next: MarketingService }) {
+export function Credits({ service }: { service: MarketingService }) {
   return (
     <section className={css.credits} data-cinema-scene aria-labelledby={service.credits !== false ? 'credits-title' : undefined} aria-label={service.credits !== false ? undefined : 'Start a project'}>
       <div className={`${css.creditsTimeline} ${service.credits === false ? css.noCredits : ''}`} data-credits>
@@ -295,14 +295,6 @@ export function Credits({ service, next }: { service: MarketingService; next: Ma
           </div>
         </div>
       </div>
-      <Link className={css.trailer} href={`/services/${next.slug}`} prefetch={false}>
-        <Still image={next.poster} mobileImage={next.mobilePoster} />
-        <div className={css.deepScrim} aria-hidden="true" />
-        <div className={css.wrap}>
-          <strong>{next.title}</strong>
-          <span className={css.trailerArrow} aria-hidden="true">→</span>
-        </div>
-      </Link>
     </section>
   );
 }

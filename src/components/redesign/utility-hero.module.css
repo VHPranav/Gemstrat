@@ -1,0 +1,22 @@
+.hero { display: flex; flex-direction: column; justify-content: flex-end; min-height: max(540px, 78svh); padding: 140px 6vw 0; background: #fff; color: #0d0d0d; }
+.hero h1 { max-width: 11em; font-size: clamp(52px, 9.2vw, 168px); font-weight: 400; line-height: .96; letter-spacing: -.06em; text-wrap: balance; }
+/* Each word rises into place */
+.word { display: inline-block; overflow: hidden; vertical-align: top; padding: .04em .06em .14em; margin: -.04em -.06em -.14em; }
+.word > span { display: inline-block; animation: rise .9s cubic-bezier(.2, .7, .1, 1) var(--d) both; }
+/* What the page is for arrives once the headline has risen */
+.row { display: flex; justify-content: space-between; align-items: center; gap: 24px 48px; margin-top: clamp(30px, 6svh, 64px); padding-bottom: 36px; }
+.row p { max-width: 34em; font-size: clamp(16px, 1.3vw, 20px); line-height: 1.55; color: #5b5b5b; animation: show .8s ease .7s both; }
+.row a { display: inline-flex; flex: none; align-items: center; justify-content: space-between; gap: 40px; min-height: 54px; padding: 0 22px; border: 1px solid #151515; background: #151515; color: #fff; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; text-decoration: none; animation: show .8s ease .8s both; transition: background-color .25s ease, color .25s ease; }
+.row a:hover { background: #fff; color: #151515; }
+.row a:focus-visible { outline: 2px solid #151515; outline-offset: 3px; }
+
+@keyframes rise { from { transform: translateY(105%); } }
+@keyframes show { from { opacity: 0; transform: translateY(14px); } }
+
+@media (max-width: 760px) {
+  .hero { min-height: 0; padding: 130px 20px 0; }
+  .row { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .word > span, .row p, .row a { animation: none; }
+}

@@ -1,0 +1,39 @@
+/* The location pages' world map, in black and white only */
+.hero { display: flex; flex-direction: column; align-items: center; min-height: max(640px, 100svh); padding: 128px 5vw 40px; overflow: hidden; background: #090909; color: #fff; text-align: center; }
+.hero h1 { max-width: 16em; font-size: clamp(42px, 5.4vw, 92px); font-weight: 400; line-height: 1.02; letter-spacing: -.055em; text-wrap: balance; }
+.hero h1 span { white-space: nowrap; }
+.hero > p { max-width: 42em; padding-top: 26px; font-size: clamp(15px, 1.2vw, 18px); line-height: 1.6; text-wrap: balance; }
+.world { display: flex; flex: 1; align-items: center; justify-content: center; width: 100%; margin-top: 30px; }
+.map { position: relative; width: min(100%, 1400px, 160svh); }
+/* The map dies away towards its edges */
+.canvas { display: block; width: 100%; height: 100%; -webkit-mask-image: radial-gradient(ellipse 66% 82% at 50% 48%, #000 70%, transparent 100%); mask-image: radial-gradient(ellipse 66% 82% at 50% 48%, #000 70%, transparent 100%); }
+
+/* Each city is a square on the map */
+.other, .here { position: absolute; width: 0; height: 0; color: #fff; text-decoration: none; }
+.other::before, .here::before { content: ''; position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; background: #090909; border: 1.5px solid #fff; transition: background-color .2s ease; }
+.other::after { content: ''; position: absolute; left: -16px; top: -16px; width: 32px; height: 32px; }
+.other:hover::before, .other:focus-visible::before { background: #fff; }
+.here::before { left: -7px; top: -7px; width: 14px; height: 14px; background: #fff; border: 2px solid #090909; outline: 1.5px solid #fff; }
+.here::after { content: ''; position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; border: 1.5px solid #fff; animation: ring 2.4s ease-out 1.6s infinite both; }
+
+/* The close-up beside the introduction */
+.close { margin: 0; }
+.close svg { display: block; width: 100%; aspect-ratio: 1; max-height: 600px; border: 1px solid #000; background: #fff; }
+.close .land, .close .own { fill: none; stroke: #000; stroke-linecap: square; }
+.close .land { stroke-width: 2.6; }
+.close .own { stroke-width: 6.6; }
+.close .city { fill: #fff; stroke: #000; }
+.close figcaption { display: flex; justify-content: space-between; gap: 20px; padding-top: 16px; font-size: 10px; letter-spacing: .09em; text-transform: uppercase; }
+
+@keyframes ring { from { transform: scale(.6); opacity: 1; } to { transform: scale(2.6); opacity: 0; } }
+
+/* On a phone the map is drawn larger, around the page's city */
+@media (max-width: 760px) {
+  .hero { min-height: max(600px, 92svh); padding: 116px 20px 28px; }
+  .world { display: block; flex: none; width: 100vw; margin-top: auto; padding: 44px 0 16px; overflow: hidden; }
+  .map { width: 240vw; margin-left: calc(50vw - var(--at) * 240vw); }
+  .canvas { -webkit-mask-image: none; mask-image: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .here::after { display: none; }
+}

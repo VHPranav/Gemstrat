@@ -208,13 +208,6 @@
 .platforms li:hover svg { color: var(--paper); }
 .creditCTA > p { font-size: clamp(45px, 9.2vw, 141px); line-height: .88; letter-spacing: -.058em; text-wrap: balance; }
 .project { justify-content: space-between; gap: 29px; }
-.trailer { display: grid; position: relative; isolation: isolate; min-height: 218px; align-items: center; overflow: hidden; color: var(--paper); text-decoration: none; border-block: 1px solid #444; }
-.trailer img { object-position: center 42%; transition: transform .4s; }
-.trailer:hover img { transform: scale(1.035); }
-.trailer > div:last-child { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px 16px; }
-.trailer .label { grid-column: 1/-1; }
-.trailer strong { font-weight: 450; font-size: clamp(33px, 5.7vw, 82px); letter-spacing: -.055em; line-height: .97; }
-.trailerArrow { font-size: clamp(28px, 5vw, 71px); }
 
 .faq { padding-block: clamp(76px, 11vw, 163px); }
 .faq > div { max-width: 950px; }
@@ -287,7 +280,6 @@
   .signatureCopy > p:last-child { margin-top: 11px; }
   .creditsStage { padding-block: 77px 51px; }
   .screenCopy .clientSlot { margin-top: 8px !important; }
-  .trailer { min-height: 178px; }
 }
 /* The title card and Act I play on white: a daylight break between the dark
    opening and the dark film strip. Ink, labels and greys flip with it. */
