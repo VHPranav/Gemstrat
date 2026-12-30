@@ -4,6 +4,7 @@ import { regions } from '@/data/redesign/content';
 import { grid, worldDots } from '@/data/redesign/worldDots';
 import css from './location-map.module.css';
 import { WorldCanvas } from './WorldCanvas';
+import { project, view } from './worldProjection';
 
 type Region = (typeof regions)[number];
 
@@ -43,12 +44,13 @@ export function LocationHero({ region }: { region: Region }) {
   const place = places[region.slug];
   const here = share(place.lon, place.lat);
   const others = regions.filter(r => r.slug !== region.slug).map(r => ({ ...r, ...places[r.slug], point: share(places[r.slug].lon, places[r.slug].lat) }));
-  const position = (point: { x: number; y: number }) => ({ left: `${(point.x * 100).toFixed(2)}%`, top: `${(point.y * 100).toFixed(2)}%` });
+  // Where a city falls once the map is tilted
+  const position = (point: { x: number; y: number }) => { const at = project(point.x, point.y); return { left: `${(at.x * 100).toFixed(2)}%`, top: `${(at.y * 100).toFixed(2)}%` }; };
   return <header className={css.hero}>
     <h1>New possibilities. <span>{region.name}.</span></h1>
     <p>{region.intro}</p>
     <div className={css.world}>
-      <div className={css.map} style={{ '--at': here.x.toFixed(3), aspectRatio: `${grid.cols + .5} / ${(grid.rows * grid.row).toFixed(1)}` } as CSSProperties}>
+      <div className={css.map} style={{ '--at': project(here.x, here.y).x.toFixed(3), aspectRatio: `${view.width} / ${view.height}` } as CSSProperties}>
         <WorldCanvas className={css.canvas} code={place.code} here={here} others={others.map(o => o.point)} />
         {others.map(other => <Link key={other.slug} className={css.other} style={position(other.point)} href={`/locations/${other.slug}`} prefetch={false} aria-label={other.name} title={other.name} />)}
         <span className={css.here} style={position(here)} />
