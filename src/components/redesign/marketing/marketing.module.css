@@ -61,7 +61,31 @@
 .coldMedia { position: absolute; inset: 0; }
 .coldVideo { opacity: 0; transition: opacity .35s ease; }
 .coldVideo[data-playing] { opacity: 1; }
+.coldScene { position: absolute; inset: 0; pointer-events: none; }
+.coldScene canvas { display: block; }
+/* Under the grade and scrim, where the hero's picture usually sits */
+.coldFallback { position: absolute; inset: 0; z-index: -1; }
 .coldCopy { position: relative; z-index: 5; }
+/* Waits for its 3D scene. The late animation is for a page with no scripts */
+.coldCopy[data-after-scene]:not([data-in]) { opacity: 0; animation: coldLate .4s 8s forwards; }
+@keyframes coldLate { to { opacity: 1; } }
+.coldIntro { display: grid; justify-items: start; gap: 22px; }
+.coldIntro p { max-width: 24em; font-size: clamp(16px, 1.35vw, 20px); line-height: 1.55; color: var(--soft); }
+.coldTalk { display: inline-flex; align-items: center; justify-content: space-between; gap: 40px; min-height: 54px; padding: 0 22px; border: 1px solid var(--paper); background: var(--paper); color: var(--coal); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; text-decoration: none; transition: background-color .25s ease, color .25s ease; }
+.coldTalk:hover { background: transparent; color: var(--paper); }
+.coldTalk:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+@media (min-width: 900px) {
+  /* Placed against the hero itself, not the headline block at its foot */
+  .coldCopy[data-after-scene] { position: static; }
+  .coldCopy[data-after-scene] :is(h1, .scrollCue) { position: relative; z-index: 5; }
+  .coldIntro { position: absolute; z-index: 5; top: 140px; left: var(--edge); }
+}
+/* A narrow hero needs the height for its billboards */
+@media (max-width: 899px) {
+  .cold:has([data-after-scene]) { padding-bottom: 32px; }
+  .coldCopy[data-after-scene] .scrollCue { display: none; }
+  .coldIntro { gap: 18px; margin-top: 18px; }
+}
 .cold h1 {
   max-width: 13.5ch;
   margin-top: 14px;

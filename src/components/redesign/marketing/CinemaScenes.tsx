@@ -6,6 +6,7 @@ import type { MarketingService } from '@/data/redesign/marketingServices';
 import { ColdOpenVideo, ScreeningPlayer } from './CinemaMedia';
 import { PlatformMark } from './PlatformMark';
 import { Bento } from './Bento';
+import { SceneHero } from './SceneHero';
 import css from './marketing.module.css';
 
 function Still({ image, mobileImage, position }: { image: string; mobileImage?: string; position?: string }) {
@@ -33,22 +34,36 @@ function Bars() {
   return <div className={css.bars} aria-hidden="true"><i /><i /></div>;
 }
 
-export function ColdOpen({ headline, heroArt, poster, mobilePoster, loop, mobileLoop, format }: MarketingService) {
+export function ColdOpen({ headline, subtext, heroArt, heroScene, poster, mobilePoster, loop, mobileLoop, format }: MarketingService) {
+  const picture = (
+    <picture>
+      {!heroArt && mobilePoster && <source media="(max-width: 700px)" srcSet={mobilePoster} />}
+      {/* The static export serves the pre-sized WebP sources directly. */}
+      <img src={heroArt ?? poster} alt="" fetchPriority="high" width={heroArt ? 1200 : 1400} height={heroArt ? 1200 : 930} className={css.still} />
+    </picture>
+  );
   return (
     <header className={`${css.scene} ${css.cold}`} id="cold-open" data-cinema-scene>
       <div className={css.coldMedia}>
-        <picture>
-          {!heroArt && mobilePoster && <source media="(max-width: 700px)" srcSet={mobilePoster} />}
-          {/* The static export serves the pre-sized WebP sources directly. */}
-          <img src={heroArt ?? poster} alt="" fetchPriority="high" width={heroArt ? 1200 : 1400} height={heroArt ? 1200 : 930} className={css.still} />
-        </picture>
-        {loop && <ColdOpenVideo source={loop} mobileSource={mobileLoop} />}
+        {!heroScene && picture}
+        {!heroScene && loop && <ColdOpenVideo source={loop} mobileSource={mobileLoop} />}
       </div>
       <div className={css.grade} aria-hidden="true" />
       <div className={css.heroScrim} aria-hidden="true" />
+      {heroScene && (
+        <SceneHero scene={heroScene} className={css.coldScene} fallbackClassName={css.coldFallback} fallback={picture} />
+      )}
       <Bars />
-      <div className={`${css.wrap} ${css.coldCopy} ${css.textIn}`} {...textIn}>
+      {/* Over a 3D scene, the scene itself says when the words come in */}
+      <div className={`${css.wrap} ${css.coldCopy} ${css.textIn}`} {...(heroScene ? { 'data-after-scene': '' } : textIn)}>
         <h1><Words text={headline} /></h1>
+        {/* Top left on a wide screen, under the headline on a narrow one */}
+        {heroScene && (
+          <div className={css.coldIntro}>
+            <p>{subtext}</p>
+            <Link href="/contact" prefetch={false} className={css.coldTalk}>Talk to us <span aria-hidden="true">→</span></Link>
+          </div>
+        )}
         <a href="#title-card" className={css.scrollCue}><span aria-hidden="true">↓</span> {format === 'camera' ? 'Scroll to roll' : 'Explore'}</a>
       </div>
       {format === 'camera' && <span className={css.mediaNote}>{loop ? 'Motion study · Placeholder' : 'Illustrative film still'}</span>}

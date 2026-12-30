@@ -21,6 +21,8 @@ export type MarketingService = {
   poster: string;
   mobilePoster?: string;
   heroArt?: string;
+  /** A 3D scene in place of the hero picture, which stays as its fallback */
+  heroScene?: 'billboards' | 'feed';
   loop?: string;
   mobileLoop?: string;
   opportunity: readonly [string, ...string[]];
@@ -64,6 +66,7 @@ export const marketingServices = {
     grade: '#eeeeee',
     wash: '#4a4a4a',
     heroArt: '/images/marketing-film/advertising/hero-background.webp',
+    heroScene: 'billboards',
     poster: '/images/marketing-film/advertising/hero.webp',
     opportunity: ['Give people one thing to remember.'],
     credits: false,
@@ -102,6 +105,7 @@ export const marketingServices = {
     grade: '#e2e2e2',
     wash: '#262626',
     heroArt: '/images/marketing-film/neo/hero-background.webp',
+    heroScene: 'feed',
     poster: '/images/marketing-film/neo-marketing.webp',
     mobilePoster: '/images/marketing-film/neo-marketing-small.webp',
     opportunity: ['Make something they decide to watch.'],

@@ -94,6 +94,223 @@ function settle(pose: ZPose, at: THREE.Vector3, scale: number, rx: number, ry: n
   pose.edges = 0.8 * build;
 }
 
+/** The steel of the billboards: dark on a light page */
+const ON_LIGHT = { steel: 0x2a2c31, trim: 0x17181b, lamp: 0x3c3f45, post: ['#151619', '#4a4d54', '#1c1d21', '#151619'] };
+/** ...and light on a dark one */
+export const ON_DARK = { steel: 0x8b8f96, trim: 0xc9ccd1, lamp: 0xe4e6ea, post: ['#2a2c31', '#a4a8b0', '#3c3f45', '#2a2c31'] };
+
+export function createBillboards(
+  root: THREE.Group,
+  track: <T extends { dispose: () => void }>(item: T) => T,
+  tones: typeof ON_LIGHT = ON_LIGHT
+) {
+  // ==== Billboards ===========================================================
+  // Three roadside billboards seen from below, each on a thick post with lamps
+  // over it. The big one at the back is the Z's: it steps out of the face.
+  const boards = createStage(root, track, false); // no floor: seen from below
+  const VIEW = { elev: -0.1, azim: 0.1 };
+  const FRAME_DEPTH = 0.16;
+
+  const steel = boards.flat(tones.steel);
+  const trim = boards.flat(tones.trim);
+  const lamp = boards.flat(tones.lamp);
+
+  // Posts fade into the page instead of standing on anything
+  const post = (() => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 128;
+    canvas.height = 256;
+    const ctx = canvas.getContext('2d')!;
+    const round = ctx.createLinearGradient(0, 0, 128, 0);
+    tones.post.forEach((tone, i) => round.addColorStop(i / 3, tone));
+    ctx.fillStyle = round;
+    ctx.fillRect(0, 0, 128, 256);
+    ctx.globalCompositeOperation = 'destination-in';
+    const fade = ctx.createLinearGradient(0, 0, 0, 256);
+    fade.addColorStop(0.45, 'rgba(0,0,0,1)');
+    fade.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = fade;
+    ctx.fillRect(0, 0, 128, 256);
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    return boards.textured(texture);
+  })();
+
+  // A thin steel tube from one point to another
+  const up = v(0, 1, 0);
+  const rod = (to: THREE.Object3D, from: THREE.Vector3, end: THREE.Vector3, radius: number) => {
+    const along = end.clone().sub(from);
+    const tube = boards.mesh(new THREE.CylinderGeometry(radius, radius, along.length(), 8), steel, to);
+    tube.position.copy(from).addScaledVector(along, 0.5);
+    tube.quaternion.setFromUnitVectors(up, along.normalize());
+  };
+
+  // What's painted on the faces, and on the little name plate under each
+  const paint = (width: number, height: number, draw: (ctx: CanvasRenderingContext2D) => void) => {
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d')!;
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.anisotropy = 8;
+    const redraw = () => {
+      ctx.clearRect(0, 0, width, height);
+      draw(ctx);
+      texture.needsUpdate = true;
+    };
+    redraw();
+    return { texture, redraw };
+  };
+  const TYPE = '"Frama", "PP Frama", sans-serif';
+  const words = (text: string, aspect: number) =>
+    paint(1024, Math.round(1024 / aspect), (ctx) => {
+      const h = ctx.canvas.height;
+      const glow = ctx.createRadialGradient(512, h * 0.2, 0, 512, h * 0.2, 720);
+      glow.addColorStop(0, '#24262b');
+      glow.addColorStop(1, '#0b0c0e');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, 1024, h);
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      let size = h * 0.46;
+      ctx.font = `400 ${size}px ${TYPE}`;
+      size *= Math.min(1, 860 / ctx.measureText(text).width);
+      ctx.font = `400 ${size}px ${TYPE}`;
+      ctx.fillText(text, 512, h * 0.52);
+    });
+  // The hero's face is pale, so the black Z stands out against it
+  const pale = paint(512, 256, (ctx) => {
+    const light = ctx.createRadialGradient(256, 40, 0, 256, 40, 360);
+    light.addColorStop(0, '#ffffff');
+    light.addColorStop(1, '#dcdfe4');
+    ctx.fillStyle = light;
+    ctx.fillRect(0, 0, 512, 256);
+  });
+  const logo = new Image();
+  const plate = paint(512, 96, (ctx) => {
+    ctx.fillStyle = '#17181b';
+    ctx.fillRect(0, 0, 512, 96);
+    if (!logo.complete || !logo.naturalWidth) return;
+    const w = 320;
+    const h = (w * logo.naturalHeight) / logo.naturalWidth;
+    const ink = document.createElement('canvas');
+    ink.width = w;
+    ink.height = Math.ceil(h);
+    const c = ink.getContext('2d')!;
+    c.drawImage(logo, 0, 0, w, h);
+    c.globalCompositeOperation = 'source-in';
+    c.fillStyle = '#ffffff';
+    c.fillRect(0, 0, w, ink.height);
+    ctx.drawImage(ink, (512 - w) / 2, (96 - h) / 2);
+  });
+  logo.onload = () => plate.redraw();
+  logo.src = '/images/gems.svg';
+  const plateMaterial = boards.textured(plate.texture);
+
+  const lettered: ReturnType<typeof paint>[] = [];
+  const billboard = (
+    { w, h, x, y, z, yaw }: { w: number; h: number; x: number; y: number; z: number; yaw: number },
+    text?: string
+  ) => {
+    const at = new THREE.Group();
+    at.position.set(x, y, z);
+    at.rotation.y = yaw;
+    boards.group.add(at);
+
+    const face = text ? words(text, w / h) : pale;
+    if (text) lettered.push(face);
+    const sides = [trim, trim, steel, trim, boards.textured(face.texture), trim];
+    // The face is its own box, a hair proud of the frame round it
+    boards.mesh(new THREE.BoxGeometry(w + 0.12, h + 0.12, FRAME_DEPTH), trim, at);
+    const front = boards.mesh(new THREE.BoxGeometry(w, h, 0.02), sides, at);
+    front.position.z = FRAME_DEPTH / 2;
+
+    // Catwalk under it, and the name plate
+    const walk = boards.mesh(new THREE.BoxGeometry(w + 0.2, 0.05, 0.3), steel, at);
+    walk.position.set(0, -h / 2 - 0.16, 0.06);
+    const name = boards.mesh(new THREE.PlaneGeometry(0.56, 0.105), plateMaterial, at);
+    name.position.set(0, -h / 2 - 0.16, 0.215);
+    rod(at, v(-w / 2 - 0.1, -h / 2 - 0.05, 0.2), v(w / 2 + 0.1, -h / 2 - 0.05, 0.2), 0.008);
+
+    // Lamps reaching out over the face, on a rail
+    const top = h / 2 + 0.06;
+    const rail = top + 0.2;
+    rod(at, v(-w * 0.46, rail, 0.42), v(w * 0.46, rail, 0.42), 0.014);
+    const count = Math.max(3, Math.round(w));
+    for (let i = 0; i < count; i++) {
+      const px = lerp(-w * 0.42, w * 0.42, i / (count - 1));
+      rod(at, v(px, top, -0.02), v(px, rail, 0.42), 0.012);
+      const head = boards.mesh(new THREE.BoxGeometry(0.13, 0.05, 0.1), lamp, at);
+      head.position.set(px, rail - 0.02, 0.45);
+      head.rotation.x = 0.5;
+    }
+
+    // The post, behind, running down out of sight
+    const length = y + 1.1;
+    const trunk = boards.mesh(new THREE.CylinderGeometry(0.11, 0.11, length, 28, 1, true), post, at);
+    trunk.position.set(0, -h / 2 - length / 2, -0.04);
+    return at;
+  };
+
+  const hero = { w: 3.5, h: 1.9, x: 0.55, y: 3.05, z: -0.9, yaw: -0.46 };
+  const list = [
+    billboard(hero),
+    billboard({ w: 2.8, h: 1, x: -0.95, y: 1.6, z: 0.1, yaw: 0.56 }, 'Brand Identity'),
+    billboard({ w: 2.3, h: 0.78, x: 0.85, y: 0.6, z: 0.95, yaw: -0.04 }, 'Campaigns that Move'),
+  ];
+  const heights = list.map((board) => board.position.y);
+  document.fonts?.load(`400 100px ${TYPE}`).then(() => lettered.forEach((face) => face.redraw()), () => {});
+
+  // The Z's shadow on its board
+  const cast = boards.textured(softShadow());
+  const shadow = boards.mesh(new THREE.PlaneGeometry(2, 1.6), cast, list[0]);
+  shadow.position.set(0.12, -0.12, FRAME_DEPTH / 2 + 0.013);
+
+  const Z = 0.54;
+  /** `drop` places each board that far below its spot, solid, in place of the
+   *  homepage's fade-and-settle */
+  const update = ({ w, t, time, pointer, room }: ZFrame, pose: ZPose, drop?: number[]) => {
+    const build = ramp(w, 0, 0.42);
+    const size = Math.min(room.width / 5, room.height / 4.3, 1.2);
+    // The view swings slowly round them as you scroll
+    const azim = VIEW.azim + lerp(0.14, -0.16, ramp(t, 0.1, 0.9)) + Math.max(-0.1, Math.min(0.1, pointer.x * 0.025));
+    boards.group.position.set(0, -2.15 * size, 0);
+    boards.group.rotation.set(VIEW.elev, azim, 0);
+    boards.group.scale.setScalar(size);
+    boards.set(drop ? 1 : ramp(w, 0.12, 0.55));
+    // Each rises into place, the front one first
+    list.forEach((board, i) => {
+      const from = 0.14 + (list.length - 1 - i) * 0.14;
+      board.position.y = heights[i] - (drop ? drop[i] : (1 - ramp(w, from, from + 0.45)) * 0.8);
+    });
+
+    // Then the Z steps out of the big board
+    const out = ramp(t, 0.3, 0.62);
+    cast.opacity *= 0.34 * out;
+    const depth = HALF_DEPTH * Z + FRAME_DEPTH / 2 + 0.02 + 0.6 * out;
+    const at = boards.place(
+      v(
+        hero.x + Math.sin(hero.yaw) * depth,
+        list[0].position.y + 0.03 * Math.sin(1.3 * time) * out,
+        hero.z + Math.cos(hero.yaw) * depth
+      )
+    );
+    settle(pose, at, Z * size, VIEW.elev, azim + hero.yaw + 0.14 * out * Math.sin(0.6 * time), build);
+    pose.steady = 0.4 * w;
+  };
+
+  return {
+    group: boards.group,
+    /** Draws the boards, and moves the Z out of the big one */
+    update,
+    dispose: () => {
+      logo.onload = null;
+    },
+  };
+}
+
 export function createStages(
   root: THREE.Group,
   parts: THREE.BufferGeometry[],
@@ -348,207 +565,12 @@ export function createStages(
     pose.steady = 0.6 * w;
   };
 
-  // ==== Billboards ===========================================================
-  // Three roadside billboards seen from below, each on a thick post with lamps
-  // over it. The big one at the back is the Z's: it steps out of the face.
-  const boards = createStage(root, track, false); // no floor: seen from below
-  const VIEW = { elev: -0.1, azim: 0.1 };
-  const FRAME_DEPTH = 0.16;
-
-  const steel = boards.flat(0x2a2c31);
-  const trim = boards.flat(0x17181b);
-  const lamp = boards.flat(0x3c3f45);
-
-  // Posts fade into the page instead of standing on anything
-  const post = (() => {
-    const canvas = document.createElement('canvas');
-    canvas.width = 128;
-    canvas.height = 256;
-    const ctx = canvas.getContext('2d')!;
-    const round = ctx.createLinearGradient(0, 0, 128, 0);
-    ['#151619', '#4a4d54', '#1c1d21', '#151619'].forEach((tone, i) => round.addColorStop(i / 3, tone));
-    ctx.fillStyle = round;
-    ctx.fillRect(0, 0, 128, 256);
-    ctx.globalCompositeOperation = 'destination-in';
-    const fade = ctx.createLinearGradient(0, 0, 0, 256);
-    fade.addColorStop(0.45, 'rgba(0,0,0,1)');
-    fade.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = fade;
-    ctx.fillRect(0, 0, 128, 256);
-    const texture = new THREE.CanvasTexture(canvas);
-    texture.colorSpace = THREE.SRGBColorSpace;
-    return boards.textured(texture);
-  })();
-
-  // A thin steel tube from one point to another
-  const up = v(0, 1, 0);
-  const rod = (to: THREE.Object3D, from: THREE.Vector3, end: THREE.Vector3, radius: number) => {
-    const along = end.clone().sub(from);
-    const tube = boards.mesh(new THREE.CylinderGeometry(radius, radius, along.length(), 8), steel, to);
-    tube.position.copy(from).addScaledVector(along, 0.5);
-    tube.quaternion.setFromUnitVectors(up, along.normalize());
-  };
-
-  // What's painted on the faces, and on the little name plate under each
-  const paint = (width: number, height: number, draw: (ctx: CanvasRenderingContext2D) => void) => {
-    const canvas = document.createElement('canvas');
-    canvas.width = width;
-    canvas.height = height;
-    const ctx = canvas.getContext('2d')!;
-    const texture = new THREE.CanvasTexture(canvas);
-    texture.colorSpace = THREE.SRGBColorSpace;
-    texture.anisotropy = 8;
-    const redraw = () => {
-      ctx.clearRect(0, 0, width, height);
-      draw(ctx);
-      texture.needsUpdate = true;
-    };
-    redraw();
-    return { texture, redraw };
-  };
-  const TYPE = '"Frama", "PP Frama", sans-serif';
-  const words = (text: string, aspect: number) =>
-    paint(1024, Math.round(1024 / aspect), (ctx) => {
-      const h = ctx.canvas.height;
-      const glow = ctx.createRadialGradient(512, h * 0.2, 0, 512, h * 0.2, 720);
-      glow.addColorStop(0, '#24262b');
-      glow.addColorStop(1, '#0b0c0e');
-      ctx.fillStyle = glow;
-      ctx.fillRect(0, 0, 1024, h);
-      ctx.fillStyle = '#ffffff';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      let size = h * 0.46;
-      ctx.font = `400 ${size}px ${TYPE}`;
-      size *= Math.min(1, 860 / ctx.measureText(text).width);
-      ctx.font = `400 ${size}px ${TYPE}`;
-      ctx.fillText(text, 512, h * 0.52);
-    });
-  // The hero's face is pale, so the black Z stands out against it
-  const pale = paint(512, 256, (ctx) => {
-    const light = ctx.createRadialGradient(256, 40, 0, 256, 40, 360);
-    light.addColorStop(0, '#ffffff');
-    light.addColorStop(1, '#dcdfe4');
-    ctx.fillStyle = light;
-    ctx.fillRect(0, 0, 512, 256);
-  });
-  const logo = new Image();
-  const plate = paint(512, 96, (ctx) => {
-    ctx.fillStyle = '#17181b';
-    ctx.fillRect(0, 0, 512, 96);
-    if (!logo.complete || !logo.naturalWidth) return;
-    const w = 320;
-    const h = (w * logo.naturalHeight) / logo.naturalWidth;
-    const ink = document.createElement('canvas');
-    ink.width = w;
-    ink.height = Math.ceil(h);
-    const c = ink.getContext('2d')!;
-    c.drawImage(logo, 0, 0, w, h);
-    c.globalCompositeOperation = 'source-in';
-    c.fillStyle = '#ffffff';
-    c.fillRect(0, 0, w, ink.height);
-    ctx.drawImage(ink, (512 - w) / 2, (96 - h) / 2);
-  });
-  logo.onload = () => plate.redraw();
-  logo.src = '/images/gems.svg';
-  const plateMaterial = boards.textured(plate.texture);
-
-  const lettered: ReturnType<typeof paint>[] = [];
-  const billboard = (
-    { w, h, x, y, z, yaw }: { w: number; h: number; x: number; y: number; z: number; yaw: number },
-    text?: string
-  ) => {
-    const at = new THREE.Group();
-    at.position.set(x, y, z);
-    at.rotation.y = yaw;
-    boards.group.add(at);
-
-    const face = text ? words(text, w / h) : pale;
-    if (text) lettered.push(face);
-    const sides = [trim, trim, steel, trim, boards.textured(face.texture), trim];
-    // The face is its own box, a hair proud of the frame round it
-    boards.mesh(new THREE.BoxGeometry(w + 0.12, h + 0.12, FRAME_DEPTH), trim, at);
-    const front = boards.mesh(new THREE.BoxGeometry(w, h, 0.02), sides, at);
-    front.position.z = FRAME_DEPTH / 2;
-
-    // Catwalk under it, and the name plate
-    const walk = boards.mesh(new THREE.BoxGeometry(w + 0.2, 0.05, 0.3), steel, at);
-    walk.position.set(0, -h / 2 - 0.16, 0.06);
-    const name = boards.mesh(new THREE.PlaneGeometry(0.56, 0.105), plateMaterial, at);
-    name.position.set(0, -h / 2 - 0.16, 0.215);
-    rod(at, v(-w / 2 - 0.1, -h / 2 - 0.05, 0.2), v(w / 2 + 0.1, -h / 2 - 0.05, 0.2), 0.008);
-
-    // Lamps reaching out over the face, on a rail
-    const top = h / 2 + 0.06;
-    const rail = top + 0.2;
-    rod(at, v(-w * 0.46, rail, 0.42), v(w * 0.46, rail, 0.42), 0.014);
-    const count = Math.max(3, Math.round(w));
-    for (let i = 0; i < count; i++) {
-      const px = lerp(-w * 0.42, w * 0.42, i / (count - 1));
-      rod(at, v(px, top, -0.02), v(px, rail, 0.42), 0.012);
-      const head = boards.mesh(new THREE.BoxGeometry(0.13, 0.05, 0.1), lamp, at);
-      head.position.set(px, rail - 0.02, 0.45);
-      head.rotation.x = 0.5;
-    }
-
-    // The post, behind, running down out of sight
-    const length = y + 1.1;
-    const trunk = boards.mesh(new THREE.CylinderGeometry(0.11, 0.11, length, 28, 1, true), post, at);
-    trunk.position.set(0, -h / 2 - length / 2, -0.04);
-    return at;
-  };
-
-  const hero = { w: 3.5, h: 1.9, x: 0.55, y: 3.05, z: -0.9, yaw: -0.46 };
-  const list = [
-    billboard(hero),
-    billboard({ w: 2.8, h: 1, x: -0.95, y: 1.6, z: 0.1, yaw: 0.56 }, 'Brand Identity'),
-    billboard({ w: 2.3, h: 0.78, x: 0.85, y: 0.6, z: 0.95, yaw: -0.04 }, 'Campaigns that Move'),
-  ];
-  const heights = list.map((board) => board.position.y);
-  document.fonts?.load(`400 100px ${TYPE}`).then(() => lettered.forEach((face) => face.redraw()), () => {});
-
-  // The Z's shadow on its board
-  const cast = boards.textured(softShadow());
-  const shadow = boards.mesh(new THREE.PlaneGeometry(2, 1.6), cast, list[0]);
-  shadow.position.set(0.12, -0.12, FRAME_DEPTH / 2 + 0.013);
-
-  const Z = 0.54;
-  const billboards = ({ w, t, time, pointer, room }: ZFrame, pose: ZPose) => {
-    const build = ramp(w, 0, 0.42);
-    const size = Math.min(room.width / 5, room.height / 4.3, 1.2);
-    // The view swings slowly round them as you scroll
-    const azim = VIEW.azim + lerp(0.14, -0.16, ramp(t, 0.1, 0.9)) + Math.max(-0.1, Math.min(0.1, pointer.x * 0.025));
-    boards.group.position.set(0, -2.15 * size, 0);
-    boards.group.rotation.set(VIEW.elev, azim, 0);
-    boards.group.scale.setScalar(size);
-    boards.set(ramp(w, 0.12, 0.55));
-    // Each rises into place, the front one first
-    list.forEach((board, i) => {
-      const from = 0.14 + (list.length - 1 - i) * 0.14;
-      board.position.y = heights[i] - (1 - ramp(w, from, from + 0.45)) * 0.8;
-    });
-
-    // Then the Z steps out of the big board
-    const out = ramp(t, 0.3, 0.62);
-    cast.opacity *= 0.34 * out;
-    const depth = HALF_DEPTH * Z + FRAME_DEPTH / 2 + 0.02 + 0.6 * out;
-    const at = boards.place(
-      v(
-        hero.x + Math.sin(hero.yaw) * depth,
-        list[0].position.y + 0.03 * Math.sin(1.3 * time) * out,
-        hero.z + Math.cos(hero.yaw) * depth
-      )
-    );
-    settle(pose, at, Z * size, VIEW.elev, azim + hero.yaw + 0.14 * out * Math.sin(0.6 * time), build);
-    pose.steady = 0.4 * w;
-  };
+  const boards = createBillboards(root, track);
 
   return {
     // The first is Branding's: empty, the Z stays whole while it fades
     groups: [new THREE.Group(), push, boards.group] as const,
-    states: [() => {}, shove, billboards] as const,
-    dispose: () => {
-      logo.onload = null;
-    },
+    states: [() => {}, shove, boards.update] as const,
+    dispose: boards.dispose,
   };
 }
