@@ -22,8 +22,8 @@ export default function ContactForm() {
     <label className={styles.field}>Location<select name="region" defaultValue="Not specified"><option>Not specified</option>{regions.map(r => <option key={r.slug}>{r.name}</option>)}<option>Other</option></select></label>
     <label className={`${styles.field} ${styles.full}`}>Area of interest<select name="interest"><option>Let’s explore it together</option>{groups.map(g => <option key={g}>{g}</option>)}</select></label>
     <label className={`${styles.field} ${styles.full}`}>What would you like to move forward? *<textarea required name="message" maxLength={4000} placeholder="Your challenge, priorities and what you have in mind…" /></label>
-    <p className={`${styles.formNote} ${styles.full}`}>Prepare your enquiry, then open it in your email app to review and send to ask@gemstrat.com. This form does not send or save your details on a server.</p>
-    <div className={styles.full}><button className={styles.button} type="submit">Prepare enquiry <span aria-hidden="true">↗</span></button></div>
+    <p className={`${styles.formNote} ${styles.full}`}>Prepare your inquiry, then open it in your email app to review and send to ask@gemstrat.com. This form does not send or save your details on a server.</p>
+    <div className={styles.full}><button className={styles.button} type="submit">Prepare inquiry <span aria-hidden="true">↗</span></button></div>
     {prepared && <div className={`${styles.full} ${styles.formNote}`} role="status"><p>Your email draft is ready. Nothing has been sent.</p><a className={styles.link} href={emailLink}>Open email draft ↗</a></div>}
   </form>;
 }

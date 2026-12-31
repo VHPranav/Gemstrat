@@ -246,7 +246,7 @@ export function Results({ service }: { service: MarketingService }) {
             <div className={`${css.screenCopy} ${css.textIn}`} {...textIn}>
               <h3 id={`screening-${index}`}><Words text={name} /></h3>
               <p>{idea}</p>
-              <p className={css.clientSlot}>{client ?? 'Client credit pending approval'}</p>
+              {client !== '' && <p className={css.clientSlot}>{client ?? 'Client credit pending approval'}</p>}
               <div className={css.screenAside}>
                 <div className={css.metric}>
                   <strong>

@@ -1,4 +1,5 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import {
   Hero,
   Statement,
@@ -8,6 +9,11 @@ import {
   ScalingExpertise,
   ReviewsSection,
 } from '@/components/sections';
+
+export const metadata: Metadata = {
+  title: 'Gemstrat | Global Strategic Business Consulting Firm',
+  description: 'Gemstrat is a strategic business consulting firm helping companies across the US, Canada, India, the Middle East and Africa to transform scale and grow.',
+};
 
 export default function HomePage() {
   return (

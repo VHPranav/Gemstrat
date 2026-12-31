@@ -19,10 +19,10 @@ export default function ScalingExpertise() {
       </div>
       <div className="mt-[clamp(32px,6svh,72px)] grid gap-6 lg:grid-cols-4 lg:gap-0">
         <p className="m-0 px-[1.4vw] font-archivo text-[clamp(1.25rem,2vw,32px)] leading-[1.35] tracking-[-0.02em] lg:col-span-2 lg:col-start-2">
-          Two decades scaling businesses across enterprise architecture, marketing, and technology.
+          Decades of experience and more than 500 projects helping businesses scale across enterprise architecture, marketing and technology, from startups to global enterprises.
         </p>
         <p className="m-0 px-[1.4vw] font-archivo text-[clamp(0.95rem,1.05vw,17px)] leading-[1.55] text-[#666]">
-          Creator of Webzgo and the Convergence Suite, leading Gemstrat with hands-on expertise and expert teams assembled for every client.
+          Led by founder Deepak Suresh, Chief Enterprise Architect and the mind behind Webzgo and the Convergence Suite, bridging the gap between vision and execution.
         </p>
       </div>
     </section>

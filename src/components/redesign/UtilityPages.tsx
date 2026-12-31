@@ -6,7 +6,7 @@ import { UtilityHero } from './UtilityHero';
 
 export function ContactPage() {
   const page = { category: 'Connect with us', title: 'What would you like to move forward?', intro: 'Tell us about your business, the challenge you are working on and where you need support.' };
-  return <PageFrame {...page} hero={<UtilityHero {...page} action={{ label: 'Write to us', href: '#overview' }} />} cta={false}><section className={styles.section} id="overview" data-nav-light><div className={styles.contactGrid}><div><h2 className={styles.largeHeading}>Let’s begin<br />with your ambition.</h2><a className={styles.link} href="mailto:ask@gemstrat.com">ask@gemstrat.com <Arrow /></a><p className={styles.notice}>Prefer a direct conversation? Email us with your location and a short introduction to your project.</p></div><ContactForm /></div></section></PageFrame>;
+  return <PageFrame {...page} hero={<UtilityHero {...page} action={{ label: 'Write to us', href: '#overview' }} />} cta={false}><section className={styles.section} id="overview" data-nav-light><div className={styles.contactGrid}><div><h2 className={styles.largeHeading}>Ready to scale what matters?<br />We’d love to talk.</h2><a className={styles.link} href="mailto:ask@gemstrat.com">ask@gemstrat.com <Arrow /></a><p className={styles.notice}>Prefer a direct conversation? Email us with your location and goals, and we’ll set up a quick discovery call. No pressure, no obligation.</p></div><ContactForm /></div></section></PageFrame>;
 }
 
 export function SitemapPage() {

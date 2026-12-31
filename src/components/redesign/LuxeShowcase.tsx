@@ -59,7 +59,7 @@ export function LuxeHero({ service }: { service: Service }) {
   const lines = service.headline.split(/(?<=\.)\s+/);
   return <Part as="section" className={css.hero} id="overview" data-nav-light>
     <div className={css.heroHead}>
-      <h1>{lines.map((line, i) => <span key={line} className={css.heroLine}>{rise(line, .1 + i * .15)}</span>)}</h1>
+      <h1>{lines.map((line, i) => <Fragment key={line}>{i > 0 && ' '}<span className={css.heroLine}>{rise(line, .1 + i * .15)}</span></Fragment>)}</h1>
       <div className={css.heroAside}>
         <p className={css.lift} style={delay(.45)}>{service.intro}</p>
         <div className={`${css.actions} ${css.lift}`} style={delay(.6)}>
@@ -155,8 +155,8 @@ function SplitList({ id, title, body, items }: { id?: string; title: string; bod
 
 function HowWeWork({ steps, deliverables }: { steps: Service['steps']; deliverables: ServiceDetails['deliverables'] }) {
   return <section className={css.dark} id="approach">
-    <SplitList title="Our private client approach" body="From the first conversation to a clear next step, with one point of contact throughout." items={steps} />
-    <SplitList id="deliverables" title="What you receive" body="Every engagement leaves you with something you can keep and act on." items={deliverables} />
+    <SplitList title="Our private client approach" body="With Gemstrat Luxe, one point of contact guides every step, from the first conversation to a closed deal." items={steps} />
+    <SplitList id="deliverables" title="What you receive" body="Every Gemstrat Luxe engagement brings clarity at each stage of the acquisition." items={deliverables} />
   </section>;
 }
 

@@ -153,7 +153,7 @@ export const CASES: CaseStudy[] = [
     approach: 'We linked the business plan to the skills it needs, redesigned the structure and built a three-year workforce plan.',
     tags: ['People strategy'],
     figures: [{ value: 3, suffix: '-year', label: 'workforce plan linked to the business plan' }],
-    result: 'Hiring that follows the strategy, not the other way round.',
+    result: 'A three-year workforce plan that puts the right skills in place before growth demands them.',
     scope: 'Organisation design and workforce planning over ten weeks.',
     delivered: ['Skills and capability assessment', 'Organisation design', 'Three-year workforce plan'],
     services: [{ title: 'People Strategy', href: '/services/people-strategy' }],

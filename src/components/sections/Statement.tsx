@@ -5,10 +5,10 @@ import { onScrollFrame } from '@/lib/scrollFrame';
 import { setWordStyle } from '@/lib/wordStyle';
 
 const QUOTE_LINES = [
-  ['“Scale,', 'transform,', 'and'],
-  ['succeed', 'with', 'a', 'people-first'],
-  ['mindset', 'and', 'creative', '+'],
-  ['technology', 'power.”'],
+  ['“A', 'strategic', 'business', 'partner'],
+  ['helping', 'companies', 'scale'],
+  ['with', 'people-first', 'thinking,'],
+  ['creativity', 'and', 'technology.”'],
 ];
 
 const ALL_WORDS = QUOTE_LINES.flat();

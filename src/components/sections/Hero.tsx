@@ -24,8 +24,8 @@ const BlastScene = dynamic(() => import('@/components/ui/BlastScene'), {
 // ---------------------------------------------------------------------------
 
 const HEADLINE = [
-  ['Solving', 'what', 'matters,'],
-  ['building', 'what'],
+  ['Solve', 'what', 'matters.'],
+  ['Build', 'what'],
 ];
 const LAST_WORD = 'lasts.'; // letters blur in one by one
 
@@ -34,8 +34,8 @@ const SCROLL_FADE = 0.45; // viewport heights over which the copy leaves
 // the SCROLL_FADE window, the words starting one after another
 const WORD_WINDOW = 0.4;
 // Scattered order the words leave in (like the Statement's), as indexes into
-// Solving(0) what(1) matters,(2) / building(3) what(4) lasts.(5)
-const DISSOLVE_ORDER = [3, 1, 5, 0, 4, 2]; // building, what, lasts., Solving, what, matters,
+// Solve(0) what(1) matters.(2) / Build(3) what(4) lasts.(5)
+const DISSOLVE_ORDER = [3, 1, 5, 0, 4, 2]; // Build, what, lasts., Solve, what, matters.
 function Arrow() {
   return (
     <svg width="14" height="10" viewBox="0 0 14 10" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">

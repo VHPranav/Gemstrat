@@ -21,8 +21,17 @@ const REVIEWS: ReviewItem[] = [
     id: 'review-2',
     quote:
       '“They operate less like an external agency and more like visionary co-founders. The velocity and technical depth they brought to our product rollout was unmatched.”',
-    author: '— Founder & CTO, Enterprise SaaS (US)',
+    author: '— Founder, D2C Brand (Dubai)',
   },
+];
+
+const MARQUEE_PHRASES = [
+  'Strategic Consulting',
+  'Business Transformation',
+  'Enterprise Architecture',
+  'AI & Automation',
+  '360° Branding',
+  'Your Global Growth Partner',
 ];
 
 const DIRECTORY_LINKS = [
@@ -365,22 +374,15 @@ export default function ReviewsSection() {
               <div className="kinetic-marquee-track">
                 {[0, 1].map((copyIndex) => (
                   <div key={copyIndex} className="flex items-center shrink-0">
-                    <span className="font-archivo-expanded font-normal text-[clamp(2.4rem,5.2vw,84px)] tracking-[-0.03em] text-white/90 mr-10 sm:mr-14">
-                      Let&apos;s Build What&apos;s Next
-                    </span>
-                    <span className="font-mono text-white/25 text-[clamp(1.2rem,2vw,28px)] mr-10 sm:mr-14">✦</span>
-                    <span className="font-archivo-expanded font-light text-[clamp(2.4rem,5.2vw,84px)] tracking-[-0.03em] text-[#8e8e8e] mr-10 sm:mr-14">
-                      Scale What Matters
-                    </span>
-                    <span className="font-mono text-white/25 text-[clamp(1.2rem,2vw,28px)] mr-10 sm:mr-14">—</span>
-                    <span className="font-archivo-expanded font-normal text-[clamp(2.4rem,5.2vw,84px)] tracking-[-0.03em] text-white/90 mr-10 sm:mr-14">
-                      Systems Architecture &amp; Brand Acceleration
-                    </span>
-                    <span className="font-mono text-white/25 text-[clamp(1.2rem,2vw,28px)] mr-10 sm:mr-14">✦</span>
-                    <span className="font-archivo-expanded font-light text-[clamp(2.4rem,5.2vw,84px)] tracking-[-0.03em] text-[#a2a2a2] mr-10 sm:mr-14">
-                      Gemstrat Global
-                    </span>
-                    <span className="font-mono text-white/25 text-[clamp(1.2rem,2vw,28px)] mr-10 sm:mr-14">—</span>
+                    {/* Phrases alternate the two existing weights/tones, each followed by ✦ */}
+                    {MARQUEE_PHRASES.map((phrase, i) => (
+                      <React.Fragment key={phrase}>
+                        <span className={`font-archivo-expanded ${i % 2 ? `font-light ${i % 4 === 1 ? 'text-[#8e8e8e]' : 'text-[#a2a2a2]'}` : 'font-normal text-white/90'} text-[clamp(2.4rem,5.2vw,84px)] tracking-[-0.03em] mr-10 sm:mr-14`}>
+                          {phrase}
+                        </span>
+                        <span className="font-mono text-white/25 text-[clamp(1.2rem,2vw,28px)] mr-10 sm:mr-14">✦</span>
+                      </React.Fragment>
+                    ))}
                   </div>
                 ))}
               </div>
@@ -415,7 +417,7 @@ export default function ReviewsSection() {
                   </a>
 
                   <div className="font-mono text-[10px] tracking-[0.14em] text-[#727272] leading-relaxed max-w-[280px]">
-                    Ready to co-found, rethink, and scale your system architecture.
+                    Looking for a business growth partner? Bring the ambition, and let&apos;s shape the strategy to scale it.
                   </div>
                 </div>
               </div>
@@ -426,7 +428,7 @@ export default function ReviewsSection() {
                 {/* Direct Transmission Block */}
                 <div className="px-6 sm:px-10 lg:px-12 py-8 flex flex-col justify-center">
                   <span className="font-mono text-[10px] tracking-[0.25em] text-[#727272] block mb-4">
-                    [ 01 // Direct transmission ]
+                    Start a conversation
                   </span>
 
                   <div className="flex flex-col gap-2">

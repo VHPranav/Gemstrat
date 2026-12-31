@@ -23,23 +23,23 @@ const FocusZ = dynamic(() => import('@/components/ui/FocusZ'), { ssr: false });
 
 const FOCUS_ITEMS = [
   {
-    quote: '“ Align goals, operations, and systems for future-ready growth,”',
+    quote: '“ Align goals, operations and systems into one clear blueprint for future-ready growth.”',
     titleLines: ['Enterprise', 'Architecture &', 'Mapping'],
   },
   {
-    quote: '“ Integrate intelligence, streamline outcomes across the business.”',
+    quote: '“ Integrate intelligence and streamline outcomes with AI and automation solutions, from AI workflow automation to predictive analytics.”',
     titleLines: ['AI &', 'Automation'],
   },
   {
-    quote: '“ Craft distinctive brand systems that evolve with your business.”',
+    quote: '“ Distinctive brand systems, from identity to voice, built to evolve as the business grows.”',
     titleLines: ['360°', 'Branding'],
   },
   {
-    quote: '“ Websites, apps and digital-first marketing designed to deliver results.”',
+    quote: '“ Digital marketing, websites and apps designed to deliver exceptional results.”',
     titleLines: ['Neo Marketing &', 'Digital'],
   },
   {
-    quote: '“ Build identities and campaigns that move markets.”',
+    quote: '“ Bold campaigns and brand identities that capture attention and move markets.”',
     titleLines: ['Advertising'],
   },
 ];

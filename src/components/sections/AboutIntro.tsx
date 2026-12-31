@@ -17,7 +17,7 @@ const CLARITY_HEADLINE_LINES = [
   ['momentum'],
 ];
 
-const CLARITY_BODY = "Businesses come to Gemstrat when they're ready to move past complexity, stagnation, or uncertainty. We specialize in turning challenges into momentum.";
+const CLARITY_BODY = 'Businesses of every size turn to Gemstrat, a strategic business consulting firm, to simplify complexity and move confidently into their next stage of growth. We specialize in turning challenges into momentum.';
 
 const CLARITY_BODY_WORDS = CLARITY_BODY.split(' ');
 
@@ -26,9 +26,11 @@ const CLARITY_ALL_WORDS = [
   ...CLARITY_BODY_WORDS,
 ];
 
-// 24 pseudo-random unique ranks to interleave headline and body blur-out timings
+// One pseudo-random unique rank per word (3 headline + 31 body) to interleave
+// headline and body blur-out timings
 const CLARITY_RANDOM_ORDER = [
-  8, 18, 1, 13, 5, 21, 0, 15, 9, 23, 3, 11, 2, 17, 7, 20, 4, 14, 10, 22, 6, 12, 16, 19,
+  8, 29, 1, 18, 33, 5, 21, 12, 0, 26, 15, 9, 31, 3, 23, 11, 2, 28, 17,
+  7, 32, 20, 4, 14, 25, 10, 30, 22, 6, 13, 27, 16, 24, 19,
 ];
 
 const HORIZONTAL_CARDS = [
@@ -38,7 +40,7 @@ const HORIZONTAL_CARDS = [
     titleLine2: 'complexity',
     image: '/images/home-approach/clarity-roadmap.webp',
     alt: 'Clarity in complexity',
-    description: 'We decode tangled operations and markets into clear roadmaps.',
+    description: 'Business transformation consulting that decodes complex operations and markets into clear roadmaps leaders can act on.',
   },
   {
     number: '2.',
@@ -46,7 +48,7 @@ const HORIZONTAL_CARDS = [
     titleLine2: 'execution',
     image: '/images/home-approach/scalable-execution.webp',
     alt: 'Scalable execution',
-    description: 'Every framework we build is tied to practical action.',
+    description: 'Every framework comes with a practical plan for delivery, because strategy only matters when it gets done.',
   },
   {
     number: '3.',
@@ -54,7 +56,7 @@ const HORIZONTAL_CARDS = [
     titleLine2: 'at every stage',
     image: '/images/home-approach/momentum-stages.webp',
     alt: 'Momentum at every stage',
-    description: 'Early-stage founder or multinational — we deliver solutions that create traction.',
+    description: 'From early-stage founders to multinationals, a business strategy firm that builds every solution to create real traction and lasting growth.',
   },
 ];
 

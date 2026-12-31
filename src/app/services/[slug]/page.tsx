@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
  if (digital || marketing) {
   const { title: name, description, headline } = (digital ?? marketing)!;
   const shareImage = digital?.shareImage ?? marketing!.poster;
-  const title = marketing?.metaTitle ?? `${name} — GEMSTRAT`;
+  const title = digital?.metaTitle ?? marketing?.metaTitle ?? `${name} — GEMSTRAT`;
   return {
    metadataBase: new URL('https://gemstrat.com'),
    title,
@@ -72,12 +72,12 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   {jsonLd}
   <LuxeBody service={service} details={details} />
  </PageFrame>;
- if (PEOPLE_PAGES.includes(slug)) return <PageFrame key={slug} about hero={<PeopleHero service={service} />} category={service.group} title={service.headline} intro={service.intro} ctaTitle={service.cta} ctaText={details.ctaText}>
+ // The H1 can differ from the headline the service cards show
+ const hero = details.heroHeadline ? { ...service, headline: details.heroHeadline } : service;
+ if (PEOPLE_PAGES.includes(slug)) return <PageFrame key={slug} about hero={<PeopleHero service={hero} />} category={service.group} title={hero.headline} intro={service.intro} ctaTitle={service.cta} ctaText={details.ctaText}>
   {jsonLd}
   <PeopleBody service={service} details={details} />
  </PageFrame>;
- // The H1 can differ from the headline the service cards show
- const hero = details.heroHeadline ? { ...service, headline: details.heroHeadline } : service;
  return <PageFrame key={slug} about hero={<LegacyServiceHero service={hero} />} category={service.group} title={hero.headline} intro={service.intro} ctaTitle={service.cta} ctaText={details.ctaText} ctaTitleWidth={slug === 'ai-consulting' ? '9em' : undefined}>
   {jsonLd}
   <LegacyServiceTemplate service={service} details={details} />

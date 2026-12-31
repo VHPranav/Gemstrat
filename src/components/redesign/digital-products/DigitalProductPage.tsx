@@ -154,7 +154,7 @@ export function DigitalProductPage({ slug, product, number, next }: Props) {
           <section className={`${css.wrap} ${css.section}`} aria-labelledby="why-heading">
             <h2 id="why-heading">Why GEMSTRAT</h2>
             <ol className={css.reasons} role="list">
-              {digitalReasons.map(([title, body], index) => (
+              {(product.reasons ?? digitalReasons).map(([title, body], index) => (
                 <li key={title}>
                   <span className={css.buildNumber} aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                   <div><h3>{title}</h3><p>{body}</p></div>
@@ -172,7 +172,7 @@ export function DigitalProductPage({ slug, product, number, next }: Props) {
         <section className={css.closing} aria-labelledby="closing-heading">
           <div className={`${css.wrap} ${css.closingGrid}`}>
             <div>
-              <h2 id="closing-heading">Let’s build yours</h2>
+              <h2 id="closing-heading">{product.closing ?? 'Let’s build yours'}</h2>
               <Link href="/contact" prefetch={false} className={css.button}>Start a project <Arrow /></Link>
             </div>
             <div className={css.endMark}><span data-line-end aria-hidden="true" /><ZIcon /></div>
