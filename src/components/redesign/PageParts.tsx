@@ -30,7 +30,7 @@ export function ContactCTA({ title = 'What would you like to move forward?', tex
 
 export function PageFooter({ regionLinks, light = false }: { regionLinks?: { title: string; href: string }[]; light?: boolean } = {}) {
   return <footer className={`${styles.footer} ${light ? styles.footerLight : ''}`} data-nav-light={light ? true : undefined}>
-    <div className={styles.footerTop}><Link className={styles.wordmark} href="/">GEMSTRAT</Link><p>Solving what matters.<br />Building what lasts.<br /><a href="mailto:ask@gemstrat.com">ask@gemstrat.com ↗</a></p></div>
+    <div className={styles.footerTop}><Link className={styles.wordmark} href="/"><Image src="/images/gems.svg" alt="Gemstrat" width={183} height={37} /></Link><p>Solving what matters.<br />Building what lasts.<br /><a href="mailto:ask@gemstrat.com">ask@gemstrat.com ↗</a></p></div>
     <div className={styles.footerGrid}>{navigation.map(group => <div key={group.title}><h3>{group.title}</h3><ul className={group.title === 'What we do' ? styles.serviceLinks : undefined}>{(group.title === 'Global presence' && regionLinks ? regionLinks : group.links).map(link => <li key={link.href}><Link href={link.href}>{link.title}</Link></li>)}</ul></div>)}</div>
     <div className={styles.footerBottom}><span>© {new Date().getFullYear()} Gemstrat</span><div className={styles.footerLegal}><Link href="/privacy-policy">Privacy policy</Link><Link href="/terms-and-conditions">Terms & conditions</Link><Link href="/sitemap">Sitemap</Link><Link href="/contact">Contact</Link></div></div>
   </footer>;

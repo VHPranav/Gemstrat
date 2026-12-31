@@ -131,7 +131,7 @@ export default function Navbar() {
           prefetch={prefetchShellLinks}
           onClick={go('#hero')}
           style={{ animationDelay: '0.8s' }}
-          className="nav-item-in pointer-events-auto flex items-center h-10 transition-opacity duration-300 hover:opacity-75"
+          className="nav-item-in pointer-events-auto flex items-center h-7 sm:h-8 transition-opacity duration-300 hover:opacity-75"
           aria-label="Gemstrat home"
         >
           <Image
@@ -158,7 +158,7 @@ export default function Navbar() {
             aria-controls="site-menu"
             aria-label={menu === 'open' ? 'Close menu' : 'Open menu'}
             style={{ animationDelay: '0.86s' }}
-            className="nav-item-in pointer-events-auto relative flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 cursor-pointer border border-white bg-transparent text-white hover:bg-white/10 transition duration-300 ease-out hover:scale-105 active:scale-95"
+            className="nav-item-in pointer-events-auto relative flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 cursor-pointer border border-white bg-transparent text-white hover:bg-white/10 transition duration-300 ease-out active:scale-95"
           >
             {/* Fades only: scaling it would leave the browser holding a
                 blurry low-resolution copy of the icon */}
